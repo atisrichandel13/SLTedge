@@ -1,0 +1,31 @@
+{
+ "a": "results/eval_n931_rtmw_xl256_fp32_board_fps24.json",
+ "b": "results/eval_n931_rtmw_xl256_fp16_board_fps24.json",
+ "n_clips": 931,
+ "n_boot": 2000,
+ "aligned_by": "names",
+ "bleu4": {
+  "a": 22.449980049678704,
+  "b": 22.097403686439,
+  "delta": -0.3525763632397023,
+  "ci": [
+   -0.6837588198239457,
+   -0.04081062293616678
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": false,
+  "p_wrong_sign": 0.015
+ },
+ "rouge_l": {
+  "a": 42.4136193666185,
+  "b": 42.36655709424284,
+  "delta": -0.04706227237565486,
+  "ci": [
+   -0.361996151585185,
+   0.2700745465241497
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": true,
+  "p_wrong_sign": 0.3775
+ }
+}

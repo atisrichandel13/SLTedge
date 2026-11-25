@@ -1,0 +1,31 @@
+{
+ "a": "results/eval_n931_pruned_ours_fps24.json",
+ "b": "results/eval_n931_adapt24_s43_lm_fp16_board_fps24.json",
+ "n_clips": 931,
+ "n_boot": 2000,
+ "aligned_by": "names",
+ "bleu4": {
+  "a": 21.730952913235992,
+  "b": 22.544703505883078,
+  "delta": 0.8137505926470858,
+  "ci": [
+   0.18491659421041326,
+   1.406348384357076
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": false,
+  "p_wrong_sign": 0.0075
+ },
+ "rouge_l": {
+  "a": 41.82386162095615,
+  "b": 42.84360187824063,
+  "delta": 1.0197402572844751,
+  "ci": [
+   0.38384382508464265,
+   1.6935653087443245
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": false,
+  "p_wrong_sign": 0.001
+ }
+}

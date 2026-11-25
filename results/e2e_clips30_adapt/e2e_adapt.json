@@ -1,0 +1,4060 @@
+{
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.148-tegra-aarch64-with-glibc2.39",
+    "jetpack": "unknown (nvidia-jetpack package not found)",
+    "l4t": "R36.4.7",
+    "nvpmodel": "mode 0 (15W) from /var/lib/nvpmodel/status",
+    "gpu_max_MHz": 612.0,
+    "gpu_min_MHz": 306.0,
+    "cpu_max_MHz": 1497.6,
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "torch_cuda": "12.9",
+    "cuda_available": true,
+    "gpu": "Orin",
+    "tensorrt": "10.11.0.33",
+    "nvcc": "V12.9.86"
+  },
+  "summary": {
+    "text": "Trump tweeted that mail-in voting is a \"potentially dangerous fraud\" and that he fears mail-in ballots will be taken away.",
+    "n_sentences": 90,
+    "frames_in": 624,
+    "frames_used": 256,
+    "sentence_total_ms": {
+      "mean": 6257.2,
+      "std": 4409.6,
+      "runs": [
+        1108.5,
+        848.6,
+        862.3,
+        1566.3,
+        1433.2,
+        1448.5,
+        1545.0,
+        1439.4,
+        1423.7,
+        1908.9,
+        1689.4,
+        1695.6,
+        2557.6,
+        2352.0,
+        2378.6,
+        2908.8,
+        2688.9,
+        2674.0,
+        3091.1,
+        2882.5,
+        2813.7,
+        3506.9,
+        3217.8,
+        3186.6,
+        3660.6,
+        3381.0,
+        3378.9,
+        4092.3,
+        3788.0,
+        3860.4,
+        3911.3,
+        3660.3,
+        3488.1,
+        5007.3,
+        4612.9,
+        4606.5,
+        5050.5,
+        4527.7,
+        4683.9,
+        7063.0,
+        6640.7,
+        6615.7,
+        5487.9,
+        5239.0,
+        5235.2,
+        5754.2,
+        5799.2,
+        5809.7,
+        6209.2,
+        5523.5,
+        5507.6,
+        5703.5,
+        5600.0,
+        5750.3,
+        509.6,
+        430.5,
+        428.8,
+        8221.0,
+        7526.8,
+        7595.9,
+        8178.3,
+        7559.2,
+        7063.1,
+        7571.7,
+        7184.8,
+        7295.3,
+        9031.1,
+        8828.7,
+        9028.1,
+        8902.7,
+        7789.6,
+        8215.6,
+        10962.2,
+        10134.7,
+        9699.2,
+        10199.4,
+        10218.7,
+        9862.5,
+        12589.6,
+        12012.6,
+        11999.2,
+        13776.6,
+        12871.2,
+        13583.3,
+        15932.0,
+        14616.0,
+        14827.7,
+        19625.9,
+        18787.1,
+        19216.8
+      ]
+    },
+    "pose_total_ms": 4497.9,
+    "convert_ms": 17.12,
+    "lm_total_ms": 1742.3,
+    "per_frame_ms": {
+      "imread_ms": {
+        "mean": 4.982,
+        "p95": 5.888
+      },
+      "preprocess_ms": {
+        "mean": 5.809,
+        "p95": 6.635
+      },
+      "trt_ms": {
+        "mean": 13.529,
+        "p95": 14.277
+      },
+      "postprocess_ms": {
+        "mean": 1.368,
+        "p95": 1.574
+      }
+    },
+    "J_per_sentence": 33.89,
+    "dyn_J_per_sentence": 9.88,
+    "square_norm": true,
+    "square_geom": {
+      "crop_xywh": [
+        173,
+        84,
+        412,
+        636
+      ],
+      "square_xywh": [
+        30,
+        83,
+        699
+      ],
+      "scale_vs_crop": 0.5894134477825465
+    },
+    "fps": {
+      "keep_fps": 24.0,
+      "src_fps": 30.03,
+      "frames_in": 20,
+      "frames_kept": 16
+    },
+    "num_beams": 4,
+    "load_pose_s": 1.15,
+    "load_lm_s": 28.82,
+    "detector": null,
+    "meminfo_mb": {
+      "start": {
+        "MemTotal": 7619,
+        "MemFree": 3952,
+        "MemAvailable": 5267
+      },
+      "after_pose": {
+        "MemTotal": 7619,
+        "MemFree": 3810,
+        "MemAvailable": 5191
+      },
+      "after_lm": {
+        "MemTotal": 7619,
+        "MemFree": 1377,
+        "MemAvailable": 4221
+      }
+    },
+    "peak_gpu_GB": 1.105,
+    "distribution": {
+      "n_clips": 30,
+      "n_sentences": 90,
+      "repeats_per_clip": 3,
+      "sentence_total_ms": {
+        "p50": 5497.796,
+        "p95": 14732.397,
+        "max": 19625.95,
+        "mean": 6257.244,
+        "n": 90
+      },
+      "sentence_excl_imread_ms": {
+        "p50": 4797.218,
+        "p95": 12510.544,
+        "max": 16108.126,
+        "mean": 5323.969,
+        "n": 90
+      },
+      "pose_total_ms": {
+        "p50": 3553.62,
+        "p95": 11730.697,
+        "max": 16522.73,
+        "mean": 4497.863,
+        "n": 90
+      },
+      "pose_ms_per_frame": {
+        "p50": 25.134,
+        "p95": 28.168,
+        "max": 31.598,
+        "mean": 25.338,
+        "n": 90
+      },
+      "lm_total_ms": {
+        "p50": 1619.341,
+        "p95": 3093.865,
+        "max": 3611.644,
+        "mean": 1742.261,
+        "n": 90
+      },
+      "decoded_tokens": {
+        "p50": 20.0,
+        "p95": 42.0,
+        "max": 47.0,
+        "mean": 21.1,
+        "n": 90
+      },
+      "rtf": {
+        "p50": 0.908,
+        "p95": 1.285,
+        "max": 1.664,
+        "mean": 0.914,
+        "n": 90,
+        "frac_le_1": 0.733
+      },
+      "rtf_excl_imread": {
+        "p50": 0.776,
+        "p95": 1.213,
+        "max": 1.525,
+        "mean": 0.793,
+        "n": 90
+      },
+      "J_per_sentence": {
+        "p50": 29.587,
+        "p95": 77.829,
+        "max": 104.729,
+        "mean": 33.581,
+        "n": 90
+      },
+      "dyn_J_per_sentence": {
+        "p50": 8.593,
+        "p95": 21.752,
+        "max": 29.566,
+        "mean": 9.76,
+        "n": 90
+      },
+      "clip_duration_s": {
+        "p50": 6.166,
+        "p95": 18.208,
+        "max": 26.0,
+        "mean": 7.597,
+        "n": 30
+      }
+    }
+  },
+  "runs": [
+    {
+      "clip": "TXyNxVRRPt8-00:01:25.600-00:01:26.266",
+      "text": "Thank you.",
+      "lm_ms": {
+        "gcn": 144.79394583031535,
+        "encoder": 53.37245995178819,
+        "decoder": 399.63857107795775,
+        "total": 597.8049768600613,
+        "encoder_len": 24,
+        "decoded_tokens": 4
+      },
+      "convert_ms": 5.1764200907200575,
+      "pose_total_ms": 505.5651369038969,
+      "frames_in": 16,
+      "frames_used": 16,
+      "sentence_total_ms": 1108.5465338546783,
+      "imread_total_ms": 93.16631895489991,
+      "sentence_excl_imread_ms": 1015.3802148997784,
+      "duration_s": 0.666,
+      "rtf": 1.6644842850670845,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.823,
+        "p95": 8.258
+      },
+      "preprocess_ms": {
+        "mean": 6.628,
+        "p95": 7.871
+      },
+      "trt_ms": {
+        "mean": 17.04,
+        "p95": 25.435
+      },
+      "postprocess_ms": {
+        "mean": 1.987,
+        "p95": 3.254
+      },
+      "tag": "c0r0",
+      "J": 4.842,
+      "dyn_J": 0.815
+    },
+    {
+      "clip": "TXyNxVRRPt8-00:01:25.600-00:01:26.266",
+      "text": "Thank you.",
+      "lm_ms": {
+        "gcn": 46.20675300247967,
+        "encoder": 48.0379241053015,
+        "decoder": 400.5771819502115,
+        "total": 494.8218590579927,
+        "encoder_len": 24,
+        "decoded_tokens": 4
+      },
+      "convert_ms": 4.747004015371203,
+      "pose_total_ms": 349.05496588908136,
+      "frames_in": 16,
+      "frames_used": 16,
+      "sentence_total_ms": 848.6238289624453,
+      "imread_total_ms": 47.24923800677061,
+      "sentence_excl_imread_ms": 801.3745909556746,
+      "duration_s": 0.666,
+      "rtf": 1.2742099533970648,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 2.953,
+        "p95": 3.931
+      },
+      "preprocess_ms": {
+        "mean": 4.372,
+        "p95": 5.379
+      },
+      "trt_ms": {
+        "mean": 13.22,
+        "p95": 14.006
+      },
+      "postprocess_ms": {
+        "mean": 1.193,
+        "p95": 1.467
+      },
+      "tag": "c0r1",
+      "J": 4.348,
+      "dyn_J": 1.28
+    },
+    {
+      "clip": "TXyNxVRRPt8-00:01:25.600-00:01:26.266",
+      "text": "Thank you.",
+      "lm_ms": {
+        "gcn": 49.202906899154186,
+        "encoder": 48.38321101851761,
+        "decoder": 401.0537990834564,
+        "total": 498.6399170011282,
+        "encoder_len": 24,
+        "decoded_tokens": 4
+      },
+      "convert_ms": 4.646778106689453,
+      "pose_total_ms": 358.9920229278505,
+      "frames_in": 16,
+      "frames_used": 16,
+      "sentence_total_ms": 862.2787180356681,
+      "imread_total_ms": 48.81864343769848,
+      "sentence_excl_imread_ms": 813.4600745979697,
+      "duration_s": 0.666,
+      "rtf": 1.2947127898433455,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 3.051,
+        "p95": 3.912
+      },
+      "preprocess_ms": {
+        "mean": 4.703,
+        "p95": 6.43
+      },
+      "trt_ms": {
+        "mean": 13.347,
+        "p95": 13.99
+      },
+      "postprocess_ms": {
+        "mean": 1.249,
+        "p95": 1.491
+      },
+      "tag": "c0r2",
+      "J": 4.379,
+      "dyn_J": 1.311
+    },
+    {
+      "clip": "W-Ag3H16yN0-00:09:09.133-00:09:10.166",
+      "text": "I'm Crystal Cousineau.",
+      "lm_ms": {
+        "gcn": 127.05196999013424,
+        "encoder": 39.39401195384562,
+        "decoder": 718.2354778051376,
+        "total": 884.6814597491175,
+        "encoder_len": 33,
+        "decoded_tokens": 9
+      },
+      "convert_ms": 5.145892035216093,
+      "pose_total_ms": 676.5202670358121,
+      "frames_in": 25,
+      "frames_used": 25,
+      "sentence_total_ms": 1566.3476188201457,
+      "imread_total_ms": 160.35680542699993,
+      "sentence_excl_imread_ms": 1405.9908133931458,
+      "duration_s": 1.033,
+      "rtf": 1.5163094083447686,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.414,
+        "p95": 8.119
+      },
+      "preprocess_ms": {
+        "mean": 5.555,
+        "p95": 6.792
+      },
+      "trt_ms": {
+        "mean": 13.687,
+        "p95": 14.281
+      },
+      "postprocess_ms": {
+        "mean": 1.315,
+        "p95": 1.504
+      },
+      "tag": "c1r0",
+      "J": 8.43,
+      "dyn_J": 2.486
+    },
+    {
+      "clip": "W-Ag3H16yN0-00:09:09.133-00:09:10.166",
+      "text": "I'm Crystal Cousineau.",
+      "lm_ms": {
+        "gcn": 44.47804717347026,
+        "encoder": 46.15359986200929,
+        "decoder": 719.5981629192829,
+        "total": 810.2298099547625,
+        "encoder_len": 33,
+        "decoded_tokens": 9
+      },
+      "convert_ms": 5.55485999211669,
+      "pose_total_ms": 617.4032490234822,
+      "frames_in": 25,
+      "frames_used": 25,
+      "sentence_total_ms": 1433.1879189703614,
+      "imread_total_ms": 123.13797348178923,
+      "sentence_excl_imread_ms": 1310.0499454885721,
+      "duration_s": 1.033,
+      "rtf": 1.387403600164919,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.926,
+        "p95": 6.331
+      },
+      "preprocess_ms": {
+        "mean": 4.84,
+        "p95": 5.729
+      },
+      "trt_ms": {
+        "mean": 13.569,
+        "p95": 14.106
+      },
+      "postprocess_ms": {
+        "mean": 1.274,
+        "p95": 1.529
+      },
+      "tag": "c1r1",
+      "J": 7.437,
+      "dyn_J": 2.26
+    },
+    {
+      "clip": "W-Ag3H16yN0-00:09:09.133-00:09:10.166",
+      "text": "I'm Crystal Cousineau.",
+      "lm_ms": {
+        "gcn": 48.29370602965355,
+        "encoder": 50.43870699591935,
+        "decoder": 720.2581129968166,
+        "total": 818.9905260223895,
+        "encoder_len": 33,
+        "decoded_tokens": 9
+      },
+      "convert_ms": 5.711022997274995,
+      "pose_total_ms": 623.8382561132312,
+      "frames_in": 25,
+      "frames_used": 25,
+      "sentence_total_ms": 1448.5398051328957,
+      "imread_total_ms": 122.97790450975299,
+      "sentence_excl_imread_ms": 1325.5619006231427,
+      "duration_s": 1.033,
+      "rtf": 1.402265058211903,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.919,
+        "p95": 5.695
+      },
+      "preprocess_ms": {
+        "mean": 5.11,
+        "p95": 5.849
+      },
+      "trt_ms": {
+        "mean": 13.547,
+        "p95": 14.161
+      },
+      "postprocess_ms": {
+        "mean": 1.283,
+        "p95": 1.537
+      },
+      "tag": "c1r2",
+      "J": 7.676,
+      "dyn_J": 2.307
+    },
+    {
+      "clip": "fNT8a6e1gx8-00:07:01.066-00:07:02.400",
+      "text": "It s easy to get home.",
+      "lm_ms": {
+        "gcn": 124.01924002915621,
+        "encoder": 39.82250113040209,
+        "decoder": 590.2808718383312,
+        "total": 754.1226129978895,
+        "encoder_len": 40,
+        "decoded_tokens": 9
+      },
+      "convert_ms": 7.104553049430251,
+      "pose_total_ms": 783.7806600145996,
+      "frames_in": 32,
+      "frames_used": 32,
+      "sentence_total_ms": 1545.0078260619193,
+      "imread_total_ms": 124.34241268783808,
+      "sentence_excl_imread_ms": 1420.6654133740813,
+      "duration_s": 1.334,
+      "rtf": 1.1581767811558614,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 3.886,
+        "p95": 5.106
+      },
+      "preprocess_ms": {
+        "mean": 6.038,
+        "p95": 7.074
+      },
+      "trt_ms": {
+        "mean": 13.207,
+        "p95": 14.222
+      },
+      "postprocess_ms": {
+        "mean": 1.272,
+        "p95": 1.48
+      },
+      "tag": "c2r0",
+      "J": 8.182,
+      "dyn_J": 2.43
+    },
+    {
+      "clip": "fNT8a6e1gx8-00:07:01.066-00:07:02.400",
+      "text": "It s easy to get home.",
+      "lm_ms": {
+        "gcn": 50.97622214816511,
+        "encoder": 51.92171293310821,
+        "decoder": 594.2341662012041,
+        "total": 697.1321012824774,
+        "encoder_len": 40,
+        "decoded_tokens": 9
+      },
+      "convert_ms": 6.564992014318705,
+      "pose_total_ms": 735.6866409536451,
+      "frames_in": 32,
+      "frames_used": 32,
+      "sentence_total_ms": 1439.3837342504412,
+      "imread_total_ms": 87.13097171857953,
+      "sentence_excl_imread_ms": 1352.2527625318617,
+      "duration_s": 1.334,
+      "rtf": 1.0789983015370623,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 2.723,
+        "p95": 3.298
+      },
+      "preprocess_ms": {
+        "mean": 5.383,
+        "p95": 6.43
+      },
+      "trt_ms": {
+        "mean": 13.502,
+        "p95": 14.055
+      },
+      "postprocess_ms": {
+        "mean": 1.294,
+        "p95": 1.482
+      },
+      "tag": "c2r1",
+      "J": 7.623,
+      "dyn_J": 2.254
+    },
+    {
+      "clip": "fNT8a6e1gx8-00:07:01.066-00:07:02.400",
+      "text": "It s easy to get home.",
+      "lm_ms": {
+        "gcn": 51.267012022435665,
+        "encoder": 52.27589490823448,
+        "decoder": 593.7126218341291,
+        "total": 697.2555287647992,
+        "encoder_len": 40,
+        "decoded_tokens": 9
+      },
+      "convert_ms": 5.89317106641829,
+      "pose_total_ms": 720.5235960427672,
+      "frames_in": 32,
+      "frames_used": 32,
+      "sentence_total_ms": 1423.6722958739847,
+      "imread_total_ms": 81.09805383719504,
+      "sentence_excl_imread_ms": 1342.5742420367897,
+      "duration_s": 1.334,
+      "rtf": 1.0672206115996885,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 2.534,
+        "p95": 3.108
+      },
+      "preprocess_ms": {
+        "mean": 5.119,
+        "p95": 6.31
+      },
+      "trt_ms": {
+        "mean": 13.523,
+        "p95": 14.094
+      },
+      "postprocess_ms": {
+        "mean": 1.252,
+        "p95": 1.452
+      },
+      "tag": "c2r2",
+      "J": 7.713,
+      "dyn_J": 2.345
+    },
+    {
+      "clip": "rSiciLyYOyI-00:12:15.300-00:12:17.000",
+      "text": "It was really amazing.",
+      "lm_ms": {
+        "gcn": 119.20180381275713,
+        "encoder": 37.682268070057034,
+        "decoder": 529.4003018643707,
+        "total": 686.2843737471849,
+        "encoder_len": 49,
+        "decoded_tokens": 7
+      },
+      "convert_ms": 6.704771192744374,
+      "pose_total_ms": 1215.8634301740676,
+      "frames_in": 41,
+      "frames_used": 41,
+      "sentence_total_ms": 1908.8525751139969,
+      "imread_total_ms": 353.97199471481144,
+      "sentence_excl_imread_ms": 1554.8805803991854,
+      "duration_s": 1.7,
+      "rtf": 1.12285445594941,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 8.633,
+        "p95": 10.236
+      },
+      "preprocess_ms": {
+        "mean": 5.734,
+        "p95": 6.593
+      },
+      "trt_ms": {
+        "mean": 13.812,
+        "p95": 14.41
+      },
+      "postprocess_ms": {
+        "mean": 1.379,
+        "p95": 1.587
+      },
+      "tag": "c3r0",
+      "J": 9.831,
+      "dyn_J": 2.736
+    },
+    {
+      "clip": "rSiciLyYOyI-00:12:15.300-00:12:17.000",
+      "text": "It was really amazing.",
+      "lm_ms": {
+        "gcn": 49.78154296986759,
+        "encoder": 46.370020834729075,
+        "decoder": 528.7918129470199,
+        "total": 624.9433767516166,
+        "encoder_len": 49,
+        "decoded_tokens": 7
+      },
+      "convert_ms": 6.406428990885615,
+      "pose_total_ms": 1058.0396950244904,
+      "frames_in": 41,
+      "frames_used": 41,
+      "sentence_total_ms": 1689.3895007669926,
+      "imread_total_ms": 255.73399174027145,
+      "sentence_excl_imread_ms": 1433.6555090267211,
+      "duration_s": 1.7,
+      "rtf": 0.9937585298629368,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.237,
+        "p95": 8.015
+      },
+      "preprocess_ms": {
+        "mean": 4.677,
+        "p95": 5.63
+      },
+      "trt_ms": {
+        "mean": 13.522,
+        "p95": 14.211
+      },
+      "postprocess_ms": {
+        "mean": 1.28,
+        "p95": 1.546
+      },
+      "tag": "c3r1",
+      "J": 8.787,
+      "dyn_J": 2.46
+    },
+    {
+      "clip": "rSiciLyYOyI-00:12:15.300-00:12:17.000",
+      "text": "It was really amazing.",
+      "lm_ms": {
+        "gcn": 48.75880293548107,
+        "encoder": 46.751916175708175,
+        "decoder": 528.173689963296,
+        "total": 623.6844090744853,
+        "encoder_len": 49,
+        "decoded_tokens": 7
+      },
+      "convert_ms": 6.744866957888007,
+      "pose_total_ms": 1065.1780779007822,
+      "frames_in": 41,
+      "frames_used": 41,
+      "sentence_total_ms": 1695.6073539331555,
+      "imread_total_ms": 259.0366455260664,
+      "sentence_excl_imread_ms": 1436.5707084070891,
+      "duration_s": 1.7,
+      "rtf": 0.997416090548915,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.318,
+        "p95": 7.875
+      },
+      "preprocess_ms": {
+        "mean": 4.676,
+        "p95": 5.633
+      },
+      "trt_ms": {
+        "mean": 13.625,
+        "p95": 14.264
+      },
+      "postprocess_ms": {
+        "mean": 1.268,
+        "p95": 1.549
+      },
+      "tag": "c3r2",
+      "J": 8.803,
+      "dyn_J": 2.475
+    },
+    {
+      "clip": "ubC82N6N1bQ-00:01:52.033-00:01:54.233",
+      "text": "You might see heavy rains and heavy rains.",
+      "lm_ms": {
+        "gcn": 113.56249591335654,
+        "encoder": 39.821221958845854,
+        "decoder": 993.5824531130493,
+        "total": 1146.9661709852517,
+        "encoder_len": 61,
+        "decoded_tokens": 15
+      },
+      "convert_ms": 7.111785933375359,
+      "pose_total_ms": 1403.5538751631975,
+      "frames_in": 53,
+      "frames_used": 53,
+      "sentence_total_ms": 2557.6318320818245,
+      "imread_total_ms": 291.8318451847881,
+      "sentence_excl_imread_ms": 2265.7999868970364,
+      "duration_s": 2.2,
+      "rtf": 1.1625599236735564,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.506,
+        "p95": 7.297
+      },
+      "preprocess_ms": {
+        "mean": 5.875,
+        "p95": 7.165
+      },
+      "trt_ms": {
+        "mean": 13.696,
+        "p95": 14.272
+      },
+      "postprocess_ms": {
+        "mean": 1.313,
+        "p95": 1.537
+      },
+      "tag": "c4r0",
+      "J": 13.601,
+      "dyn_J": 4.014
+    },
+    {
+      "clip": "ubC82N6N1bQ-00:01:52.033-00:01:54.233",
+      "text": "You might see heavy rains and heavy rains.",
+      "lm_ms": {
+        "gcn": 59.38285100273788,
+        "encoder": 50.92460592277348,
+        "decoder": 990.5706869903952,
+        "total": 1100.8781439159065,
+        "encoder_len": 61,
+        "decoded_tokens": 15
+      },
+      "convert_ms": 7.635733112692833,
+      "pose_total_ms": 1243.5279230121523,
+      "frames_in": 53,
+      "frames_used": 53,
+      "sentence_total_ms": 2352.0418000407517,
+      "imread_total_ms": 214.04831879772246,
+      "sentence_excl_imread_ms": 2137.9934812430292,
+      "duration_s": 2.2,
+      "rtf": 1.0691099091094325,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.039,
+        "p95": 5.169
+      },
+      "preprocess_ms": {
+        "mean": 4.839,
+        "p95": 6.708
+      },
+      "trt_ms": {
+        "mean": 13.225,
+        "p95": 14.286
+      },
+      "postprocess_ms": {
+        "mean": 1.277,
+        "p95": 1.624
+      },
+      "tag": "c4r1",
+      "J": 12.711,
+      "dyn_J": 3.891
+    },
+    {
+      "clip": "ubC82N6N1bQ-00:01:52.033-00:01:54.233",
+      "text": "You might see heavy rains and heavy rains.",
+      "lm_ms": {
+        "gcn": 56.440265849232674,
+        "encoder": 48.306827899068594,
+        "decoder": 981.3987370580435,
+        "total": 1086.1458308063447,
+        "encoder_len": 61,
+        "decoded_tokens": 15
+      },
+      "convert_ms": 8.158941986039281,
+      "pose_total_ms": 1284.340338082984,
+      "frames_in": 53,
+      "frames_used": 53,
+      "sentence_total_ms": 2378.645110875368,
+      "imread_total_ms": 228.44719188287854,
+      "sentence_excl_imread_ms": 2150.1979189924896,
+      "duration_s": 2.2,
+      "rtf": 1.0812023231251673,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.31,
+        "p95": 5.265
+      },
+      "preprocess_ms": {
+        "mean": 5.354,
+        "p95": 6.232
+      },
+      "trt_ms": {
+        "mean": 13.22,
+        "p95": 14.19
+      },
+      "postprocess_ms": {
+        "mean": 1.26,
+        "p95": 1.535
+      },
+      "tag": "c4r2",
+      "J": 12.867,
+      "dyn_J": 3.856
+    },
+    {
+      "clip": "W5m8NDOi6V8-00:05:47.500-00:05:50.166",
+      "text": "We can measure how many those diseases are sick.",
+      "lm_ms": {
+        "gcn": 124.70172182656825,
+        "encoder": 45.34715390764177,
+        "decoder": 932.6097299344838,
+        "total": 1102.6586056686938,
+        "encoder_len": 72,
+        "decoded_tokens": 14
+      },
+      "convert_ms": 8.610439021140337,
+      "pose_total_ms": 1797.521400032565,
+      "frames_in": 64,
+      "frames_used": 64,
+      "sentence_total_ms": 2908.790444722399,
+      "imread_total_ms": 441.0484526306391,
+      "sentence_excl_imread_ms": 2467.74199209176,
+      "duration_s": 2.666,
+      "rtf": 1.0910691840669164,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.891,
+        "p95": 8.303
+      },
+      "preprocess_ms": {
+        "mean": 6.181,
+        "p95": 6.78
+      },
+      "trt_ms": {
+        "mean": 13.585,
+        "p95": 14.366
+      },
+      "postprocess_ms": {
+        "mean": 1.333,
+        "p95": 1.53
+      },
+      "tag": "c5r0",
+      "J": 15.295,
+      "dyn_J": 4.366
+    },
+    {
+      "clip": "W5m8NDOi6V8-00:05:47.500-00:05:50.166",
+      "text": "We can measure how many those diseases are sick.",
+      "lm_ms": {
+        "gcn": 62.18239408917725,
+        "encoder": 45.01911695115268,
+        "decoder": 922.6128361187875,
+        "total": 1029.8143471591175,
+        "encoder_len": 72,
+        "decoded_tokens": 14
+      },
+      "convert_ms": 10.087877046316862,
+      "pose_total_ms": 1649.0201849956065,
+      "frames_in": 64,
+      "frames_used": 64,
+      "sentence_total_ms": 2688.922409201041,
+      "imread_total_ms": 340.3086999896914,
+      "sentence_excl_imread_ms": 2348.6137092113495,
+      "duration_s": 2.666,
+      "rtf": 1.0085980529636314,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.317,
+        "p95": 6.754
+      },
+      "preprocess_ms": {
+        "mean": 5.442,
+        "p95": 6.276
+      },
+      "trt_ms": {
+        "mean": 13.579,
+        "p95": 14.241
+      },
+      "postprocess_ms": {
+        "mean": 1.333,
+        "p95": 1.532
+      },
+      "tag": "c5r1",
+      "J": 14.191,
+      "dyn_J": 4.029
+    },
+    {
+      "clip": "W5m8NDOi6V8-00:05:47.500-00:05:50.166",
+      "text": "We can measure how many those diseases are sick.",
+      "lm_ms": {
+        "gcn": 58.201581006869674,
+        "encoder": 49.856234109029174,
+        "decoder": 927.939215907827,
+        "total": 1035.9970310237259,
+        "encoder_len": 72,
+        "decoded_tokens": 14
+      },
+      "convert_ms": 9.41250380128622,
+      "pose_total_ms": 1628.631604136899,
+      "frames_in": 64,
+      "frames_used": 64,
+      "sentence_total_ms": 2674.041138961911,
+      "imread_total_ms": 330.7698639109731,
+      "sentence_excl_imread_ms": 2343.271275050938,
+      "duration_s": 2.666,
+      "rtf": 1.0030161811560057,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.168,
+        "p95": 5.84
+      },
+      "preprocess_ms": {
+        "mean": 5.466,
+        "p95": 6.175
+      },
+      "trt_ms": {
+        "mean": 13.426,
+        "p95": 14.249
+      },
+      "postprocess_ms": {
+        "mean": 1.297,
+        "p95": 1.561
+      },
+      "tag": "c5r2",
+      "J": 14.392,
+      "dyn_J": 4.23
+    },
+    {
+      "clip": "c2JEjHSoKT0-00:01:31.433-00:01:34.333",
+      "text": "You have to find accommodations that you need.",
+      "lm_ms": {
+        "gcn": 124.17377787642181,
+        "encoder": 40.07252398878336,
+        "decoder": 1075.9367919526994,
+        "total": 1240.1830938179046,
+        "encoder_len": 78,
+        "decoded_tokens": 11
+      },
+      "convert_ms": 8.648552000522614,
+      "pose_total_ms": 1842.2752290498465,
+      "frames_in": 70,
+      "frames_used": 70,
+      "sentence_total_ms": 3091.1068748682737,
+      "imread_total_ms": 480.2199087571353,
+      "sentence_excl_imread_ms": 2610.8869661111385,
+      "duration_s": 2.9,
+      "rtf": 1.0658989223683704,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.86,
+        "p95": 8.27
+      },
+      "preprocess_ms": {
+        "mean": 4.643,
+        "p95": 5.825
+      },
+      "trt_ms": {
+        "mean": 13.414,
+        "p95": 14.285
+      },
+      "postprocess_ms": {
+        "mean": 1.311,
+        "p95": 1.554
+      },
+      "tag": "c6r0",
+      "J": 16.67,
+      "dyn_J": 4.974
+    },
+    {
+      "clip": "c2JEjHSoKT0-00:01:31.433-00:01:34.333",
+      "text": "You have to find accommodations that you need.",
+      "lm_ms": {
+        "gcn": 63.85593209415674,
+        "encoder": 45.82911706529558,
+        "decoder": 1064.2604420427233,
+        "total": 1173.9454912021756,
+        "encoder_len": 78,
+        "decoded_tokens": 11
+      },
+      "convert_ms": 9.106130106374621,
+      "pose_total_ms": 1699.4381539989263,
+      "frames_in": 70,
+      "frames_used": 70,
+      "sentence_total_ms": 2882.4897753074765,
+      "imread_total_ms": 379.0249808225781,
+      "sentence_excl_imread_ms": 2503.4647944848984,
+      "duration_s": 2.9,
+      "rtf": 0.9939619914853368,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.415,
+        "p95": 6.277
+      },
+      "preprocess_ms": {
+        "mean": 4.299,
+        "p95": 4.847
+      },
+      "trt_ms": {
+        "mean": 13.307,
+        "p95": 14.197
+      },
+      "postprocess_ms": {
+        "mean": 1.176,
+        "p95": 1.424
+      },
+      "tag": "c6r1",
+      "J": 15.606,
+      "dyn_J": 4.676
+    },
+    {
+      "clip": "c2JEjHSoKT0-00:01:31.433-00:01:34.333",
+      "text": "You have to find accommodations that you need.",
+      "lm_ms": {
+        "gcn": 60.861313017085195,
+        "encoder": 39.73456611856818,
+        "decoder": 1069.9168140999973,
+        "total": 1170.5126932356507,
+        "encoder_len": 78,
+        "decoded_tokens": 11
+      },
+      "convert_ms": 8.238303940743208,
+      "pose_total_ms": 1634.9265698809177,
+      "frames_in": 70,
+      "frames_used": 70,
+      "sentence_total_ms": 2813.6775670573115,
+      "imread_total_ms": 368.1037458591163,
+      "sentence_excl_imread_ms": 2445.573821198195,
+      "duration_s": 2.9,
+      "rtf": 0.970233643812866,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.259,
+        "p95": 6.2
+      },
+      "preprocess_ms": {
+        "mean": 4.213,
+        "p95": 4.72
+      },
+      "trt_ms": {
+        "mean": 12.676,
+        "p95": 13.649
+      },
+      "postprocess_ms": {
+        "mean": 1.132,
+        "p95": 1.366
+      },
+      "tag": "c6r2",
+      "J": 15.266,
+      "dyn_J": 4.721
+    },
+    {
+      "clip": "wH3lJm0Typ0-00:17:52.033-00:17:55.433",
+      "text": "They could see the possibilities of me being successful.",
+      "lm_ms": {
+        "gcn": 126.57315493561327,
+        "encoder": 47.63257596641779,
+        "decoder": 1072.385252919048,
+        "total": 1246.5909838210791,
+        "encoder_len": 90,
+        "decoded_tokens": 16
+      },
+      "convert_ms": 11.826919158920646,
+      "pose_total_ms": 2248.5197531059384,
+      "frames_in": 82,
+      "frames_used": 82,
+      "sentence_total_ms": 3506.937656085938,
+      "imread_total_ms": 527.6054437272251,
+      "sentence_excl_imread_ms": 2979.332212358713,
+      "duration_s": 3.4,
+      "rtf": 1.0314522517899818,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.434,
+        "p95": 8.087
+      },
+      "preprocess_ms": {
+        "mean": 6.151,
+        "p95": 7.264
+      },
+      "trt_ms": {
+        "mean": 13.443,
+        "p95": 14.381
+      },
+      "postprocess_ms": {
+        "mean": 1.304,
+        "p95": 1.57
+      },
+      "tag": "c7r0",
+      "J": 18.621,
+      "dyn_J": 5.391
+    },
+    {
+      "clip": "wH3lJm0Typ0-00:17:52.033-00:17:55.433",
+      "text": "They could see the possibilities of me being successful.",
+      "lm_ms": {
+        "gcn": 63.273074105381966,
+        "encoder": 51.39012215659022,
+        "decoder": 1068.5216640122235,
+        "total": 1183.1848602741957,
+        "encoder_len": 90,
+        "decoded_tokens": 16
+      },
+      "convert_ms": 12.305200099945068,
+      "pose_total_ms": 2022.2671970259398,
+      "frames_in": 82,
+      "frames_used": 82,
+      "sentence_total_ms": 3217.7572574000806,
+      "imread_total_ms": 405.3782031405717,
+      "sentence_excl_imread_ms": 2812.379054259509,
+      "duration_s": 3.4,
+      "rtf": 0.9463991933529649,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.944,
+        "p95": 5.988
+      },
+      "preprocess_ms": {
+        "mean": 5.515,
+        "p95": 6.749
+      },
+      "trt_ms": {
+        "mean": 12.794,
+        "p95": 13.712
+      },
+      "postprocess_ms": {
+        "mean": 1.318,
+        "p95": 1.559
+      },
+      "tag": "c7r1",
+      "J": 17.297,
+      "dyn_J": 5.026
+    },
+    {
+      "clip": "wH3lJm0Typ0-00:17:52.033-00:17:55.433",
+      "text": "They could see the possibilities of me being successful.",
+      "lm_ms": {
+        "gcn": 60.717375949025154,
+        "encoder": 49.615078838542104,
+        "decoder": 1076.7068229615688,
+        "total": 1187.039277749136,
+        "encoder_len": 90,
+        "decoded_tokens": 16
+      },
+      "convert_ms": 11.968489969149232,
+      "pose_total_ms": 1987.6226619817317,
+      "frames_in": 82,
+      "frames_used": 82,
+      "sentence_total_ms": 3186.630429700017,
+      "imread_total_ms": 397.2944675479084,
+      "sentence_excl_imread_ms": 2789.3359621521086,
+      "duration_s": 3.4,
+      "rtf": 0.9372442440294168,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.845,
+        "p95": 5.937
+      },
+      "preprocess_ms": {
+        "mean": 5.296,
+        "p95": 6.254
+      },
+      "trt_ms": {
+        "mean": 12.734,
+        "p95": 13.715
+      },
+      "postprocess_ms": {
+        "mean": 1.274,
+        "p95": 1.523
+      },
+      "tag": "c7r2",
+      "J": 17.405,
+      "dyn_J": 5.517
+    },
+    {
+      "clip": "sfNL5tR2Now-00:06:05.400-00:06:09.066",
+      "text": "I'm really excited for a real process!",
+      "lm_ms": {
+        "gcn": 131.5818631555885,
+        "encoder": 42.654784163460135,
+        "decoder": 1075.4720540717244,
+        "total": 1249.708701390773,
+        "encoder_len": 96,
+        "decoded_tokens": 14
+      },
+      "convert_ms": 14.634076971560717,
+      "pose_total_ms": 2396.2461969349533,
+      "frames_in": 88,
+      "frames_used": 88,
+      "sentence_total_ms": 3660.588975297287,
+      "imread_total_ms": 505.3479396738112,
+      "sentence_excl_imread_ms": 3155.241035623476,
+      "duration_s": 3.666,
+      "rtf": 0.9985239976261012,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.743,
+        "p95": 6.911
+      },
+      "preprocess_ms": {
+        "mean": 6.473,
+        "p95": 7.051
+      },
+      "trt_ms": {
+        "mean": 13.564,
+        "p95": 14.3
+      },
+      "postprocess_ms": {
+        "mean": 1.353,
+        "p95": 1.547
+      },
+      "tag": "c8r0",
+      "J": 19.399,
+      "dyn_J": 5.593
+    },
+    {
+      "clip": "sfNL5tR2Now-00:06:05.400-00:06:09.066",
+      "text": "I'm really excited for a real process!",
+      "lm_ms": {
+        "gcn": 65.51980599761009,
+        "encoder": 51.55428615398705,
+        "decoder": 1077.9337720014155,
+        "total": 1195.0078641530126,
+        "encoder_len": 96,
+        "decoded_tokens": 14
+      },
+      "convert_ms": 11.87661592848599,
+      "pose_total_ms": 2174.10693410784,
+      "frames_in": 88,
+      "frames_used": 88,
+      "sentence_total_ms": 3380.9914141893387,
+      "imread_total_ms": 375.03028963692486,
+      "sentence_excl_imread_ms": 3005.961124552414,
+      "duration_s": 3.666,
+      "rtf": 0.9222562504608125,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.262,
+        "p95": 4.938
+      },
+      "preprocess_ms": {
+        "mean": 5.595,
+        "p95": 6.33
+      },
+      "trt_ms": {
+        "mean": 13.457,
+        "p95": 14.185
+      },
+      "postprocess_ms": {
+        "mean": 1.297,
+        "p95": 1.499
+      },
+      "tag": "c8r1",
+      "J": 17.98,
+      "dyn_J": 5.133
+    },
+    {
+      "clip": "sfNL5tR2Now-00:06:05.400-00:06:09.066",
+      "text": "I'm really excited for a real process!",
+      "lm_ms": {
+        "gcn": 62.8948921803385,
+        "encoder": 42.33103385195136,
+        "decoder": 1082.090021111071,
+        "total": 1187.315947143361,
+        "encoder_len": 96,
+        "decoded_tokens": 14
+      },
+      "convert_ms": 11.646500090137124,
+      "pose_total_ms": 2179.9478619359434,
+      "frames_in": 88,
+      "frames_used": 88,
+      "sentence_total_ms": 3378.9103091694415,
+      "imread_total_ms": 376.3399536255747,
+      "sentence_excl_imread_ms": 3002.5703555438668,
+      "duration_s": 3.666,
+      "rtf": 0.9216885731504205,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.277,
+        "p95": 5.062
+      },
+      "preprocess_ms": {
+        "mean": 5.677,
+        "p95": 6.646
+      },
+      "trt_ms": {
+        "mean": 13.395,
+        "p95": 14.199
+      },
+      "postprocess_ms": {
+        "mean": 1.328,
+        "p95": 1.536
+      },
+      "tag": "c8r2",
+      "J": 17.774,
+      "dyn_J": 5.119
+    },
+    {
+      "clip": "PYbUwpYMx0A-00:12:26.000-00:12:30.000",
+      "text": "Remember to like us on Facebook and follow us on Twitter.",
+      "lm_ms": {
+        "gcn": 125.31988718546927,
+        "encoder": 38.670675130560994,
+        "decoder": 1273.6742501147091,
+        "total": 1437.6648124307394,
+        "encoder_len": 104,
+        "decoded_tokens": 16
+      },
+      "convert_ms": 11.314077069982886,
+      "pose_total_ms": 2643.2919630315155,
+      "frames_in": 96,
+      "frames_used": 96,
+      "sentence_total_ms": 4092.2708525322378,
+      "imread_total_ms": 593.3230372611433,
+      "sentence_excl_imread_ms": 3498.9478152710944,
+      "duration_s": 4.0,
+      "rtf": 1.0230677131330594,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.18,
+        "p95": 7.59
+      },
+      "preprocess_ms": {
+        "mean": 6.457,
+        "p95": 7.335
+      },
+      "trt_ms": {
+        "mean": 13.408,
+        "p95": 14.312
+      },
+      "postprocess_ms": {
+        "mean": 1.39,
+        "p95": 1.621
+      },
+      "tag": "c9r0",
+      "J": 21.89,
+      "dyn_J": 6.359
+    },
+    {
+      "clip": "PYbUwpYMx0A-00:12:26.000-00:12:30.000",
+      "text": "Remember to like us on Facebook and follow us on Twitter.",
+      "lm_ms": {
+        "gcn": 60.47990103252232,
+        "encoder": 50.869409926235676,
+        "decoder": 1280.750749167055,
+        "total": 1392.100060125813,
+        "encoder_len": 104,
+        "decoded_tokens": 16
+      },
+      "convert_ms": 12.348592979833484,
+      "pose_total_ms": 2383.5158040747046,
+      "frames_in": 96,
+      "frames_used": 96,
+      "sentence_total_ms": 3787.964457180351,
+      "imread_total_ms": 457.5834684073925,
+      "sentence_excl_imread_ms": 3330.3809887729585,
+      "duration_s": 4.0,
+      "rtf": 0.9469911142950878,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.766,
+        "p95": 5.772
+      },
+      "preprocess_ms": {
+        "mean": 5.651,
+        "p95": 6.456
+      },
+      "trt_ms": {
+        "mean": 13.002,
+        "p95": 13.992
+      },
+      "postprocess_ms": {
+        "mean": 1.315,
+        "p95": 1.528
+      },
+      "tag": "c9r1",
+      "J": 20.264,
+      "dyn_J": 5.883
+    },
+    {
+      "clip": "PYbUwpYMx0A-00:12:26.000-00:12:30.000",
+      "text": "Remember to like us on Facebook and follow us on Twitter.",
+      "lm_ms": {
+        "gcn": 71.41880411654711,
+        "encoder": 49.692842876538634,
+        "decoder": 1282.6031141448766,
+        "total": 1403.7147611379623,
+        "encoder_len": 104,
+        "decoded_tokens": 16
+      },
+      "convert_ms": 11.551426025107503,
+      "pose_total_ms": 2445.1604809146374,
+      "frames_in": 96,
+      "frames_used": 96,
+      "sentence_total_ms": 3860.4266680777073,
+      "imread_total_ms": 457.5818309094757,
+      "sentence_excl_imread_ms": 3402.8448371682316,
+      "duration_s": 4.0,
+      "rtf": 0.9651066670194268,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.766,
+        "p95": 5.772
+      },
+      "preprocess_ms": {
+        "mean": 5.845,
+        "p95": 7.114
+      },
+      "trt_ms": {
+        "mean": 13.439,
+        "p95": 14.403
+      },
+      "postprocess_ms": {
+        "mean": 1.325,
+        "p95": 1.586
+      },
+      "tag": "c9r2",
+      "J": 20.534,
+      "dyn_J": 5.962
+    },
+    {
+      "clip": "PYbUwpYMx0A-00:02:23.633-00:02:28.033",
+      "text": "She forced the girl into a SUV.",
+      "lm_ms": {
+        "gcn": 145.38124180398881,
+        "encoder": 47.32223693281412,
+        "decoder": 757.4540718924254,
+        "total": 950.1575506292284,
+        "encoder_len": 114,
+        "decoded_tokens": 11
+      },
+      "convert_ms": 16.99674897827208,
+      "pose_total_ms": 2944.112620083615,
+      "frames_in": 106,
+      "frames_used": 106,
+      "sentence_total_ms": 3911.2669196911156,
+      "imread_total_ms": 660.9746797475964,
+      "sentence_excl_imread_ms": 3250.2922399435192,
+      "duration_s": 4.4,
+      "rtf": 0.8889242999297989,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.236,
+        "p95": 7.517
+      },
+      "preprocess_ms": {
+        "mean": 6.6,
+        "p95": 7.489
+      },
+      "trt_ms": {
+        "mean": 13.466,
+        "p95": 14.401
+      },
+      "postprocess_ms": {
+        "mean": 1.374,
+        "p95": 1.577
+      },
+      "tag": "c10r0",
+      "J": 20.611,
+      "dyn_J": 5.655
+    },
+    {
+      "clip": "PYbUwpYMx0A-00:02:23.633-00:02:28.033",
+      "text": "She forced the girl into a SUV.",
+      "lm_ms": {
+        "gcn": 71.71308295801282,
+        "encoder": 52.91021917946637,
+        "decoder": 760.6485078576952,
+        "total": 885.2718099951744,
+        "encoder_len": 114,
+        "decoded_tokens": 11
+      },
+      "convert_ms": 13.256995007395744,
+      "pose_total_ms": 2761.722736991942,
+      "frames_in": 106,
+      "frames_used": 106,
+      "sentence_total_ms": 3660.251541994512,
+      "imread_total_ms": 512.9043329507113,
+      "sentence_excl_imread_ms": 3147.347209043801,
+      "duration_s": 4.4,
+      "rtf": 0.8318753504532981,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.839,
+        "p95": 5.823
+      },
+      "preprocess_ms": {
+        "mean": 5.975,
+        "p95": 7.151
+      },
+      "trt_ms": {
+        "mean": 13.781,
+        "p95": 14.378
+      },
+      "postprocess_ms": {
+        "mean": 1.363,
+        "p95": 1.574
+      },
+      "tag": "c10r1",
+      "J": 18.706,
+      "dyn_J": 4.901
+    },
+    {
+      "clip": "PYbUwpYMx0A-00:02:23.633-00:02:28.033",
+      "text": "She forced the girl into a SUV.",
+      "lm_ms": {
+        "gcn": 66.09623692929745,
+        "encoder": 48.61224698834121,
+        "decoder": 758.3151869475842,
+        "total": 873.0236708652228,
+        "encoder_len": 114,
+        "decoded_tokens": 11
+      },
+      "convert_ms": 13.335939962416887,
+      "pose_total_ms": 2601.7189528793097,
+      "frames_in": 106,
+      "frames_used": 106,
+      "sentence_total_ms": 3488.0785637069494,
+      "imread_total_ms": 458.8632856030017,
+      "sentence_excl_imread_ms": 3029.2152781039476,
+      "duration_s": 4.4,
+      "rtf": 0.7927451281152157,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.329,
+        "p95": 5.257
+      },
+      "preprocess_ms": {
+        "mean": 5.292,
+        "p95": 6.447
+      },
+      "trt_ms": {
+        "mean": 13.502,
+        "p95": 14.238
+      },
+      "postprocess_ms": {
+        "mean": 1.325,
+        "p95": 1.545
+      },
+      "tag": "c10r2",
+      "J": 18.267,
+      "dyn_J": 5.037
+    },
+    {
+      "clip": "6ozfmRow9e0-00:00:04.300-00:00:09.133",
+      "text": "The TTY requires a Video Relay Service (VRS) to provide equal captioning.",
+      "lm_ms": {
+        "gcn": 126.60414190031588,
+        "encoder": 38.998682983219624,
+        "decoder": 1748.7955689430237,
+        "total": 1914.3983938265592,
+        "encoder_len": 124,
+        "decoded_tokens": 22
+      },
+      "convert_ms": 19.12939897738397,
+      "pose_total_ms": 3073.7351819407195,
+      "frames_in": 116,
+      "frames_used": 116,
+      "sentence_total_ms": 5007.262974744663,
+      "imread_total_ms": 521.0449444130063,
+      "sentence_excl_imread_ms": 4486.218030331656,
+      "duration_s": 4.833,
+      "rtf": 1.0360568952502922,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.492,
+        "p95": 5.563
+      },
+      "preprocess_ms": {
+        "mean": 6.828,
+        "p95": 7.256
+      },
+      "trt_ms": {
+        "mean": 13.688,
+        "p95": 14.269
+      },
+      "postprocess_ms": {
+        "mean": 1.389,
+        "p95": 1.571
+      },
+      "tag": "c11r0",
+      "J": 27.042,
+      "dyn_J": 8.06
+    },
+    {
+      "clip": "6ozfmRow9e0-00:00:04.300-00:00:09.133",
+      "text": "The TTY requires a Video Relay Service (VRS) to provide equal captioning.",
+      "lm_ms": {
+        "gcn": 66.74341903999448,
+        "encoder": 52.70685604773462,
+        "decoder": 1760.027834912762,
+        "total": 1879.4781100004911,
+        "encoder_len": 124,
+        "decoded_tokens": 22
+      },
+      "convert_ms": 14.559549046680331,
+      "pose_total_ms": 2718.842339934781,
+      "frames_in": 116,
+      "frames_used": 116,
+      "sentence_total_ms": 4612.879998981953,
+      "imread_total_ms": 359.27880997769535,
+      "sentence_excl_imread_ms": 4253.601189004257,
+      "duration_s": 4.833,
+      "rtf": 0.9544547897748712,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 3.097,
+        "p95": 3.638
+      },
+      "preprocess_ms": {
+        "mean": 5.911,
+        "p95": 7.084
+      },
+      "trt_ms": {
+        "mean": 13.024,
+        "p95": 14.228
+      },
+      "postprocess_ms": {
+        "mean": 1.314,
+        "p95": 1.562
+      },
+      "tag": "c11r1",
+      "J": 25.334,
+      "dyn_J": 7.694
+    },
+    {
+      "clip": "6ozfmRow9e0-00:00:04.300-00:00:09.133",
+      "text": "The TTY requires a Video Relay Service (VRS) to provide equal captioning.",
+      "lm_ms": {
+        "gcn": 71.97379413992167,
+        "encoder": 54.470794973894954,
+        "decoder": 1768.0171891115606,
+        "total": 1894.4617782253772,
+        "encoder_len": 124,
+        "decoded_tokens": 22
+      },
+      "convert_ms": 17.559031955897808,
+      "pose_total_ms": 2694.516541901976,
+      "frames_in": 116,
+      "frames_used": 116,
+      "sentence_total_ms": 4606.537352083251,
+      "imread_total_ms": 360.1861256174743,
+      "sentence_excl_imread_ms": 4246.351226465777,
+      "duration_s": 4.833,
+      "rtf": 0.9531424274949826,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 3.105,
+        "p95": 3.644
+      },
+      "preprocess_ms": {
+        "mean": 5.938,
+        "p95": 7.049
+      },
+      "trt_ms": {
+        "mean": 12.788,
+        "p95": 14.045
+      },
+      "postprocess_ms": {
+        "mean": 1.303,
+        "p95": 1.533
+      },
+      "tag": "c11r2",
+      "J": 25.014,
+      "dyn_J": 7.566
+    },
+    {
+      "clip": "2MnvFrB5ljQ-00:01:53.066-00:01:58.233",
+      "text": "Hi, I'm Alicia and I've worked with the Outreach committee.",
+      "lm_ms": {
+        "gcn": 121.84808310121298,
+        "encoder": 38.18702092394233,
+        "decoder": 1426.839318824932,
+        "total": 1586.8744228500873,
+        "encoder_len": 132,
+        "decoded_tokens": 21
+      },
+      "convert_ms": 14.76124906912446,
+      "pose_total_ms": 3448.9073120057583,
+      "frames_in": 124,
+      "frames_used": 124,
+      "sentence_total_ms": 5050.54298392497,
+      "imread_total_ms": 810.069726081565,
+      "sentence_excl_imread_ms": 4240.473257843405,
+      "duration_s": 5.167,
+      "rtf": 0.9774613864766731,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.533,
+        "p95": 7.883
+      },
+      "preprocess_ms": {
+        "mean": 6.487,
+        "p95": 7.387
+      },
+      "trt_ms": {
+        "mean": 13.335,
+        "p95": 14.27
+      },
+      "postprocess_ms": {
+        "mean": 1.362,
+        "p95": 1.594
+      },
+      "tag": "c12r0",
+      "J": 27.239,
+      "dyn_J": 8.066
+    },
+    {
+      "clip": "2MnvFrB5ljQ-00:01:53.066-00:01:58.233",
+      "text": "Hi, I'm Alicia and I've worked with the Outreach committee.",
+      "lm_ms": {
+        "gcn": 81.61500818096101,
+        "encoder": 60.99281087517738,
+        "decoder": 1453.9618138223886,
+        "total": 1596.569632878527,
+        "encoder_len": 132,
+        "decoded_tokens": 21
+      },
+      "convert_ms": 17.349235946312547,
+      "pose_total_ms": 2913.7648509349674,
+      "frames_in": 124,
+      "frames_used": 124,
+      "sentence_total_ms": 4527.683719759807,
+      "imread_total_ms": 517.6329535897821,
+      "sentence_excl_imread_ms": 4010.050766170025,
+      "duration_s": 5.167,
+      "rtf": 0.876269347737528,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.174,
+        "p95": 5.357
+      },
+      "preprocess_ms": {
+        "mean": 4.949,
+        "p95": 5.857
+      },
+      "trt_ms": {
+        "mean": 12.993,
+        "p95": 14.115
+      },
+      "postprocess_ms": {
+        "mean": 1.295,
+        "p95": 1.628
+      },
+      "tag": "c12r1",
+      "J": 24.456,
+      "dyn_J": 7.199
+    },
+    {
+      "clip": "2MnvFrB5ljQ-00:01:53.066-00:01:58.233",
+      "text": "Hi, I'm Alicia and I've worked with the Outreach committee.",
+      "lm_ms": {
+        "gcn": 76.09154097735882,
+        "encoder": 51.24324490316212,
+        "decoder": 1436.8766259867698,
+        "total": 1564.2114118672907,
+        "encoder_len": 132,
+        "decoded_tokens": 21
+      },
+      "convert_ms": 15.11613605543971,
+      "pose_total_ms": 3104.580903891474,
+      "frames_in": 124,
+      "frames_used": 124,
+      "sentence_total_ms": 4683.908451814204,
+      "imread_total_ms": 595.5961185973138,
+      "sentence_excl_imread_ms": 4088.3123332168907,
+      "duration_s": 5.167,
+      "rtf": 0.9065044420000397,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.803,
+        "p95": 5.567
+      },
+      "preprocess_ms": {
+        "mean": 5.762,
+        "p95": 6.66
+      },
+      "trt_ms": {
+        "mean": 13.059,
+        "p95": 14.229
+      },
+      "postprocess_ms": {
+        "mean": 1.32,
+        "p95": 1.539
+      },
+      "tag": "c12r2",
+      "J": 25.14,
+      "dyn_J": 7.309
+    },
+    {
+      "clip": "ov4V4iCiM_s-00:01:11.466-00:01:17.066",
+      "text": "I can't do it because they don't know how to do it and they don't know how to do it and they don't know how to do it.",
+      "lm_ms": {
+        "gcn": 120.77132891863585,
+        "encoder": 39.05555000528693,
+        "decoder": 2855.353882070631,
+        "total": 3015.1807609945536,
+        "encoder_len": 142,
+        "decoded_tokens": 42
+      },
+      "convert_ms": 15.902135986834764,
+      "pose_total_ms": 4031.924080103636,
+      "frames_in": 134,
+      "frames_used": 134,
+      "sentence_total_ms": 7063.006977085024,
+      "imread_total_ms": 1343.1771979667246,
+      "sentence_excl_imread_ms": 5719.8297791182995,
+      "duration_s": 5.6,
+      "rtf": 1.26125124590804,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 10.024,
+        "p95": 11.794
+      },
+      "preprocess_ms": {
+        "mean": 4.983,
+        "p95": 5.849
+      },
+      "trt_ms": {
+        "mean": 13.624,
+        "p95": 14.45
+      },
+      "postprocess_ms": {
+        "mean": 1.367,
+        "p95": 1.667
+      },
+      "tag": "c13r0",
+      "J": 38.715,
+      "dyn_J": 11.872
+    },
+    {
+      "clip": "ov4V4iCiM_s-00:01:11.466-00:01:17.066",
+      "text": "I can't do it because they don't know how to do it and they don't know how to do it and they don't know how to do it.",
+      "lm_ms": {
+        "gcn": 74.77362710051239,
+        "encoder": 49.852754920721054,
+        "decoder": 2868.1004669051617,
+        "total": 2992.726848926395,
+        "encoder_len": 142,
+        "decoded_tokens": 42
+      },
+      "convert_ms": 19.666017964482307,
+      "pose_total_ms": 3628.2731308601797,
+      "frames_in": 134,
+      "frames_used": 134,
+      "sentence_total_ms": 6640.665997751057,
+      "imread_total_ms": 1072.1271520014852,
+      "sentence_excl_imread_ms": 5568.538845749572,
+      "duration_s": 5.6,
+      "rtf": 1.1858332138841174,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 8.001,
+        "p95": 9.412
+      },
+      "preprocess_ms": {
+        "mean": 4.441,
+        "p95": 5.11
+      },
+      "trt_ms": {
+        "mean": 13.238,
+        "p95": 14.308
+      },
+      "postprocess_ms": {
+        "mean": 1.309,
+        "p95": 1.555
+      },
+      "tag": "c13r1",
+      "J": 36.537,
+      "dyn_J": 11.228
+    },
+    {
+      "clip": "ov4V4iCiM_s-00:01:11.466-00:01:17.066",
+      "text": "I can't do it because they don't know how to do it and they don't know how to do it and they don't know how to do it.",
+      "lm_ms": {
+        "gcn": 75.67611010745168,
+        "encoder": 48.14465809613466,
+        "decoder": 2867.8216428961605,
+        "total": 2991.642411099747,
+        "encoder_len": 142,
+        "decoded_tokens": 42
+      },
+      "convert_ms": 12.894300976768136,
+      "pose_total_ms": 3611.135105136782,
+      "frames_in": 134,
+      "frames_used": 134,
+      "sentence_total_ms": 6615.671817213297,
+      "imread_total_ms": 1067.9743823129684,
+      "sentence_excl_imread_ms": 5547.6974349003285,
+      "duration_s": 5.6,
+      "rtf": 1.1813699673595173,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 7.97,
+        "p95": 9.292
+      },
+      "preprocess_ms": {
+        "mean": 4.381,
+        "p95": 5.078
+      },
+      "trt_ms": {
+        "mean": 13.219,
+        "p95": 14.327
+      },
+      "postprocess_ms": {
+        "mean": 1.289,
+        "p95": 1.52
+      },
+      "tag": "c13r2",
+      "J": 36.327,
+      "dyn_J": 11.209
+    },
+    {
+      "clip": "qilEmtLS5Qk-00:02:09.200-00:02:15.166",
+      "text": "Other states including New York, Kansas and Arizona have suspended their stay-at-home orders.",
+      "lm_ms": {
+        "gcn": 141.07029209844768,
+        "encoder": 46.7896549962461,
+        "decoder": 1782.3570759501308,
+        "total": 1970.2170230448246,
+        "encoder_len": 151,
+        "decoded_tokens": 26
+      },
+      "convert_ms": 21.620552986860275,
+      "pose_total_ms": 3496.104754973203,
+      "frames_in": 143,
+      "frames_used": 143,
+      "sentence_total_ms": 5487.942331004888,
+      "imread_total_ms": 455.7632580399513,
+      "sentence_excl_imread_ms": 5032.1790729649365,
+      "duration_s": 5.966,
+      "rtf": 0.9198696498499644,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 3.187,
+        "p95": 4.17
+      },
+      "preprocess_ms": {
+        "mean": 6.687,
+        "p95": 7.021
+      },
+      "trt_ms": {
+        "mean": 13.129,
+        "p95": 14.143
+      },
+      "postprocess_ms": {
+        "mean": 1.346,
+        "p95": 1.511
+      },
+      "tag": "c14r0",
+      "J": 30.182,
+      "dyn_J": 9.282
+    },
+    {
+      "clip": "qilEmtLS5Qk-00:02:09.200-00:02:15.166",
+      "text": "Other states including New York, Kansas and Arizona have suspended their stay-at-home orders.",
+      "lm_ms": {
+        "gcn": 84.28472909145057,
+        "encoder": 61.82495993562043,
+        "decoder": 1792.4213199876249,
+        "total": 1938.5310090146959,
+        "encoder_len": 151,
+        "decoded_tokens": 26
+      },
+      "convert_ms": 17.93414494022727,
+      "pose_total_ms": 3282.5335459783673,
+      "frames_in": 143,
+      "frames_used": 143,
+      "sentence_total_ms": 5238.9986999332905,
+      "imread_total_ms": 319.26897214725614,
+      "sentence_excl_imread_ms": 4919.729727786034,
+      "duration_s": 5.966,
+      "rtf": 0.8781425913398073,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 2.233,
+        "p95": 2.518
+      },
+      "preprocess_ms": {
+        "mean": 6.183,
+        "p95": 7.032
+      },
+      "trt_ms": {
+        "mean": 13.113,
+        "p95": 14.231
+      },
+      "postprocess_ms": {
+        "mean": 1.331,
+        "p95": 1.52
+      },
+      "tag": "c14r1",
+      "J": 28.626,
+      "dyn_J": 8.685
+    },
+    {
+      "clip": "qilEmtLS5Qk-00:02:09.200-00:02:15.166",
+      "text": "Other states including New York, Kansas and Arizona have suspended their stay-at-home orders.",
+      "lm_ms": {
+        "gcn": 86.07058902271092,
+        "encoder": 54.84485486522317,
+        "decoder": 1786.1456589307636,
+        "total": 1927.0611028186977,
+        "encoder_len": 151,
+        "decoded_tokens": 26
+      },
+      "convert_ms": 17.731228144839406,
+      "pose_total_ms": 3290.391999995336,
+      "frames_in": 143,
+      "frames_used": 143,
+      "sentence_total_ms": 5235.184330958873,
+      "imread_total_ms": 319.7388381231576,
+      "sentence_excl_imread_ms": 4915.445492835715,
+      "duration_s": 5.966,
+      "rtf": 0.8775032401875416,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 2.236,
+        "p95": 2.493
+      },
+      "preprocess_ms": {
+        "mean": 6.208,
+        "p95": 7.011
+      },
+      "trt_ms": {
+        "mean": 13.131,
+        "p95": 14.132
+      },
+      "postprocess_ms": {
+        "mean": 1.337,
+        "p95": 1.54
+      },
+      "tag": "c14r2",
+      "J": 28.441,
+      "dyn_J": 8.5
+    },
+    {
+      "clip": "IsEzvnueFQk-00:00:33.000-00:00:39.366",
+      "text": "NLTC is a huge success because without this opportunity, we can't learn.",
+      "lm_ms": {
+        "gcn": 76.41385495662689,
+        "encoder": 52.091105142608285,
+        "decoder": 1650.9609671775252,
+        "total": 1779.4659272767603,
+        "encoder_len": 161,
+        "decoded_tokens": 23
+      },
+      "convert_ms": 18.64743884652853,
+      "pose_total_ms": 3956.1052850913256,
+      "frames_in": 153,
+      "frames_used": 153,
+      "sentence_total_ms": 5754.2186512146145,
+      "imread_total_ms": 886.9788865558803,
+      "sentence_excl_imread_ms": 4867.239764658734,
+      "duration_s": 6.366,
+      "rtf": 0.9038986257013218,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.797,
+        "p95": 7.095
+      },
+      "preprocess_ms": {
+        "mean": 5.431,
+        "p95": 6.271
+      },
+      "trt_ms": {
+        "mean": 13.224,
+        "p95": 14.187
+      },
+      "postprocess_ms": {
+        "mean": 1.309,
+        "p95": 1.56
+      },
+      "tag": "c15r0",
+      "J": 30.724,
+      "dyn_J": 8.866
+    },
+    {
+      "clip": "IsEzvnueFQk-00:00:33.000-00:00:39.366",
+      "text": "NLTC is a huge success because without this opportunity, we can't learn.",
+      "lm_ms": {
+        "gcn": 88.11239013448358,
+        "encoder": 55.44909182935953,
+        "decoder": 1665.8028420060873,
+        "total": 1809.3643239699304,
+        "encoder_len": 161,
+        "decoded_tokens": 23
+      },
+      "convert_ms": 16.367234056815505,
+      "pose_total_ms": 3973.514846060425,
+      "frames_in": 153,
+      "frames_used": 153,
+      "sentence_total_ms": 5799.246404087171,
+      "imread_total_ms": 900.6405426189303,
+      "sentence_excl_imread_ms": 4898.605861468241,
+      "duration_s": 6.366,
+      "rtf": 0.9109717882637718,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.887,
+        "p95": 7.436
+      },
+      "preprocess_ms": {
+        "mean": 5.538,
+        "p95": 6.511
+      },
+      "trt_ms": {
+        "mean": 13.128,
+        "p95": 14.196
+      },
+      "postprocess_ms": {
+        "mean": 1.324,
+        "p95": 1.559
+      },
+      "tag": "c15r1",
+      "J": 30.832,
+      "dyn_J": 8.782
+    },
+    {
+      "clip": "IsEzvnueFQk-00:00:33.000-00:00:39.366",
+      "text": "NLTC is a huge success because without this opportunity, we can't learn.",
+      "lm_ms": {
+        "gcn": 72.97257287427783,
+        "encoder": 58.51206392981112,
+        "decoder": 1653.2343211583793,
+        "total": 1784.7189579624683,
+        "encoder_len": 161,
+        "decoded_tokens": 23
+      },
+      "convert_ms": 20.216621924191713,
+      "pose_total_ms": 4004.7498950734735,
+      "frames_in": 153,
+      "frames_used": 153,
+      "sentence_total_ms": 5809.685474960133,
+      "imread_total_ms": 909.4318537972867,
+      "sentence_excl_imread_ms": 4900.253621162847,
+      "duration_s": 6.366,
+      "rtf": 0.9126116046120223,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.944,
+        "p95": 7.47
+      },
+      "preprocess_ms": {
+        "mean": 5.607,
+        "p95": 6.818
+      },
+      "trt_ms": {
+        "mean": 13.213,
+        "p95": 14.195
+      },
+      "postprocess_ms": {
+        "mean": 1.316,
+        "p95": 1.553
+      },
+      "tag": "c15r2",
+      "J": 31.209,
+      "dyn_J": 8.967
+    },
+    {
+      "clip": "SsQxB7yYxgQ-00:05:10.766-00:05:17.600",
+      "text": "I hope the Camp Taloali site will be safe and not impacted by the bushfires.",
+      "lm_ms": {
+        "gcn": 114.84386306256056,
+        "encoder": 38.2088809274137,
+        "decoder": 1523.7152080517262,
+        "total": 1676.7679520417005,
+        "encoder_len": 172,
+        "decoded_tokens": 21
+      },
+      "convert_ms": 14.354201965034008,
+      "pose_total_ms": 4518.09886097908,
+      "frames_in": 164,
+      "frames_used": 164,
+      "sentence_total_ms": 6209.221014985815,
+      "imread_total_ms": 1049.6067772619426,
+      "sentence_excl_imread_ms": 5159.614237723872,
+      "duration_s": 6.834,
+      "rtf": 0.9085778482566308,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.4,
+        "p95": 8.107
+      },
+      "preprocess_ms": {
+        "mean": 6.058,
+        "p95": 7.187
+      },
+      "trt_ms": {
+        "mean": 13.571,
+        "p95": 14.418
+      },
+      "postprocess_ms": {
+        "mean": 1.423,
+        "p95": 1.766
+      },
+      "tag": "c16r0",
+      "J": 33.712,
+      "dyn_J": 10.128
+    },
+    {
+      "clip": "SsQxB7yYxgQ-00:05:10.766-00:05:17.600",
+      "text": "I hope the Camp Taloali site will be safe and not impacted by the bushfires.",
+      "lm_ms": {
+        "gcn": 80.19287697970867,
+        "encoder": 49.68913900665939,
+        "decoder": 1515.0854180101305,
+        "total": 1644.9674339964986,
+        "encoder_len": 172,
+        "decoded_tokens": 21
+      },
+      "convert_ms": 16.22275193221867,
+      "pose_total_ms": 3862.2923439834267,
+      "frames_in": 164,
+      "frames_used": 164,
+      "sentence_total_ms": 5523.482529912144,
+      "imread_total_ms": 723.4629290178418,
+      "sentence_excl_imread_ms": 4800.019600894302,
+      "duration_s": 6.834,
+      "rtf": 0.808235664312576,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.411,
+        "p95": 5.287
+      },
+      "preprocess_ms": {
+        "mean": 4.769,
+        "p95": 5.683
+      },
+      "trt_ms": {
+        "mean": 13.039,
+        "p95": 14.268
+      },
+      "postprocess_ms": {
+        "mean": 1.245,
+        "p95": 1.526
+      },
+      "tag": "c16r1",
+      "J": 29.955,
+      "dyn_J": 8.863
+    },
+    {
+      "clip": "SsQxB7yYxgQ-00:05:10.766-00:05:17.600",
+      "text": "I hope the Camp Taloali site will be safe and not impacted by the bushfires.",
+      "lm_ms": {
+        "gcn": 86.69665409252048,
+        "encoder": 46.47345980629325,
+        "decoder": 1508.9431330561638,
+        "total": 1642.1132469549775,
+        "encoder_len": 172,
+        "decoded_tokens": 21
+      },
+      "convert_ms": 13.894865987822413,
+      "pose_total_ms": 3851.6414761543274,
+      "frames_in": 164,
+      "frames_used": 164,
+      "sentence_total_ms": 5507.649589097127,
+      "imread_total_ms": 713.232783600688,
+      "sentence_excl_imread_ms": 4794.416805496439,
+      "duration_s": 6.834,
+      "rtf": 0.8059188746118127,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.349,
+        "p95": 5.29
+      },
+      "preprocess_ms": {
+        "mean": 4.768,
+        "p95": 5.397
+      },
+      "trt_ms": {
+        "mean": 13.105,
+        "p95": 14.186
+      },
+      "postprocess_ms": {
+        "mean": 1.183,
+        "p95": 1.403
+      },
+      "tag": "c16r2",
+      "J": 29.805,
+      "dyn_J": 8.906
+    },
+    {
+      "clip": "gALXtpV4IY8-00:02:52.000-00:02:59.366",
+      "text": "Some homes are locked and schools are closed.",
+      "lm_ms": {
+        "gcn": 135.666293092072,
+        "encoder": 40.47993407584727,
+        "decoder": 961.0705450177193,
+        "total": 1137.2167721856385,
+        "encoder_len": 185,
+        "decoded_tokens": 13
+      },
+      "convert_ms": 15.394991962239146,
+      "pose_total_ms": 4550.925926072523,
+      "frames_in": 177,
+      "frames_used": 177,
+      "sentence_total_ms": 5703.537690220401,
+      "imread_total_ms": 1000.8437496144325,
+      "sentence_excl_imread_ms": 4702.693940605968,
+      "duration_s": 7.366,
+      "rtf": 0.7743059584877003,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.654,
+        "p95": 7.47
+      },
+      "preprocess_ms": {
+        "mean": 5.136,
+        "p95": 6.566
+      },
+      "trt_ms": {
+        "mean": 13.51,
+        "p95": 14.362
+      },
+      "postprocess_ms": {
+        "mean": 1.319,
+        "p95": 1.579
+      },
+      "tag": "c17r0",
+      "J": 30.433,
+      "dyn_J": 8.767
+    },
+    {
+      "clip": "gALXtpV4IY8-00:02:52.000-00:02:59.366",
+      "text": "Some homes are locked and schools are closed.",
+      "lm_ms": {
+        "gcn": 95.61007912270725,
+        "encoder": 61.20344786904752,
+        "decoder": 982.6507228426635,
+        "total": 1139.4642498344183,
+        "encoder_len": 185,
+        "decoded_tokens": 13
+      },
+      "convert_ms": 19.393917871639132,
+      "pose_total_ms": 4441.114130895585,
+      "frames_in": 177,
+      "frames_used": 177,
+      "sentence_total_ms": 5599.972298601642,
+      "imread_total_ms": 865.6360155437142,
+      "sentence_excl_imread_ms": 4734.336283057928,
+      "duration_s": 7.366,
+      "rtf": 0.7602460356505081,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.891,
+        "p95": 5.827
+      },
+      "preprocess_ms": {
+        "mean": 5.562,
+        "p95": 6.551
+      },
+      "trt_ms": {
+        "mean": 13.196,
+        "p95": 14.241
+      },
+      "postprocess_ms": {
+        "mean": 1.348,
+        "p95": 1.58
+      },
+      "tag": "c17r1",
+      "J": 29.391,
+      "dyn_J": 8.108
+    },
+    {
+      "clip": "gALXtpV4IY8-00:02:52.000-00:02:59.366",
+      "text": "Some homes are locked and schools are closed.",
+      "lm_ms": {
+        "gcn": 83.86613614857197,
+        "encoder": 62.275661155581474,
+        "decoder": 984.4334220979363,
+        "total": 1130.5752194020897,
+        "encoder_len": 185,
+        "decoded_tokens": 13
+      },
+      "convert_ms": 22.501884028315544,
+      "pose_total_ms": 4597.241793060675,
+      "frames_in": 177,
+      "frames_used": 177,
+      "sentence_total_ms": 5750.3188964910805,
+      "imread_total_ms": 904.2606905568391,
+      "sentence_excl_imread_ms": 4846.058205934241,
+      "duration_s": 7.366,
+      "rtf": 0.7806569232271356,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.109,
+        "p95": 5.745
+      },
+      "preprocess_ms": {
+        "mean": 5.804,
+        "p95": 6.572
+      },
+      "trt_ms": {
+        "mean": 13.596,
+        "p95": 14.23
+      },
+      "postprocess_ms": {
+        "mean": 1.368,
+        "p95": 1.571
+      },
+      "tag": "c17r2",
+      "J": 29.784,
+      "dyn_J": 7.926
+    },
+    {
+      "clip": "N29DdjIj5rw-00:00:11.400-00:00:19.200",
+      "text": "No.",
+      "lm_ms": {
+        "gcn": 104.16557709686458,
+        "encoder": 39.43684184923768,
+        "decoder": 272.74858485907316,
+        "total": 416.3510038051754,
+        "encoder_len": 12,
+        "decoded_tokens": 3
+      },
+      "convert_ms": 2.6462278328835964,
+      "pose_total_ms": 90.6238378956914,
+      "frames_in": 4,
+      "frames_used": 4,
+      "sentence_total_ms": 509.6210695337504,
+      "imread_total_ms": 20.52066125907004,
+      "sentence_excl_imread_ms": 489.1004082746804,
+      "duration_s": 7.8,
+      "rtf": 0.06533603455560903,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.13,
+        "p95": 7.596
+      },
+      "preprocess_ms": {
+        "mean": 3.871,
+        "p95": 4.025
+      },
+      "trt_ms": {
+        "mean": 12.578,
+        "p95": 12.744
+      },
+      "postprocess_ms": {
+        "mean": 1.008,
+        "p95": 1.078
+      },
+      "tag": "c18r0",
+      "J": 2.933,
+      "dyn_J": 1.016
+    },
+    {
+      "clip": "N29DdjIj5rw-00:00:11.400-00:00:19.200",
+      "text": "No.",
+      "lm_ms": {
+        "gcn": 34.73233291879296,
+        "encoder": 38.9940501190722,
+        "decoder": 271.68421307578683,
+        "total": 345.410596113652,
+        "encoder_len": 12,
+        "decoded_tokens": 3
+      },
+      "convert_ms": 1.9769349601119757,
+      "pose_total_ms": 83.11578491702676,
+      "frames_in": 4,
+      "frames_used": 4,
+      "sentence_total_ms": 430.5033159907907,
+      "imread_total_ms": 13.783441856503487,
+      "sentence_excl_imread_ms": 416.71987413428724,
+      "duration_s": 7.8,
+      "rtf": 0.055192732819332145,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 3.446,
+        "p95": 3.539
+      },
+      "preprocess_ms": {
+        "mean": 3.791,
+        "p95": 4.005
+      },
+      "trt_ms": {
+        "mean": 12.533,
+        "p95": 12.695
+      },
+      "postprocess_ms": {
+        "mean": 0.948,
+        "p95": 0.96
+      },
+      "tag": "c18r1",
+      "J": 2.02,
+      "dyn_J": 0.678
+    },
+    {
+      "clip": "N29DdjIj5rw-00:00:11.400-00:00:19.200",
+      "text": "No.",
+      "lm_ms": {
+        "gcn": 32.65008516609669,
+        "encoder": 38.67350006476045,
+        "decoder": 271.5674110222608,
+        "total": 342.8909962531179,
+        "encoder_len": 12,
+        "decoded_tokens": 3
+      },
+      "convert_ms": 2.3397260811179876,
+      "pose_total_ms": 83.54024100117385,
+      "frames_in": 4,
+      "frames_used": 4,
+      "sentence_total_ms": 428.77096333540976,
+      "imread_total_ms": 14.267608756199479,
+      "sentence_excl_imread_ms": 414.5033545792103,
+      "duration_s": 7.8,
+      "rtf": 0.05497063632505254,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 3.567,
+        "p95": 3.768
+      },
+      "preprocess_ms": {
+        "mean": 3.7,
+        "p95": 3.781
+      },
+      "trt_ms": {
+        "mean": 12.521,
+        "p95": 12.683
+      },
+      "postprocess_ms": {
+        "mean": 1.026,
+        "p95": 1.098
+      },
+      "tag": "c18r2",
+      "J": 2.302,
+      "dyn_J": 0.768
+    },
+    {
+      "clip": "yjAuZBiVFII-00:00:33.033-00:00:41.233",
+      "text": "When you meet with your governor's office, you can check with your state s legislators to see what they need to know.",
+      "lm_ms": {
+        "gcn": 144.12038307636976,
+        "encoder": 41.789658134803176,
+        "decoder": 2295.9681779611856,
+        "total": 2481.8782191723585,
+        "encoder_len": 205,
+        "decoded_tokens": 32
+      },
+      "convert_ms": 25.7822060957551,
+      "pose_total_ms": 5713.343022856861,
+      "frames_in": 197,
+      "frames_used": 197,
+      "sentence_total_ms": 8221.003448124975,
+      "imread_total_ms": 1462.2697194572538,
+      "sentence_excl_imread_ms": 6758.733728667721,
+      "duration_s": 8.2,
+      "rtf": 1.002561396112802,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 7.423,
+        "p95": 8.706
+      },
+      "preprocess_ms": {
+        "mean": 6.373,
+        "p95": 7.058
+      },
+      "trt_ms": {
+        "mean": 13.704,
+        "p95": 14.344
+      },
+      "postprocess_ms": {
+        "mean": 1.403,
+        "p95": 1.588
+      },
+      "tag": "c19r0",
+      "J": 44.376,
+      "dyn_J": 12.931
+    },
+    {
+      "clip": "yjAuZBiVFII-00:00:33.033-00:00:41.233",
+      "text": "When you meet with your governor's office, you can check with your state s legislators to see what they need to know.",
+      "lm_ms": {
+        "gcn": 88.14775804057717,
+        "encoder": 58.192285941913724,
+        "decoder": 2301.1885290034115,
+        "total": 2447.5285729859024,
+        "encoder_len": 205,
+        "decoded_tokens": 32
+      },
+      "convert_ms": 19.387103151530027,
+      "pose_total_ms": 5059.89183508791,
+      "frames_in": 197,
+      "frames_used": 197,
+      "sentence_total_ms": 7526.807511225343,
+      "imread_total_ms": 1105.5563476402313,
+      "sentence_excl_imread_ms": 6421.2511635851115,
+      "duration_s": 8.2,
+      "rtf": 0.9179033550274809,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.612,
+        "p95": 6.805
+      },
+      "preprocess_ms": {
+        "mean": 5.452,
+        "p95": 6.405
+      },
+      "trt_ms": {
+        "mean": 13.21,
+        "p95": 14.246
+      },
+      "postprocess_ms": {
+        "mean": 1.317,
+        "p95": 1.567
+      },
+      "tag": "c19r1",
+      "J": 40.608,
+      "dyn_J": 12.038
+    },
+    {
+      "clip": "yjAuZBiVFII-00:00:33.033-00:00:41.233",
+      "text": "When you meet with your governor's office, you can check with your state s legislators to see what they need to know.",
+      "lm_ms": {
+        "gcn": 100.11023585684597,
+        "encoder": 64.14629286155105,
+        "decoder": 2303.7020741030574,
+        "total": 2467.9586028214544,
+        "encoder_len": 205,
+        "decoded_tokens": 32
+      },
+      "convert_ms": 22.301721153780818,
+      "pose_total_ms": 5105.625302996486,
+      "frames_in": 197,
+      "frames_used": 197,
+      "sentence_total_ms": 7595.885626971722,
+      "imread_total_ms": 1119.9992059264332,
+      "sentence_excl_imread_ms": 6475.886421045288,
+      "duration_s": 8.2,
+      "rtf": 0.9263275154843564,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.685,
+        "p95": 6.604
+      },
+      "preprocess_ms": {
+        "mean": 5.508,
+        "p95": 6.548
+      },
+      "trt_ms": {
+        "mean": 13.293,
+        "p95": 14.215
+      },
+      "postprocess_ms": {
+        "mean": 1.336,
+        "p95": 1.57
+      },
+      "tag": "c19r2",
+      "J": 40.966,
+      "dyn_J": 12.014
+    },
+    {
+      "clip": "yG_ZGSd4bVg-00:01:22.133-00:01:31.000",
+      "text": "While he was teaching, he founded a paper that was widely printed for deaf people all over.",
+      "lm_ms": {
+        "gcn": 149.625200079754,
+        "encoder": 54.29387488402426,
+        "decoder": 2017.3117599915713,
+        "total": 2221.2308349553496,
+        "encoder_len": 221,
+        "decoded_tokens": 27
+      },
+      "convert_ms": 25.0586720649153,
+      "pose_total_ms": 5932.055114069954,
+      "frames_in": 213,
+      "frames_used": 213,
+      "sentence_total_ms": 8178.344621090218,
+      "imread_total_ms": 1306.7070685792714,
+      "sentence_excl_imread_ms": 6871.637552510947,
+      "duration_s": 8.867,
+      "rtf": 0.9223350198590524,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.135,
+        "p95": 7.353
+      },
+      "preprocess_ms": {
+        "mean": 6.619,
+        "p95": 7.359
+      },
+      "trt_ms": {
+        "mean": 13.595,
+        "p95": 14.342
+      },
+      "postprocess_ms": {
+        "mean": 1.401,
+        "p95": 1.6
+      },
+      "tag": "c20r0",
+      "J": 44.184,
+      "dyn_J": 12.93
+    },
+    {
+      "clip": "yG_ZGSd4bVg-00:01:22.133-00:01:31.000",
+      "text": "While he was teaching, he founded a paper that was widely printed for deaf people all over.",
+      "lm_ms": {
+        "gcn": 104.88159698434174,
+        "encoder": 59.96864289045334,
+        "decoder": 2016.3864810019732,
+        "total": 2181.2367208767682,
+        "encoder_len": 221,
+        "decoded_tokens": 27
+      },
+      "convert_ms": 24.322498124092817,
+      "pose_total_ms": 5353.616430889815,
+      "frames_in": 213,
+      "frames_used": 213,
+      "sentence_total_ms": 7559.175649890676,
+      "imread_total_ms": 993.9514158759266,
+      "sentence_excl_imread_ms": 6565.2242340147495,
+      "duration_s": 8.867,
+      "rtf": 0.8525065580118051,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.666,
+        "p95": 5.446
+      },
+      "preprocess_ms": {
+        "mean": 5.845,
+        "p95": 6.655
+      },
+      "trt_ms": {
+        "mean": 13.187,
+        "p95": 14.194
+      },
+      "postprocess_ms": {
+        "mean": 1.34,
+        "p95": 1.532
+      },
+      "tag": "c20r1",
+      "J": 40.44,
+      "dyn_J": 11.679
+    },
+    {
+      "clip": "yG_ZGSd4bVg-00:01:22.133-00:01:31.000",
+      "text": "While he was teaching, he founded a paper that was widely printed for deaf people all over.",
+      "lm_ms": {
+        "gcn": 97.48413902707398,
+        "encoder": 57.7587119769305,
+        "decoder": 2025.6440269295126,
+        "total": 2180.886877933517,
+        "encoder_len": 221,
+        "decoded_tokens": 27
+      },
+      "convert_ms": 21.04847994633019,
+      "pose_total_ms": 4861.174153164029,
+      "frames_in": 213,
+      "frames_used": 213,
+      "sentence_total_ms": 7063.109511043876,
+      "imread_total_ms": 812.9648414906114,
+      "sentence_excl_imread_ms": 6250.144669553265,
+      "duration_s": 8.867,
+      "rtf": 0.7965613523225302,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 3.817,
+        "p95": 4.617
+      },
+      "preprocess_ms": {
+        "mean": 4.791,
+        "p95": 5.544
+      },
+      "trt_ms": {
+        "mean": 12.894,
+        "p95": 14.159
+      },
+      "postprocess_ms": {
+        "mean": 1.237,
+        "p95": 1.54
+      },
+      "tag": "c20r2",
+      "J": 39.018,
+      "dyn_J": 11.983
+    },
+    {
+      "clip": "NGry3ZtyTyE-00:01:59.733-00:02:09.133",
+      "text": "Second, if you have any questions during the interview, please let us know.",
+      "lm_ms": {
+        "gcn": 128.5083380062133,
+        "encoder": 46.29071010276675,
+        "decoder": 1534.774862928316,
+        "total": 1709.573911037296,
+        "encoder_len": 234,
+        "decoded_tokens": 19
+      },
+      "convert_ms": 19.315358949825168,
+      "pose_total_ms": 5842.847313033417,
+      "frames_in": 226,
+      "frames_used": 226,
+      "sentence_total_ms": 7571.736583020538,
+      "imread_total_ms": 1409.4210746698081,
+      "sentence_excl_imread_ms": 6162.31550835073,
+      "duration_s": 9.4,
+      "rtf": 0.8055038918106955,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.236,
+        "p95": 7.686
+      },
+      "preprocess_ms": {
+        "mean": 4.961,
+        "p95": 6.169
+      },
+      "trt_ms": {
+        "mean": 13.29,
+        "p95": 14.313
+      },
+      "postprocess_ms": {
+        "mean": 1.278,
+        "p95": 1.535
+      },
+      "tag": "c21r0",
+      "J": 41.062,
+      "dyn_J": 12.302
+    },
+    {
+      "clip": "NGry3ZtyTyE-00:01:59.733-00:02:09.133",
+      "text": "Second, if you have any questions during the interview, please let us know.",
+      "lm_ms": {
+        "gcn": 100.34736501984298,
+        "encoder": 59.15810097940266,
+        "decoder": 1547.0154399517924,
+        "total": 1706.520905951038,
+        "encoder_len": 234,
+        "decoded_tokens": 19
+      },
+      "convert_ms": 23.299246095120907,
+      "pose_total_ms": 5455.003072042018,
+      "frames_in": 226,
+      "frames_used": 226,
+      "sentence_total_ms": 7184.823224088177,
+      "imread_total_ms": 1158.2139367237687,
+      "sentence_excl_imread_ms": 6026.609287364408,
+      "duration_s": 9.4,
+      "rtf": 0.7643428961795933,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.125,
+        "p95": 6.208
+      },
+      "preprocess_ms": {
+        "mean": 4.698,
+        "p95": 6.152
+      },
+      "trt_ms": {
+        "mean": 12.948,
+        "p95": 14.253
+      },
+      "postprocess_ms": {
+        "mean": 1.279,
+        "p95": 1.546
+      },
+      "tag": "c21r1",
+      "J": 38.543,
+      "dyn_J": 11.125
+    },
+    {
+      "clip": "NGry3ZtyTyE-00:01:59.733-00:02:09.133",
+      "text": "Second, if you have any questions during the interview, please let us know.",
+      "lm_ms": {
+        "gcn": 112.36965307034552,
+        "encoder": 49.63500099256635,
+        "decoder": 1573.1657641008496,
+        "total": 1735.1704181637615,
+        "encoder_len": 234,
+        "decoded_tokens": 19
+      },
+      "convert_ms": 22.88858196698129,
+      "pose_total_ms": 5537.200301885605,
+      "frames_in": 226,
+      "frames_used": 226,
+      "sentence_total_ms": 7295.259302016348,
+      "imread_total_ms": 1144.1076847258955,
+      "sentence_excl_imread_ms": 6151.151617290452,
+      "duration_s": 9.4,
+      "rtf": 0.7760914151081221,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.062,
+        "p95": 6.343
+      },
+      "preprocess_ms": {
+        "mean": 4.94,
+        "p95": 6.201
+      },
+      "trt_ms": {
+        "mean": 13.123,
+        "p95": 14.275
+      },
+      "postprocess_ms": {
+        "mean": 1.287,
+        "p95": 1.639
+      },
+      "tag": "c21r2",
+      "J": 39.094,
+      "dyn_J": 11.292
+    },
+    {
+      "clip": "S1HvZQRRIaY-00:00:35.500-00:00:45.766",
+      "text": "At least 200 people were killed and dozens more injured as a result of the explosions in Sri Lanka.",
+      "lm_ms": {
+        "gcn": 125.60249213129282,
+        "encoder": 48.82503277622163,
+        "decoder": 2664.1065338626504,
+        "total": 2838.534058770165,
+        "encoder_len": 254,
+        "decoded_tokens": 28
+      },
+      "convert_ms": 21.97384391911328,
+      "pose_total_ms": 6170.580856036395,
+      "frames_in": 246,
+      "frames_used": 246,
+      "sentence_total_ms": 9031.088758725673,
+      "imread_total_ms": 1281.1689630616456,
+      "sentence_excl_imread_ms": 7749.919795664027,
+      "duration_s": 10.266,
+      "rtf": 0.8797086264100598,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.208,
+        "p95": 6.851
+      },
+      "preprocess_ms": {
+        "mean": 5.191,
+        "p95": 6.755
+      },
+      "trt_ms": {
+        "mean": 13.295,
+        "p95": 14.288
+      },
+      "postprocess_ms": {
+        "mean": 1.299,
+        "p95": 1.559
+      },
+      "tag": "c22r0",
+      "J": 51.201,
+      "dyn_J": 16.688
+    },
+    {
+      "clip": "S1HvZQRRIaY-00:00:35.500-00:00:45.766",
+      "text": "At least 200 people were killed and dozens more injured as a result of the explosions in Sri Lanka.",
+      "lm_ms": {
+        "gcn": 107.85910184495151,
+        "encoder": 62.728701159358025,
+        "decoder": 2685.085186967626,
+        "total": 2855.6729899719357,
+        "encoder_len": 254,
+        "decoded_tokens": 28
+      },
+      "convert_ms": 25.951843010261655,
+      "pose_total_ms": 5947.087781038135,
+      "frames_in": 246,
+      "frames_used": 246,
+      "sentence_total_ms": 8828.712614020333,
+      "imread_total_ms": 1056.6735893953592,
+      "sentence_excl_imread_ms": 7772.0390246249735,
+      "duration_s": 10.266,
+      "rtf": 0.8599953841827715,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.295,
+        "p95": 5.173
+      },
+      "preprocess_ms": {
+        "mean": 5.529,
+        "p95": 6.715
+      },
+      "trt_ms": {
+        "mean": 12.975,
+        "p95": 14.22
+      },
+      "postprocess_ms": {
+        "mean": 1.286,
+        "p95": 1.559
+      },
+      "tag": "c22r1",
+      "J": 48.932,
+      "dyn_J": 15.186
+    },
+    {
+      "clip": "S1HvZQRRIaY-00:00:35.500-00:00:45.766",
+      "text": "At least 200 people were killed and dozens more injured as a result of the explosions in Sri Lanka.",
+      "lm_ms": {
+        "gcn": 104.88605196587741,
+        "encoder": 67.70454486832023,
+        "decoder": 2682.4126499705017,
+        "total": 2855.0032468046993,
+        "encoder_len": 254,
+        "decoded_tokens": 28
+      },
+      "convert_ms": 35.052665043622255,
+      "pose_total_ms": 6138.035763986409,
+      "frames_in": 246,
+      "frames_used": 246,
+      "sentence_total_ms": 9028.09167583473,
+      "imread_total_ms": 1133.6079123429954,
+      "sentence_excl_imread_ms": 7894.483763491735,
+      "duration_s": 10.266,
+      "rtf": 0.8794166837945383,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.608,
+        "p95": 5.743
+      },
+      "preprocess_ms": {
+        "mean": 5.904,
+        "p95": 7.392
+      },
+      "trt_ms": {
+        "mean": 12.994,
+        "p95": 14.345
+      },
+      "postprocess_ms": {
+        "mean": 1.35,
+        "p95": 1.699
+      },
+      "tag": "c22r2",
+      "J": 49.686,
+      "dyn_J": 15.365
+    },
+    {
+      "clip": "sP6B4dlSOoc-00:08:20.233-00:08:31.200",
+      "text": "President Trump signed an executive order to change kidney care.",
+      "lm_ms": {
+        "gcn": 146.51856012642384,
+        "encoder": 75.14095003716648,
+        "decoder": 1226.1094599962234,
+        "total": 1447.7689701598138,
+        "encoder_len": 264,
+        "decoded_tokens": 15
+      },
+      "convert_ms": 29.38634413294494,
+      "pose_total_ms": 7425.556618953124,
+      "frames_in": 263,
+      "frames_used": 256,
+      "sentence_total_ms": 8902.711933245882,
+      "imread_total_ms": 1745.0244673527777,
+      "sentence_excl_imread_ms": 7157.687465893105,
+      "duration_s": 10.967,
+      "rtf": 0.8117727667772301,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.635,
+        "p95": 7.958
+      },
+      "preprocess_ms": {
+        "mean": 6.581,
+        "p95": 7.412
+      },
+      "trt_ms": {
+        "mean": 13.515,
+        "p95": 14.35
+      },
+      "postprocess_ms": {
+        "mean": 1.403,
+        "p95": 1.614
+      },
+      "tag": "c23r0",
+      "J": 47.331,
+      "dyn_J": 13.201
+    },
+    {
+      "clip": "sP6B4dlSOoc-00:08:20.233-00:08:31.200",
+      "text": "President Trump signed an executive order to change kidney care.",
+      "lm_ms": {
+        "gcn": 98.92014297656715,
+        "encoder": 60.615478083491325,
+        "decoder": 1244.9908698908985,
+        "total": 1404.526490950957,
+        "encoder_len": 264,
+        "decoded_tokens": 15
+      },
+      "convert_ms": 25.33679106272757,
+      "pose_total_ms": 6359.708266099915,
+      "frames_in": 263,
+      "frames_used": 256,
+      "sentence_total_ms": 7789.571548113599,
+      "imread_total_ms": 1191.583329346031,
+      "sentence_excl_imread_ms": 6597.9882187675685,
+      "duration_s": 10.967,
+      "rtf": 0.7102736890775598,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.531,
+        "p95": 5.385
+      },
+      "preprocess_ms": {
+        "mean": 5.045,
+        "p95": 6.172
+      },
+      "trt_ms": {
+        "mean": 13.249,
+        "p95": 14.196
+      },
+      "postprocess_ms": {
+        "mean": 1.269,
+        "p95": 1.54
+      },
+      "tag": "c23r1",
+      "J": 41.232,
+      "dyn_J": 11.51
+    },
+    {
+      "clip": "sP6B4dlSOoc-00:08:20.233-00:08:31.200",
+      "text": "President Trump signed an executive order to change kidney care.",
+      "lm_ms": {
+        "gcn": 113.3360790554434,
+        "encoder": 80.98477916792035,
+        "decoder": 1242.7161480300128,
+        "total": 1437.0370062533766,
+        "encoder_len": 264,
+        "decoded_tokens": 15
+      },
+      "convert_ms": 34.67412991449237,
+      "pose_total_ms": 6743.925980990753,
+      "frames_in": 263,
+      "frames_used": 256,
+      "sentence_total_ms": 8215.637117158622,
+      "imread_total_ms": 1325.3816028591245,
+      "sentence_excl_imread_ms": 6890.255514299497,
+      "duration_s": 10.967,
+      "rtf": 0.7491234719758021,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.039,
+        "p95": 5.842
+      },
+      "preprocess_ms": {
+        "mean": 5.836,
+        "p95": 6.741
+      },
+      "trt_ms": {
+        "mean": 13.334,
+        "p95": 14.216
+      },
+      "postprocess_ms": {
+        "mean": 1.339,
+        "p95": 1.54
+      },
+      "tag": "c23r2",
+      "J": 42.743,
+      "dyn_J": 11.489
+    },
+    {
+      "clip": "oUljxXXBVfY-00:08:26.066-00:08:38.333",
+      "text": "The three of them are from the Kirkland nursing home and the sixth person is in the Sochiah County, which is near the Seattle area.",
+      "lm_ms": {
+        "gcn": 107.99818206578493,
+        "encoder": 79.25028097815812,
+        "decoder": 2493.075452046469,
+        "total": 2680.323915090412,
+        "encoder_len": 264,
+        "decoded_tokens": 34
+      },
+      "convert_ms": 29.801937052980065,
+      "pose_total_ms": 8252.11382098496,
+      "frames_in": 294,
+      "frames_used": 256,
+      "sentence_total_ms": 10962.239673128352,
+      "imread_total_ms": 1884.8946311045438,
+      "sentence_excl_imread_ms": 9077.345042023808,
+      "duration_s": 12.267,
+      "rtf": 0.8936365593159169,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.411,
+        "p95": 7.635
+      },
+      "preprocess_ms": {
+        "mean": 6.643,
+        "p95": 7.436
+      },
+      "trt_ms": {
+        "mean": 13.523,
+        "p95": 14.305
+      },
+      "postprocess_ms": {
+        "mean": 1.393,
+        "p95": 1.576
+      },
+      "tag": "c24r0",
+      "J": 58.787,
+      "dyn_J": 16.988
+    },
+    {
+      "clip": "oUljxXXBVfY-00:08:26.066-00:08:38.333",
+      "text": "The three of them are from the Kirkland nursing home and the sixth person is in the Sochiah County, which is near the Seattle area.",
+      "lm_ms": {
+        "gcn": 102.56361099891365,
+        "encoder": 62.29138397611678,
+        "decoder": 2480.309145990759,
+        "total": 2645.1641409657896,
+        "encoder_len": 264,
+        "decoded_tokens": 34
+      },
+      "convert_ms": 27.504707919433713,
+      "pose_total_ms": 7462.024935055524,
+      "frames_in": 294,
+      "frames_used": 256,
+      "sentence_total_ms": 10134.693783940747,
+      "imread_total_ms": 1437.235060147941,
+      "sentence_excl_imread_ms": 8697.458723792806,
+      "duration_s": 12.267,
+      "rtf": 0.8261754124024413,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.889,
+        "p95": 5.841
+      },
+      "preprocess_ms": {
+        "mean": 5.877,
+        "p95": 6.699
+      },
+      "trt_ms": {
+        "mean": 13.18,
+        "p95": 14.205
+      },
+      "postprocess_ms": {
+        "mean": 1.341,
+        "p95": 1.531
+      },
+      "tag": "c24r1",
+      "J": 54.581,
+      "dyn_J": 15.849
+    },
+    {
+      "clip": "oUljxXXBVfY-00:08:26.066-00:08:38.333",
+      "text": "The three of them are from the Kirkland nursing home and the sixth person is in the Sochiah County, which is near the Seattle area.",
+      "lm_ms": {
+        "gcn": 108.54213102720678,
+        "encoder": 76.14635000936687,
+        "decoder": 2537.2625929303467,
+        "total": 2721.9510739669204,
+        "encoder_len": 264,
+        "decoded_tokens": 34
+      },
+      "convert_ms": 27.3390410002321,
+      "pose_total_ms": 6949.919834034517,
+      "frames_in": 294,
+      "frames_used": 256,
+      "sentence_total_ms": 9699.20994900167,
+      "imread_total_ms": 1260.7432948425412,
+      "sentence_excl_imread_ms": 8438.466654159129,
+      "duration_s": 12.267,
+      "rtf": 0.7906749775007476,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.288,
+        "p95": 5.262
+      },
+      "preprocess_ms": {
+        "mean": 4.947,
+        "p95": 5.729
+      },
+      "trt_ms": {
+        "mean": 13.096,
+        "p95": 14.189
+      },
+      "postprocess_ms": {
+        "mean": 1.224,
+        "p95": 1.502
+      },
+      "tag": "c24r2",
+      "J": 52.762,
+      "dyn_J": 15.756
+    },
+    {
+      "clip": "UgqB79-BaJ4-00:02:47.000-00:03:00.400",
+      "text": "Another officer shot and killed Lehenga Harper, who was pregnant with two young children.",
+      "lm_ms": {
+        "gcn": 105.4194460157305,
+        "encoder": 76.10542187467217,
+        "decoder": 1858.4495659451932,
+        "total": 2039.9744338355958,
+        "encoder_len": 264,
+        "decoded_tokens": 23
+      },
+      "convert_ms": 28.567994013428688,
+      "pose_total_ms": 8130.818647099659,
+      "frames_in": 322,
+      "frames_used": 256,
+      "sentence_total_ms": 10199.361074948683,
+      "imread_total_ms": 1747.7529840543866,
+      "sentence_excl_imread_ms": 8451.608090894297,
+      "duration_s": 13.4,
+      "rtf": 0.7611463488767674,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.428,
+        "p95": 7.027
+      },
+      "preprocess_ms": {
+        "mean": 5.12,
+        "p95": 6.593
+      },
+      "trt_ms": {
+        "mean": 13.303,
+        "p95": 14.29
+      },
+      "postprocess_ms": {
+        "mean": 1.31,
+        "p95": 1.555
+      },
+      "tag": "c25r0",
+      "J": 55.632,
+      "dyn_J": 16.516
+    },
+    {
+      "clip": "UgqB79-BaJ4-00:02:47.000-00:03:00.400",
+      "text": "Another officer shot and killed Lehenga Harper, who was pregnant with two young children.",
+      "lm_ms": {
+        "gcn": 112.61427914723754,
+        "encoder": 60.73106685653329,
+        "decoder": 1842.7470969036222,
+        "total": 2016.092442907393,
+        "encoder_len": 264,
+        "decoded_tokens": 23
+      },
+      "convert_ms": 29.15011695586145,
+      "pose_total_ms": 8173.474781913683,
+      "frames_in": 322,
+      "frames_used": 256,
+      "sentence_total_ms": 10218.717341776937,
+      "imread_total_ms": 1572.9573611170053,
+      "sentence_excl_imread_ms": 8645.759980659932,
+      "duration_s": 13.4,
+      "rtf": 0.762590846401264,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.885,
+        "p95": 5.651
+      },
+      "preprocess_ms": {
+        "mean": 5.741,
+        "p95": 6.584
+      },
+      "trt_ms": {
+        "mean": 13.314,
+        "p95": 14.217
+      },
+      "postprocess_ms": {
+        "mean": 1.349,
+        "p95": 1.549
+      },
+      "tag": "c25r1",
+      "J": 53.783,
+      "dyn_J": 14.86
+    },
+    {
+      "clip": "UgqB79-BaJ4-00:02:47.000-00:03:00.400",
+      "text": "Another officer shot and killed Lehenga Harper, who was pregnant with two young children.",
+      "lm_ms": {
+        "gcn": 103.16081112250686,
+        "encoder": 58.03994298912585,
+        "decoder": 1846.4122428558767,
+        "total": 2007.6129969675094,
+        "encoder_len": 264,
+        "decoded_tokens": 23
+      },
+      "convert_ms": 22.470175987109542,
+      "pose_total_ms": 7832.379481988028,
+      "frames_in": 322,
+      "frames_used": 256,
+      "sentence_total_ms": 9862.462654942647,
+      "imread_total_ms": 1473.8520472310483,
+      "sentence_excl_imread_ms": 8388.610607711598,
+      "duration_s": 13.4,
+      "rtf": 0.7360046757419886,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.577,
+        "p95": 5.635
+      },
+      "preprocess_ms": {
+        "mean": 5.197,
+        "p95": 6.585
+      },
+      "trt_ms": {
+        "mean": 13.155,
+        "p95": 14.192
+      },
+      "postprocess_ms": {
+        "mean": 1.304,
+        "p95": 1.55
+      },
+      "tag": "c25r2",
+      "J": 52.434,
+      "dyn_J": 14.853
+    },
+    {
+      "clip": "0JWnUGQrtIs-00:02:56.733-00:03:11.266",
+      "text": "The emotions stirred by the moment Flake and his fellow private group met with other Senators, they were quickly able to get to the point where they lost their doubts.",
+      "lm_ms": {
+        "gcn": 116.57276004552841,
+        "encoder": 72.61783396825194,
+        "decoder": 3422.4536570254713,
+        "total": 3611.6442510392517,
+        "encoder_len": 264,
+        "decoded_tokens": 47
+      },
+      "convert_ms": 21.791602950543165,
+      "pose_total_ms": 8956.132331863046,
+      "frames_in": 349,
+      "frames_used": 256,
+      "sentence_total_ms": 12589.56818585284,
+      "imread_total_ms": 2151.316473260522,
+      "sentence_excl_imread_ms": 10438.251712592319,
+      "duration_s": 14.533,
+      "rtf": 0.8662745603696994,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.164,
+        "p95": 7.894
+      },
+      "preprocess_ms": {
+        "mean": 4.809,
+        "p95": 6.103
+      },
+      "trt_ms": {
+        "mean": 13.28,
+        "p95": 14.305
+      },
+      "postprocess_ms": {
+        "mean": 1.32,
+        "p95": 1.57
+      },
+      "tag": "c26r0",
+      "J": 69.427,
+      "dyn_J": 21.491
+    },
+    {
+      "clip": "0JWnUGQrtIs-00:02:56.733-00:03:11.266",
+      "text": "The emotions stirred by the moment Flake and his fellow private group met with other Senators, they were quickly able to get to the point where they lost their doubts.",
+      "lm_ms": {
+        "gcn": 98.08867983520031,
+        "encoder": 57.60579090565443,
+        "decoder": 3388.0247198976576,
+        "total": 3543.7191906385124,
+        "encoder_len": 264,
+        "decoded_tokens": 47
+      },
+      "convert_ms": 23.764122975990176,
+      "pose_total_ms": 8445.09038911201,
+      "frames_in": 349,
+      "frames_used": 256,
+      "sentence_total_ms": 12012.573702726513,
+      "imread_total_ms": 1788.4721809532493,
+      "sentence_excl_imread_ms": 10224.101521773264,
+      "duration_s": 14.533,
+      "rtf": 0.8265721945039919,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.125,
+        "p95": 6.101
+      },
+      "preprocess_ms": {
+        "mean": 4.632,
+        "p95": 5.599
+      },
+      "trt_ms": {
+        "mean": 13.092,
+        "p95": 14.259
+      },
+      "postprocess_ms": {
+        "mean": 1.263,
+        "p95": 1.525
+      },
+      "tag": "c26r1",
+      "J": 65.992,
+      "dyn_J": 19.974
+    },
+    {
+      "clip": "0JWnUGQrtIs-00:02:56.733-00:03:11.266",
+      "text": "The emotions stirred by the moment Flake and his fellow private group met with other Senators, they were quickly able to get to the point where they lost their doubts.",
+      "lm_ms": {
+        "gcn": 101.61921521648765,
+        "encoder": 57.33705009333789,
+        "decoder": 3391.8153289705515,
+        "total": 3550.771594280377,
+        "encoder_len": 264,
+        "decoded_tokens": 47
+      },
+      "convert_ms": 26.126058073714375,
+      "pose_total_ms": 8422.269994858652,
+      "frames_in": 349,
+      "frames_used": 256,
+      "sentence_total_ms": 11999.167647212744,
+      "imread_total_ms": 1713.024283060804,
+      "sentence_excl_imread_ms": 10286.14336415194,
+      "duration_s": 14.533,
+      "rtf": 0.825649738334325,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.908,
+        "p95": 6.047
+      },
+      "preprocess_ms": {
+        "mean": 4.63,
+        "p95": 5.587
+      },
+      "trt_ms": {
+        "mean": 13.216,
+        "p95": 14.318
+      },
+      "postprocess_ms": {
+        "mean": 1.292,
+        "p95": 1.681
+      },
+      "tag": "c26r2",
+      "J": 66.015,
+      "dyn_J": 20.189
+    },
+    {
+      "clip": "j2iRHiIYtTg-00:12:28.033-00:12:44.500",
+      "text": "The best thing I do is know that I take a white and white shirt for our students of color, BIPOC, and persons of color at Gallaudet University.",
+      "lm_ms": {
+        "gcn": 112.79339180327952,
+        "encoder": 78.1237711198628,
+        "decoder": 2902.506222948432,
+        "total": 3093.4233858715743,
+        "encoder_len": 264,
+        "decoded_tokens": 36
+      },
+      "convert_ms": 28.612827882170677,
+      "pose_total_ms": 10654.534833040088,
+      "frames_in": 395,
+      "frames_used": 256,
+      "sentence_total_ms": 13776.571046793833,
+      "imread_total_ms": 2716.643380234018,
+      "sentence_excl_imread_ms": 11059.927666559815,
+      "duration_s": 16.467,
+      "rtf": 0.836616933673033,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.878,
+        "p95": 8.835
+      },
+      "preprocess_ms": {
+        "mean": 5.08,
+        "p95": 6.417
+      },
+      "trt_ms": {
+        "mean": 13.55,
+        "p95": 14.369
+      },
+      "postprocess_ms": {
+        "mean": 1.371,
+        "p95": 1.603
+      },
+      "tag": "c27r0",
+      "J": 74.594,
+      "dyn_J": 21.866
+    },
+    {
+      "clip": "j2iRHiIYtTg-00:12:28.033-00:12:44.500",
+      "text": "The best thing I do is know that I take a white and white shirt for our students of color, BIPOC, and persons of color at Gallaudet University.",
+      "lm_ms": {
+        "gcn": 98.96322782151401,
+        "encoder": 57.92525503784418,
+        "decoder": 2894.6317301597446,
+        "total": 3051.520213019103,
+        "encoder_len": 264,
+        "decoded_tokens": 36
+      },
+      "convert_ms": 34.83794489875436,
+      "pose_total_ms": 9784.884148975834,
+      "frames_in": 395,
+      "frames_used": 256,
+      "sentence_total_ms": 12871.242306893691,
+      "imread_total_ms": 2144.5347198750824,
+      "sentence_excl_imread_ms": 10726.707587018609,
+      "duration_s": 16.467,
+      "rtf": 0.7816385684638181,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.429,
+        "p95": 6.793
+      },
+      "preprocess_ms": {
+        "mean": 4.699,
+        "p95": 5.657
+      },
+      "trt_ms": {
+        "mean": 13.289,
+        "p95": 14.294
+      },
+      "postprocess_ms": {
+        "mean": 1.269,
+        "p95": 1.577
+      },
+      "tag": "c27r1",
+      "J": 69.212,
+      "dyn_J": 20.127
+    },
+    {
+      "clip": "j2iRHiIYtTg-00:12:28.033-00:12:44.500",
+      "text": "The best thing I do is know that I take a white and white shirt for our students of color, BIPOC, and persons of color at Gallaudet University.",
+      "lm_ms": {
+        "gcn": 115.26166810654104,
+        "encoder": 64.19946090318263,
+        "decoder": 2891.99180691503,
+        "total": 3071.4529359247535,
+        "encoder_len": 264,
+        "decoded_tokens": 36
+      },
+      "convert_ms": 26.42654487863183,
+      "pose_total_ms": 10485.465870937333,
+      "frames_in": 395,
+      "frames_used": 256,
+      "sentence_total_ms": 13583.345351740718,
+      "imread_total_ms": 2461.211290443316,
+      "sentence_excl_imread_ms": 11122.134061297402,
+      "duration_s": 16.467,
+      "rtf": 0.82488281725516,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.231,
+        "p95": 7.447
+      },
+      "preprocess_ms": {
+        "mean": 5.387,
+        "p95": 6.228
+      },
+      "trt_ms": {
+        "mean": 13.442,
+        "p95": 14.306
+      },
+      "postprocess_ms": {
+        "mean": 1.388,
+        "p95": 1.608
+      },
+      "tag": "c27r2",
+      "J": 71.974,
+      "dyn_J": 20.012
+    },
+    {
+      "clip": "NBpYolVo5WQ-00:05:19.033-00:05:38.666",
+      "text": "Some countries are testing samples from patients that they found sick with a respiratory illness in December and January to try and understand how the virus spread.",
+      "lm_ms": {
+        "gcn": 102.21100901253521,
+        "encoder": 57.69533198326826,
+        "decoder": 2828.7188010290265,
+        "total": 2988.62514202483,
+        "encoder_len": 264,
+        "decoded_tokens": 39
+      },
+      "convert_ms": 29.445230029523373,
+      "pose_total_ms": 12913.975805975497,
+      "frames_in": 471,
+      "frames_used": 256,
+      "sentence_total_ms": 15932.04617802985,
+      "imread_total_ms": 2947.7185397408903,
+      "sentence_excl_imread_ms": 12984.32763828896,
+      "duration_s": 19.633,
+      "rtf": 0.8114932092920008,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.258,
+        "p95": 7.721
+      },
+      "preprocess_ms": {
+        "mean": 6.114,
+        "p95": 7.313
+      },
+      "trt_ms": {
+        "mean": 13.565,
+        "p95": 14.323
+      },
+      "postprocess_ms": {
+        "mean": 1.381,
+        "p95": 1.57
+      },
+      "tag": "c28r0",
+      "J": 85.068,
+      "dyn_J": 24.095
+    },
+    {
+      "clip": "NBpYolVo5WQ-00:05:19.033-00:05:38.666",
+      "text": "Some countries are testing samples from patients that they found sick with a respiratory illness in December and January to try and understand how the virus spread.",
+      "lm_ms": {
+        "gcn": 113.11103589832783,
+        "encoder": 57.48323304578662,
+        "decoder": 2817.5701948348433,
+        "total": 2988.1644637789577,
+        "encoder_len": 264,
+        "decoded_tokens": 39
+      },
+      "convert_ms": 27.923183981329203,
+      "pose_total_ms": 11599.88274378702,
+      "frames_in": 471,
+      "frames_used": 256,
+      "sentence_total_ms": 14615.970391547307,
+      "imread_total_ms": 2173.93088596873,
+      "sentence_excl_imread_ms": 12442.039505578578,
+      "duration_s": 19.633,
+      "rtf": 0.7444593486246273,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.616,
+        "p95": 5.592
+      },
+      "preprocess_ms": {
+        "mean": 5.266,
+        "p95": 6.271
+      },
+      "trt_ms": {
+        "mean": 13.376,
+        "p95": 14.248
+      },
+      "postprocess_ms": {
+        "mean": 1.28,
+        "p95": 1.534
+      },
+      "tag": "c28r1",
+      "J": 77.409,
+      "dyn_J": 21.612
+    },
+    {
+      "clip": "NBpYolVo5WQ-00:05:19.033-00:05:38.666",
+      "text": "Some countries are testing samples from patients that they found sick with a respiratory illness in December and January to try and understand how the virus spread.",
+      "lm_ms": {
+        "gcn": 98.45861583016813,
+        "encoder": 58.91039804555476,
+        "decoder": 2809.2507638502866,
+        "total": 2966.6197777260095,
+        "encoder_len": 264,
+        "decoded_tokens": 39
+      },
+      "convert_ms": 23.307283874601126,
+      "pose_total_ms": 11837.727362057194,
+      "frames_in": 471,
+      "frames_used": 256,
+      "sentence_total_ms": 14827.654423657805,
+      "imread_total_ms": 2261.061355471611,
+      "sentence_excl_imread_ms": 12566.593068186194,
+      "duration_s": 19.633,
+      "rtf": 0.7552414008892072,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.801,
+        "p95": 5.844
+      },
+      "preprocess_ms": {
+        "mean": 5.458,
+        "p95": 6.507
+      },
+      "trt_ms": {
+        "mean": 13.456,
+        "p95": 14.283
+      },
+      "postprocess_ms": {
+        "mean": 1.325,
+        "p95": 1.562
+      },
+      "tag": "c28r2",
+      "J": 78.172,
+      "dyn_J": 21.609
+    },
+    {
+      "clip": "L68SkmewDnI-00:05:17.666-00:05:43.666",
+      "text": "Trump tweeted that mail-in voting is a \"potentially dangerous fraud\" and that he fears mail-in ballots will be taken away.",
+      "lm_ms": {
+        "gcn": 112.56536399014294,
+        "encoder": 64.57329588010907,
+        "decoder": 2898.5695601440966,
+        "total": 3075.7082200143486,
+        "encoder_len": 264,
+        "decoded_tokens": 36
+      },
+      "convert_ms": 27.511497028172016,
+      "pose_total_ms": 16522.729807998985,
+      "frames_in": 624,
+      "frames_used": 256,
+      "sentence_total_ms": 19625.949525041506,
+      "imread_total_ms": 3656.7339685279876,
+      "sentence_excl_imread_ms": 15969.215556513518,
+      "duration_s": 26.0,
+      "rtf": 0.7548442125015964,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 5.86,
+        "p95": 7.519
+      },
+      "preprocess_ms": {
+        "mean": 5.636,
+        "p95": 7.147
+      },
+      "trt_ms": {
+        "mean": 13.51,
+        "p95": 14.336
+      },
+      "postprocess_ms": {
+        "mean": 1.377,
+        "p95": 1.594
+      },
+      "tag": "c29r0",
+      "J": 104.729,
+      "dyn_J": 29.566
+    },
+    {
+      "clip": "L68SkmewDnI-00:05:17.666-00:05:43.666",
+      "text": "Trump tweeted that mail-in voting is a \"potentially dangerous fraud\" and that he fears mail-in ballots will be taken away.",
+      "lm_ms": {
+        "gcn": 111.39484611339867,
+        "encoder": 76.35036599822342,
+        "decoder": 2906.480509089306,
+        "total": 3094.225721200928,
+        "encoder_len": 264,
+        "decoded_tokens": 36
+      },
+      "convert_ms": 33.10037706978619,
+      "pose_total_ms": 15659.73872388713,
+      "frames_in": 624,
+      "frames_used": 256,
+      "sentence_total_ms": 18787.064822157845,
+      "imread_total_ms": 2943.7959420029074,
+      "sentence_excl_imread_ms": 15843.268880154938,
+      "duration_s": 26.0,
+      "rtf": 0.7225794162368402,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.718,
+        "p95": 5.693
+      },
+      "preprocess_ms": {
+        "mean": 5.481,
+        "p95": 6.529
+      },
+      "trt_ms": {
+        "mean": 13.469,
+        "p95": 14.236
+      },
+      "postprocess_ms": {
+        "mean": 1.336,
+        "p95": 1.586
+      },
+      "tag": "c29r1",
+      "J": 98.902,
+      "dyn_J": 26.999
+    },
+    {
+      "clip": "L68SkmewDnI-00:05:17.666-00:05:43.666",
+      "text": "Trump tweeted that mail-in voting is a \"potentially dangerous fraud\" and that he fears mail-in ballots will be taken away.",
+      "lm_ms": {
+        "gcn": 113.17187501117587,
+        "encoder": 78.76984006725252,
+        "decoder": 2906.895725056529,
+        "total": 3098.8374401349574,
+        "encoder_len": 264,
+        "decoded_tokens": 36
+      },
+      "convert_ms": 28.639743803068995,
+      "pose_total_ms": 16089.287857990712,
+      "frames_in": 624,
+      "frames_used": 256,
+      "sentence_total_ms": 19216.76504192874,
+      "imread_total_ms": 3108.63885958679,
+      "sentence_excl_imread_ms": 16108.126182341948,
+      "duration_s": 26.0,
+      "rtf": 0.73910634776649,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 4.982,
+        "p95": 5.888
+      },
+      "preprocess_ms": {
+        "mean": 5.809,
+        "p95": 6.635
+      },
+      "trt_ms": {
+        "mean": 13.529,
+        "p95": 14.277
+      },
+      "postprocess_ms": {
+        "mean": 1.368,
+        "p95": 1.574
+      },
+      "tag": "c29r2",
+      "J": 99.823,
+      "dyn_J": 26.386
+    }
+  ],
+  "power": {
+    "n_samples": 11274,
+    "duration_s": 563.65,
+    "rails_mW_avg": {
+      "VDD_CPU_GPU_CV": 1550.8,
+      "VDD_IN": 5411.9,
+      "VDD_SOC": 1423.6
+    },
+    "rails_mW_max": {
+      "VDD_CPU_GPU_CV": 2166.9,
+      "VDD_IN": 6792.4,
+      "VDD_SOC": 1688.1
+    },
+    "aux_avg": {
+      "GR3D_FREQ_pct": 50.41,
+      "cpu0_MHz": 938.03,
+      "fan_pwm": 53.17,
+      "fan_rpm": 1031.54,
+      "gpu_MHz": 327.1,
+      "temp_cpu_C": 45.13,
+      "temp_gpu_C": 45.69,
+      "temp_soc0_C": 45.16,
+      "temp_soc1_C": 44.31,
+      "temp_soc2_C": 44.51,
+      "temp_tj_C": 45.69
+    },
+    "total_rail": "VDD_IN",
+    "avg_watts": 5.412,
+    "energy_mJ": 3050430.2,
+    "baseline_watts": 3.835,
+    "dynamic_energy_mJ": 888941.0,
+    "n_frames": 15864,
+    "mJ_per_frame": 192.29,
+    "dynamic_mJ_per_frame": 56.04
+  },
+  "stage_power": {
+    "pose": {
+      "n_windows": 90,
+      "J_per_sentence": 22.88,
+      "dyn_J_per_sentence": 5.822,
+      "avg_watts": 5.222,
+      "duration_s": 4.448,
+      "n_samples_per_window": 90.0
+    },
+    "convert": {
+      "n_windows": 31,
+      "J_per_sentence": 0.0,
+      "dyn_J_per_sentence": 0.0,
+      "avg_watts": 4.94,
+      "duration_s": 0.0,
+      "n_samples_per_window": 1
+    },
+    "lm": {
+      "n_windows": 90,
+      "J_per_sentence": 10.365,
+      "dyn_J_per_sentence": 3.86,
+      "avg_watts": 5.959,
+      "duration_s": 1.696,
+      "n_samples_per_window": 34.9
+    },
+    "_check": {
+      "stage_sum_J_per_sentence": 33.245,
+      "window_J_per_sentence": 33.894,
+      "residual_J": 0.649,
+      "residual_pct": 1.91,
+      "note": "residual is edge quantisation plus the inter-stage gaps; compare it against n_samples_per_window before reading anything into a stage"
+    }
+  },
+  "config": {
+    "engine": "models/rtmw/rtmw-l-m_256x192_fp16.engine",
+    "frames": null,
+    "meta": null,
+    "clip_list": "results/e2e_clips30.txt",
+    "clips_dir": "data/clips",
+    "det_engine": null,
+    "det_size": 416,
+    "preproc": null,
+    "ckpt": "weights/block6/pruned_adapt24_s42.pth",
+    "mt5": "weights/mt5-base-openasl-pruned",
+    "square_norm": true,
+    "crop_wh": null,
+    "device": "cuda",
+    "dtype": "fp32",
+    "max_length": 256,
+    "max_new_tokens": 64,
+    "num_beams": 4,
+    "warmup": 20,
+    "limit": null,
+    "repeat": 3,
+    "keep_fps": 24.0,
+    "src_fps": null,
+    "out": "results/e2e_clips30_adapt/e2e_adapt.json",
+    "power_backend": "auto",
+    "power_interval_ms": 50,
+    "power_sudo": false,
+    "idle_seconds": 3.0,
+    "power_csv": null,
+    "power_json": "results/e2e_clips30_adapt/power_adapt.json"
+  }
+}

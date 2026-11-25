@@ -4818,3 +4818,236 @@ pose); RTMW-x-l **22/30** against its Mac FP32 eval. The difference is FP16 pose
 2. **P99**, as above.
 3. **Camera capture.** imread is ~5.2–5.4 ms/frame of JPEG decode a camera pipeline would not pay; the
    "excl. imread" rows bound it.
+
+---
+
+### L35 RTMW-x-l through the board's FP16 engine: FP16 costs it −0.35 BLEU-4, established, and its lead over the shipped engine is no longer established (2026-11-24)
+
+Closes §L34's "not established" item 1, the §L25 check run for RTMW-x-l. Pose track, board only. The
+**same FP16 engine §L34 timed** (`models/rtmw_xl/rtmw-x-l_256x192_fp16.engine`, 119.0 MB) extracted all
+931 test clips on jetson-lpcv-03 through `jetson/j12_rest_of_split.sh` (90-clip batches: push frames,
+extract, reclaim; `results/logs/j12_xl256_fp16.log`, 931 / 931 pkls + raw). Both x-l pkl sets were then
+scored on the **board CUDA scorer** with exactly the config of the shipped 21.731
+(`eval_n931_pruned_ours_fps24.json`: pruned FP32 LM, batch 1, `max_length` 256, 24 fps, cap 64,
+beam 4, `--manifest results/pkl_split_rtmw_fp16.manifest --expect-n 931`), so every contrast below is
+one scorer, one clip set. Paired bootstrap 2,000 resamples, seed 0.
+
+| n = 931, board CUDA scorer | BLEU-4 | ROUGE-L |
+|---|---:|---:|
+| RTMW-l-m FP32 pose | 21.5828 | 41.7051 |
+| **RTMW-l-m FP16 pose (shipped)** | **21.7310** | **41.8239** |
+| RTMW-x-l FP32 pose | 22.4500 | 42.4136 |
+| **RTMW-x-l FP16 pose (the engine §L34 timed)** | **22.0974** | **42.3666** |
+
+| contrast | Δ BLEU-4 [95 % CI] | Δ ROUGE-L [95 % CI] | sentences that change |
+|---|---|---|---:|
+| x-l: FP16 − FP32 | **−0.35 [−0.68, −0.04], established** | −0.05 [−0.36, +0.27] | 217 / 931 |
+| *l-m: FP16 − FP32 (§L25, for scale)* | *+0.15 [−0.15, +0.42]* | | *228 / 931* |
+| x-l FP32 − l-m FP32 | **+0.87 [+0.14, +1.59], established** | +0.71 [−0.03, +1.52] | |
+| **x-l FP16 − l-m FP16 (deployed vs deployed)** | **+0.37 [−0.35, +1.11], not established** | +0.54 [−0.23, +1.33] | 703 / 931 |
+
+`ci_n931_xl_fp16_vs_fp32.json`, `ci_n931_xl_fp32_vs_lm_fp32_board.json`,
+`ci_n931_xl_fp16_vs_lm_fp16.json`; evals `eval_n931_rtmw_xl256_fp{16,32}_board_fps24.json`.
+
+* **§L33's gain replicates on a second scorer.** At FP32 pose the board gives +0.87 [+0.14, +1.59]
+  against the pose-track Mac's +0.83 [+0.09, +1.57]. Board vs Mac x-l FP32: 22.4500 vs 22.4002,
+  **12 of 931** predictions differ (l-m's was 10). The extractor result is not a Mac artefact.
+* **FP16 is where it shrinks.** The arithmetic closes: +0.87 (FP32 gap) − 0.35 (x-l's FP16 loss) − 0.15
+  (l-m's FP16 *gain*, a null) = +0.37. FP16 changes about the same number of sentences for both
+  networks (217 vs 228); for l-m the changes net to zero, for x-l they net negative.
+* **It is not an overflow.** x-l's FP16 range scan is clean (max 386.9, §L33), and its keypoint drift
+  matches l-m's (99.31 % vs 99.44 % within 2 bins, §L34), so the drift statistic did not predict which
+  network's BLEU would move. Like §L33's recipe result: a keypoint statistic screens networks, it does
+  not stand in for the n=931 score.
+
+**Reading.** RTMW-x-l as deployable today, FP16, is **+0.37 BLEU-4 that is not established**, for
+§L34's measured +13 % latency and +17 % energy. That is not a trade worth taking on its own. The
+established +0.87 belongs to FP32 pose, and §3.2's FP32 l-m engine already ran out of memory end to end;
+an FP32 x-l engine (~2× the 119 MB) is not expected to fit. What could recover it, untested: FP32 for
+only the last layers (the simcc heads), which costs latency we have not measured.
+
+**What is NOT established.**
+1. **Whether mixed precision recovers the +0.87.** No such engine built.
+2. **Whether x-l FP16 is better than shipped at all.** +0.37 with a lower bound of −0.35; §L26's
+   detectability for a shared-extractor contrast is ~0.37 half-width, and this one, across extractors, is 0.73.
+3. **ROUGE-L for any x-l contrast**, as in §L33.
+
+---
+
+### L36 The Block 6 adapted model on the test split: +0.96 BLEU-4 on the shipped keypoints, established at all three seeds, for +2.6 % latency end to end (2026-11-25)
+
+Answers `bae8d26`'s "No adapted model has been scored on the test split" for Block 6, and closes §L32's
+"not established" items 1 (one seed), 2 (dev split only) and 4 (no board measurement). Pose track,
+board only.
+
+**What was scored.** `unisign/overlay_adapted.py` swaps the 343 trainable tensors of a Block 6 `last.pt`
+(6.89 M params under `proj_linear.`, `gcn_modules.`, `fusion_gcn_modules.`, `part_para`, `pose_proj.`;
+no `mt5_model.` key) into the **deployed** pruned checkpoint and re-reads what it wrote: **167 of 343
+differ from the base (max |Δ| 0.0029–0.0032), the other 284 tensors and `keep_ids` (26,078) are
+bit-identical** at every seed. So each contrast below against the shipped eval has one axis, the pose
+stack. sha256 s42 `f22e46ef…`, s43 `ba970b95…`, s44 `faabf802…` (570.8 MB each; s43/s44 were built,
+scored and deleted one at a time — the board is 98 % full). This is deliberately **not**
+`rebuild_adapted.py`'s artefact, which reproduces Colab's `adapted_full.pth` on the 26,025-token
+`pruned_traindev` base and refuses any other.
+
+**Config** identical to the shipped 21.731 (`eval_n931_pruned_ours_fps24.json`): board CUDA scorer, FP32
+LM, batch 1, `max_length` 256, 24 fps, cap 64, beam 4, `--manifest results/pkl_split_rtmw_fp16.manifest
+--expect-n 931`. Same 931 names and references in every file. Paired bootstrap 2,000 resamples, seed 0.
+
+| n = 931, board CUDA scorer | BLEU-4 | ROUGE-L | sentences unchanged vs un-adapted |
+|---|---:|---:|---:|
+| un-adapted, RTMW-l-m FP16 (shipped) | 21.7310 | 41.8239 | — |
+| **adapted s42**, RTMW-l-m FP16 | **22.6929** | **42.9360** | 282 / 931 |
+| adapted s43, RTMW-l-m FP16 | 22.5447 | 42.8436 | 278 / 931 |
+| adapted s44, RTMW-l-m FP16 | 22.6106 | 42.7842 | 279 / 931 |
+| *mean of three seeds (sd)* | *22.616 (0.074)* | *42.855 (0.077)* | |
+| un-adapted, RTMW-x-l FP16 (§L35) | 22.0974 | 42.3666 | — |
+| adapted s42, RTMW-x-l FP16 | 22.8947 | 42.5064 | 300 / 931 |
+
+| contrast | Δ BLEU-4 [95 % CI] | Δ ROUGE-L [95 % CI] |
+|---|---|---|
+| **s42 − un-adapted, l-m keypoints** | **+0.96 [+0.38, +1.55], established** | **+1.11 [+0.47, +1.79], established** |
+| s43 − un-adapted, l-m keypoints | **+0.81 [+0.18, +1.41], established** | **+1.02 [+0.38, +1.69], established** |
+| s44 − un-adapted, l-m keypoints | **+0.88 [+0.26, +1.51], established** | **+0.96 [+0.29, +1.66], established** |
+| s42 − un-adapted, x-l keypoints | **+0.80 [+0.17, +1.43], established** | +0.14 [−0.56, +0.81] |
+| s42 on x-l − shipped | **+1.16 [+0.36, +1.96], established** | +0.68 [−0.15, +1.58] |
+
+`ci_n931_adapt24_s{42,43,44}_vs_unadapt_lm_fp16.json`, `ci_n931_adapt24_s42_vs_unadapt_xl_fp16.json`,
+`ci_n931_adapt24_s42_xl_vs_shipped.json`; evals `eval_n931_adapt24_s{42,43,44}_lm_fp16_board_fps24.json`,
+`eval_n931_adapt24_s42_xl_fp16_board_fps24.json`.
+
+**Reading.**
+
+* **Adaptation at 24 fps beats the shipped model on the test split, on both metrics, at every training
+  seed.** Six of six l-m intervals exclude zero; the worst lower bound is +0.18. The seed spread is
+  0.15 BLEU-4 (sd 0.074) against interval half-widths near 0.6, so the choice of s42 as the run of
+  record is not what makes it.
+* **The seeds move the same sentences.** Each adapted seed leaves only 278–282 of 931 sentences as
+  shipped had them, yet any two seeds agree on 663–680, and all three on 586. Adaptation is a
+  consistent shift, not three draws of noise around the shipped model.
+* **This is the first adapted model to beat shipped on test, and the training set is the recorded
+  difference.** §L26's J9 "theirs" arm — same lineage, authors' poses, 24 fps, lr 1e-5, ls 0.0, 1 epoch,
+  seed 42, as far as §L26 records the recipe — was adapted on 967 *dev* clips and was null (−0.15
+  [−0.59, +0.32]). Block 6 trained on **20,000 train clips**, about 20× the data. That is §L17's
+  direction (more adaptation data), now with a measurement at the far end.
+* **On test the BLEU-4 gain is larger than on dev; ROUGE-L agrees.** Per seed, against the un-adapted
+  24 fps cell:
+
+  | seed | dev Δ BLEU-4 | **test Δ BLEU-4** | dev Δ ROUGE-L | **test Δ ROUGE-L** |
+  |---|---:|---:|---:|---:|
+  | 42 | +0.33 | **+0.96** | +1.03 | **+1.11** |
+  | 43 | +0.18 | **+0.81** | +0.99 | **+1.02** |
+  | 44 | −0.00 | **+0.88** | +0.53 | **+0.96** |
+
+  Dev is 967 clips of the **authors'** poses on a Colab A100 (§L32); test is 931 clips of **our** RTMW
+  keypoints on the board. Two things differ, so this does not say why. One reading — the adapted stack
+  tolerates our extractor better than the original — is testable (below), not established.
+* **About a third of the BLEU-4 gain is length.** The vendored sacrebleu reproduces every JSON's BLEU-4
+  exactly and decomposes it. Unigram precision does not move (49.73 → 49.75 / 49.48 / 49.69); p2–p4 do
+  (p4 11.61 → 12.11 / 11.89 / 12.06), and outputs lengthen toward the reference (BP 0.9669 → 0.9818 /
+  0.9894 / 0.9823, sys/ref tokens 0.967 → 0.982–0.989). The brevity penalty is **35 % / 63 % / 40 %** of
+  the log gain at s42 / s43 / s44. ROUGE-L, an F-measure with no brevity term, rises +0.96 to +1.11 at
+  every seed, so the gain is not only length. The same decomposition puts **78 %** of §L35's x-l FP16
+  +0.37 in BP — that small, unestablished lead is mostly x-l writing longer sentences.
+* **x-l keypoints add little once the model is adapted.** Adapted s42 on x-l − on l-m is **+0.20**
+  (22.8947 − 22.6929), a point estimate with no interval computed; it is about half §L35's +0.37, which
+  was not established. Of the +1.16 that x-l + adaptation buys over shipped, adaptation alone on the
+  shipped extractor delivers +0.96, at no change in architecture or size. §3.1's "do not adopt x-l"
+  stands.
+
+#### End to end on the board, 30 clips × 3 repeats
+
+`ARMS="shipped adapt xl_adapt" OUT=results/e2e_clips30_adapt ./jetson/e2e_clips30.sh`: §L34's design
+and clip list, the s42 checkpoint above, shipped **re-measured in the same session** so every ratio is
+within one session. jetson-lpcv-03, 15 W, GPU cap 612 MHz, 50 ms power sampling, 01:37–02:10.
+
+**The guard was changed for this run, and the first attempt recorded nothing.** At 01:00 all three
+arms were refused for 10 min each (`board_state_skipped_idlecontainers.jsonl`,
+`logs/e2e_clips30_adapt_driver_skipped.log`): another user's two `lpcv:fall2026` containers, up 30 h,
+were interactive `bash -i` shells using **0.2 s of CPU in 31 h**, and §L34's rule was "no other
+container may exist". The rule is now "no other container may *run*": their summed cgroup CPU over the
+2.5 s tegrastats window must be under 1 % of one core, the GPU must be idle (GR3D < 5 %), and the
+during-arm sampler logs their cgroup CPU as well as other users' processes (which already covered
+these containers' processes — they run as uid 1009, not root). Checked both ways before use: it
+passes on the idle board (0.000 %) and **refuses with a core spinning in a container (99.4 %)**.
+Every before/after state this session is clean on every field (`board_state.jsonl`, 6 of 6, tj
+41.3–46.9 °C, other containers 0.000 % CPU). The sampler caught one 10 s sample of foreign load in each
+of shipped (01:41:12) and xl_adapt (02:02:06): user `vho`'s `code-8a14f0cc1b` (a VS Code server) at
+3.0 / 3.6 % lifetime CPU; none in adapt.
+
+| 90 sentences per arm | shipped (re-measured) | **adapted s42** | adapted s42 + RTMW-x-l |
+|---|---:|---:|---:|
+| latency P50 / P95 / max, ms | 5,231 / 15,149 / 18,732 | **5,498 / 14,732 / 19,626** | 6,172 / 17,174 / 23,231 |
+| — excluding JPEG imread | 4,519 / 12,773 / 15,622 | 4,797 / 12,511 / 16,108 | 5,472 / 14,301 / 19,229 |
+| pose ms/frame P50 / P95 | 24.5 / 27.7 | 25.1 / 28.2 | 29.8 / 33.0 |
+| — of which TRT (mean) | 13.40 | 13.53 | 17.77 |
+| LM ms P50 / P95 | 1,417 / 2,996 | **1,619 / 3,094** | 1,594 / 3,040 |
+| decoded tokens per sentence (mean) | 19.37 | **21.10** | 20.43 |
+| **RTF P50 / P95 / max** | **0.85 / 1.21 / 1.60** | **0.91 / 1.28 / 1.66** | 0.98 / 1.44 / 1.66 |
+| sentences with RTF ≤ 1 | 80.0 % | **73.3 %** | 55.6 % |
+| energy J/sentence P50 / P95 (mean) | 28.5 / 79.8 (32.3) | **29.6 / 77.8 (33.6)** | 34.8 / 93.9 (38.8) |
+| — pose / LM stage J (mean) | 22.5 / 9.5 | 22.9 / 10.4 | 28.2 / 10.2 |
+| MemAvailable after LM | 4,229 MB | 4,221 MB | 4,174 MB |
+
+Paired per clip against this session's shipped (median of the 30 per-clip ratios of 3-repeat means,
+[min, max], §L34's method): adapted latency **×1.043 [0.972, 1.147]**, pose ×1.043, LM ×1.063, energy
+×1.043; adapted + x-l latency ×1.146, pose ×1.195, energy ×1.183 (§L34's un-adapted x-l: ×1.134 /
+×1.173 / ×1.169). Stage energies reconstruct the window total to 1.7–2.1 %; torch peak GPU 1.10 GB in
+every arm.
+
+* **The model's cost is that it writes longer sentences: +155 ms and +0.9 J per sentence.** The adapted
+  checkpoint has the same architecture, so its only lever on time is how much it decodes. It decodes
+  **+8.9 % tokens** (1,899 against 1,743; longer on 16 of 30 clips, shorter on 4), at the same **75 ms
+  per decoder token** (74.6 vs 75.6), so decoder time rises 10.5 %. Mean LM time +155 ms = **+2.6 % of
+  the mean sentence**, LM energy 9.48 → 10.37 J (+2.8 % of the total). With the pose stage held at
+  shipped's, the per-clip latency ratio is **×1.021 [0.915, 1.109]**. This is the e2e face of the
+  length finding above.
+* **The pose stage's ×1.043 is session noise, not the model.** Both arms run the identical engine and
+  pose code. TRT is equal (13.40 vs 13.53 ms/frame); the gap is all in the CPU stages, imread +9 % and
+  preprocess +13 %, and it is this session's *shipped* arm that is fast there — adapted's 4.98 / 5.81 ms
+  match §L34's shipped 4.94 / 5.73. That is the resolution of this design across arms run in
+  sequence: a few per cent. For scale, this session's shipped against §L34's shipped: latency ×0.978
+  [0.878, 1.037], with **90 of 90 sentences identical**.
+* **RTF ≤ 1 drops from 72 to 66 of 90 sentences — two clips, both under 3 s.** One (2.20 s) crosses
+  because adapted writes 15 tokens where shipped wrote 10; the other (2.67 s) decodes the same 14 tokens
+  and goes 0.963 → 1.034, i.e. noise. Sub-3 s clips were already §L34's failing band (here 5 → 7 of 7
+  above 1.00); 3–8 s (1 → 1 of 12) and > 8 s (0 → 0 of 11) do not move.
+* **The e2e path reproduces the offline evals exactly.** First-repeat sentences against the n=931
+  board evals on the same 30 clips: shipped **30 / 30**, adapted **30 / 30**, adapted + x-l **30 / 30**;
+  all three repeats identical on 30 of 30 clips in every arm. Adapted changes 23 of the 30 sentences
+  against shipped.
+
+**Reading.** The adapted s42 pose stack is **+0.96 BLEU-4 / +1.11 ROUGE-L, established, for about
++2.6 % latency and +2.8 % energy**, all of it from decoding ~9 % more tokens, and the board fits it in
+the same memory. That is a different class of trade from §3.1's x-l (+13 % / +17 % for an unestablished
++0.37). Adaptation + x-l together cost what x-l costs alone (×1.146 / ×1.183) for +0.20 over adaptation
+alone with no interval: not worth it.
+
+**What is NOT established.**
+1. **Lineage.** The adapted pose stack was trained against the 26,025-token `pruned_traindev` head and
+   is scored here with the deployed 26,078-token one (two vocabulary prunings of the same released
+   model, differing by 53 test-census rows, §L5). §L26 measured that offset at **0.002 BLEU-4**,
+   but for the *un-adapted* model only. Scoring `rebuild_adapted.py`'s `adapted_full.pth` (26,025
+   base) through the same board config would measure it for the adapted one.
+2. **Why test gains more than dev on BLEU-4.** Scoring adapted s42 on the authors' 931 test poses
+   (`data/openasl_pose`, on the pose-track Mac) against the un-adapted ceiling on the same scorer would
+   say whether adaptation narrows §L19's −1.41 pose gap or lifts both extractors alike.
+3. **Frame rate as the cause.** §L32's DiD is null; `ctrl_src_s42` (source-rate control) has not been
+   scored on test. Nothing here says the gain needs 24 fps rather than more training.
+4. **Parameter count.** `last.pt` holds 6.89 M params in 343 tensors; §L32 / `DECISIONS` §3.9 quote
+   5.35 M trainable. Not reconciled here; it changes no score.
+5. **ROUGE-L on x-l keypoints**, as in §L33 and §L35.
+6. **An interval on the e2e cost.** +2.6 % is a 30-clip mean attributed by stage decomposition; the
+   per-clip ratios span 0.92–1.11. Its 931-clip counterpart is offline, the length increase above.
+   P99 and camera capture remain as §L34 left them.
+7. **One small loose end from §L34.** That session's *un-adapted* x-l arm matches the board's FP16
+   offline x-l eval on 26 / 30 first-repeat sentences, where every arm here matches 30 / 30. Likely
+   cause, not verified: the engine file the offline eval and these arms used is dated 2026-11-24 17:07,
+   rebuilt from the same ONNX for §L35 after the board was cleaned, so §L34 ran a different TensorRT
+   build (118.9 vs 119.0 MB), and TensorRT builds are not bit-reproducible.
+
+*Board after this section (02:16):* `weights/block6/` (overlay + three `last.pt`, which match the
+committed `SHA256SUMS`), the pushed `pkl_split_rtmw_fp16` copy (931 / 931, md5 of the sorted set
+`d9da1d47…` on both sides) and the x-l engine are deleted, along with the 30 clips' frames; 3.4 GB free. The x-l ONNX
+(`models/rtmw_xl/rtmw-x-l_256x192.onnx`, 228.7 MB) is **left on the board**: no copy was found on the
+pose-track Mac, and it is what a mixed-precision x-l engine would be built from.
