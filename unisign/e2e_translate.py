@@ -303,6 +303,10 @@ def main():
         for k, v in lat.items():
             if v:
                 out[k] = {"mean": round(statistics.mean(v), 3), "p95": round(float(np.percentile(v, 95)), 3)}
+        # Every per-frame network time, not just the clip's mean/p95: the milestone-2 protocol wants
+        # P50 and P99 over >= 1,000 synchronized inferences, and pooling per-clip percentiles does not
+        # give a percentile of the pool. runner.infer synchronizes its stream before returning.
+        out["trt_ms_all"] = [round(x, 3) for x in lat["trt_ms"]]
         return out
 
     print("[m1] warm-up sentence ...")
@@ -422,6 +426,7 @@ def main():
             if not v:
                 return None
             return {"p50": round(float(np.percentile(v, 50)), 3), "p95": round(float(np.percentile(v, 95)), 3),
+                    "p99": round(float(np.percentile(v, 99)), 3),
                     "max": round(float(max(v)), 3), "mean": round(float(np.mean(v)), 3), "n": len(v)}
         rtf = [r["rtf"] for r in runs if r["rtf"] is not None]
         summary["distribution"] = {
@@ -430,6 +435,8 @@ def main():
             "sentence_excl_imread_ms": dist([r["sentence_excl_imread_ms"] for r in runs]),
             "pose_total_ms": dist([r["pose_total_ms"] for r in runs]),
             "pose_ms_per_frame": dist([r["pose_total_ms"] / r["frames_in"] for r in runs]),
+            # network only, pooled over every timed frame of every sentence (the >= 1,000-inference row)
+            "trt_ms_per_inference": dist([x for r in runs for x in r.get("trt_ms_all", [])]),
             "lm_total_ms": dist([r["lm_ms"]["total"] for r in runs]),
             "decoded_tokens": dist([r["lm_ms"].get("decoded_tokens") for r in runs]),
             "rtf": dict(dist(rtf), frac_le_1=round(sum(x <= 1.0 for x in rtf) / len(rtf), 3)),
