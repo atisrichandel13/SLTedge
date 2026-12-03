@@ -40,6 +40,12 @@ COMMON_FLAGS=(
     -v /var/lib/nvpmodel/status:/var/lib/nvpmodel/status:ro   # power mode visible to envinfo.py
     -w /workspace
 )
+# The course telemetry log (tegrastats as a host service), mounted where the course's unmodified
+# jetson/power_window.py looks for it, on boards that have it. Takes effect for containers created
+# after this line was added (run.sh down && run.sh up). (2026-12-03, Milestone 2 §4)
+if [ -f /opt/lpcv/power.log ]; then
+    COMMON_FLAGS+=(-v /opt/lpcv/power.log:/course-power.log:ro)
+fi
 
 cmd="${1:-}"; shift || true
 case "$cmd" in

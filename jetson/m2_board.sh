@@ -29,20 +29,49 @@ for f in weights/openasl_pose_only_slt.pth weights/mt5-base weights/openasl_pose
   [ -e "$f" ] || { echo "[m2] missing $f -- stop and tell the LM track"; exit 1; }
 done
 
-# Same clean-board gate as e2e_clips30.sh: 15 W, GPU max 612 MHz, nobody else's load, cool die.
+# Who "we" are: whoever runs this, in the container jetson/run.sh uses (SLT_CONTAINER, default
+# slt-work). Hard-coding tgoyal / slt-work made the gate refuse every arm for any other login: that
+# user's own container counted as "another container". (pose track, 2026-12-03)
+ME=$(id -un)
+CONTAINER=${SLT_CONTAINER:-slt-work}
+
+# Summed cgroup CPU time (usec) of every running container except ours. Other users often leave
+# idle containers (interactive shells) up for days; what matters is whether they run, not whether
+# they exist. Same check as e2e_clips30.sh since 2026-11-25 (RESULTS §L36), tested on lpcv-03 both
+# ways: 0.000 % on an idle board, 99.4 % with a core spinning in a container.
+other_cpu_usec() {
+  local me t=0 id u
+  me=$(docker inspect -f '{{.Id}}' "$CONTAINER" 2>/dev/null)
+  for id in $(docker ps -q --no-trunc); do
+    [ "$id" = "$me" ] && continue
+    u=$(awk '/^usage_usec/{print $2}' /sys/fs/cgroup/system.slice/docker-$id.scope/cpu.stat 2>/dev/null)
+    t=$((t + ${u:-0}))
+  done
+  echo $t
+}
+
+# Clean-board gate: 15 W, GPU max 612 MHz, no other user's process over 1 % CPU, other containers
+# together under 1 % of one core over the ~2.5 s tegrastats window, GPU idle (GR3D < 5 %), nothing
+# left running in ours, die under 60 C.
 board_state() {
-  local mode max foreign fcmds others ours tj free
+  local mode max foreign fcmds others ours tj free c0 c1 t0 t1 ocpu ts gr3d
   mode=$(nvpmodel -q 2>/dev/null | head -1 | sed 's/NV Power Mode: //')
   max=$(( $(cat $GPU/max_freq) / 1000000 ))
-  foreign=$(ps -eo user,pcpu,comm --sort=-pcpu | awk 'NR>1 && $1!="tgoyal" && $1!="root" && $2+0>1.0' | wc -l)
-  fcmds=$(ps -eo user,pcpu,comm --sort=-pcpu | awk 'NR>1 && $1!="tgoyal" && $1!="root" && $2+0>1.0 {printf "%s:%s:%s ", $1,$3,$2}')
-  others=$(docker ps --format '{{.Names}}' | grep -vx slt-work | wc -l)
-  ours=$(docker exec slt-work sh -c 'pgrep -fc [p]ython || true' 2>/dev/null | head -1); ours=${ours:-0}
-  tj=$(timeout 2.5 tegrastats --interval 1000 2>/dev/null | tail -1 | grep -o 'tj@[0-9.]*' | cut -d@ -f2)
+  foreign=$(ps -eo user,pcpu,comm --sort=-pcpu | awk -v me="$ME" 'NR>1 && $1!=me && $1!="root" && $2+0>1.0' | wc -l)
+  fcmds=$(ps -eo user,pcpu,comm --sort=-pcpu | awk -v me="$ME" 'NR>1 && $1!=me && $1!="root" && $2+0>1.0 {printf "%s:%s:%s ", $1,$3,$2}')
+  others=$(docker ps --format '{{.Names}}' | grep -vx "$CONTAINER" | wc -l)
+  ours=$(docker exec "$CONTAINER" sh -c 'pgrep -fc [p]ython || true' 2>/dev/null | head -1); ours=${ours:-0}
+  c0=$(other_cpu_usec); t0=$(date +%s%N)
+  ts=$(timeout 2.5 tegrastats --interval 1000 2>/dev/null | tail -1)
+  c1=$(other_cpu_usec); t1=$(date +%s%N)
+  ocpu=$(( (c1 - c0) * 100000 / ((t1 - t0) / 1000) ))   # thousandths of a percent of one core
+  [ $ocpu -lt 0 ] && ocpu=0
+  tj=$(echo "$ts" | grep -o 'tj@[0-9.]*' | cut -d@ -f2)
+  gr3d=$(echo "$ts" | grep -o 'GR3D_FREQ [0-9]*' | awk '{print $2}')
   free=$(awk '/MemFree/{printf "%d", $2/1024}' /proc/meminfo)
-  echo "{\"label\": \"$1\", \"session\": $SESSION, \"host\": \"$(hostname)\", \"time\": \"$(date -Is)\", \"power_mode\": \"$mode\", \"gpu_max_MHz\": $max, \"users\": $(who | wc -l), \"foreign_procs_gt1pct\": $foreign, \"foreign\": \"$fcmds\", \"other_containers\": $others, \"our_python_procs\": $ours, \"tj_C\": \"${tj:-NA}\", \"memfree_MB\": $free, \"uptime_s\": $(cut -d. -f1 /proc/uptime)}" | tee -a "$STATE"
-  [ "$mode" = "15W" ] && [ "$max" -eq 612 ] && [ "$foreign" -eq 0 ] && [ "$others" -eq 0 ] && [ "$ours" -eq 0 ] \
-    && [ "${tj%.*}" -lt 60 ] 2>/dev/null
+  echo "{\"label\": \"$1\", \"session\": $SESSION, \"host\": \"$(hostname)\", \"user\": \"$ME\", \"container\": \"$CONTAINER\", \"time\": \"$(date -Is)\", \"power_mode\": \"$mode\", \"gpu_max_MHz\": $max, \"users\": $(who | wc -l), \"foreign_procs_gt1pct\": $foreign, \"foreign\": \"$fcmds\", \"other_containers\": $others, \"other_containers_cpu_pct\": $(awk -v x=$ocpu 'BEGIN{printf "%.3f", x/1000}'), \"gr3d_pct\": ${gr3d:-null}, \"our_python_procs\": $ours, \"tj_C\": \"${tj:-NA}\", \"memfree_MB\": $free, \"uptime_s\": $(cut -d. -f1 /proc/uptime)}" | tee -a "$STATE"
+  [ "$mode" = "15W" ] && [ "$max" -eq 612 ] && [ "$foreign" -eq 0 ] && [ "$ocpu" -lt 1000 ] && [ "$ours" -eq 0 ] \
+    && [ "${gr3d:-100}" -lt 5 ] && [ "${tj%.*}" -lt 60 ] 2>/dev/null
 }
 
 arm_args() {
@@ -59,9 +88,12 @@ if [ "${ACC:-0}" = 1 ]; then
     o=results/eval_n931_${arm}_ours_fpssrc.json
     [ -s "$o" ] && { echo "[m2] $o exists, skipping"; continue; }
     a=$(arm_args $arm)
+    # --batch-size 1 is required, not cosmetic: eval_openasl defaults to 8, the shipped row ran at 1,
+    # and batching alone changes ~30 % of sentences (RESULTS §L18). dtype / max_length as shipped.
     ./jetson/run.sh exec-batch python3 -m unisign.eval_openasl $a \
         --poses results/pkl_split_rtmw_fp16 --labels data/openasl_labels/labels.test \
-        --device cuda --num-beams 4 --max-new-tokens 64 --expect-n 931 --out "$o" \
+        --device cuda --dtype fp32 --batch-size 1 --max-length 256 \
+        --num-beams 4 --max-new-tokens 64 --expect-n 931 --out "$o" \
         > "results/logs/m2_acc_$arm.log" 2>&1
     echo "[m2] accuracy $arm exit=$? $(date +%T)"
   done
@@ -80,10 +112,16 @@ for arm in ${ARMS:-baseline s1 shipped}; do
   python3 jetson/drop_file_cache.py --target-free-mb=4000 2>&1 | tail -1
   echo "[m2] === session $SESSION $arm $(date +%T)"
   fd="$OUT/foreign_during_$arm.txt"; : > "$fd"
-  ( while true; do
-      e=$(ps -eo user,pcpu,comm --sort=-pcpu | awk 'NR>1 && $1!="tgoyal" && $1!="root" && $2+0>1.0 {printf "%s:%s:%s ", $1,$3,$2}')
-      [ -n "$e" ] && echo "$(date +%T) $e"
+  # a line only when there is load: another user's process over 1 % CPU, or the other containers
+  # together over 1 % of one core in the last 10 s
+  ( pc=$(other_cpu_usec); pt=$(date +%s%N)
+    while true; do
       sleep 10
+      e=$(ps -eo user,pcpu,comm --sort=-pcpu | awk -v me="$ME" 'NR>1 && $1!=me && $1!="root" && $2+0>1.0 {printf "%s:%s:%s ", $1,$3,$2}')
+      c=$(other_cpu_usec); t=$(date +%s%N)
+      oc=$(( (c - pc) * 100000 / ((t - pt) / 1000) )); pc=$c; pt=$t
+      [ $oc -ge 1000 ] && e="$e other_containers_cpu=$(awk -v x=$oc 'BEGIN{printf "%.1f", x/1000}')%"
+      [ -n "$e" ] && echo "$(date +%T) $e"
     done ) >> "$fd" 2>&1 &
   mon=$!
   ./jetson/run.sh exec-batch python3 -m unisign.e2e_translate \

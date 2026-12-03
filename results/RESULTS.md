@@ -5051,3 +5051,8 @@ committed `SHA256SUMS`), the pushed `pkl_split_rtmw_fp16` copy (931 / 931, md5 o
 `d9da1d47…` on both sides) and the x-l engine are deleted, along with the 30 clips' frames; 3.4 GB free. The x-l ONNX
 (`models/rtmw_xl/rtmw-x-l_256x192.onnx`, 228.7 MB) is **left on the board**: no copy was found on the
 pose-track Mac, and it is what a mixed-precision x-l engine would be built from.
+> **Corrected 2026-11-30:** there was a copy — `~/Downloads/model-data-lpcv/models/rtmw_xl/end2end.onnx`
+> is byte-identical (md5); the search above did not look in `~/Downloads`. The board's whole
+> `~/sign-lang-project` was deleted the same day after every file was md5-verified on the pose-track
+> Mac; the 828 MB that existed only on the board (incl. the deployed RTMW-l-m FP16/FP32 engines) is in
+> `/Users/tushar/Documents/slt/board-archive-2026-11-30/`, with `where_each_file_is.tsv`.
