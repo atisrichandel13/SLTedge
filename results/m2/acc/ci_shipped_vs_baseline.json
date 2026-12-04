@@ -1,0 +1,31 @@
+{
+ "a": "results/m2/acc/eval_n931_baseline.json",
+ "b": "results/m2/acc/eval_n931_shipped.json",
+ "n_clips": 931,
+ "n_boot": 2000,
+ "aligned_by": "names",
+ "bleu4": {
+  "a": 22.023110405466515,
+  "b": 21.730952913235992,
+  "delta": -0.29215749223052256,
+  "ci": [
+   -0.8445638917200403,
+   0.2501592019996966
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": true,
+  "p_wrong_sign": 0.14
+ },
+ "rouge_l": {
+  "a": 42.08772283038198,
+  "b": 41.82386162095615,
+  "delta": -0.26386120942582636,
+  "ci": [
+   -0.9526708215232123,
+   0.37152896484271375
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": true,
+  "p_wrong_sign": 0.2175
+ }
+}

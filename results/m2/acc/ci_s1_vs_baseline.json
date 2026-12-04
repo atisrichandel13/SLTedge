@@ -1,0 +1,31 @@
+{
+ "a": "results/m2/acc/eval_n931_baseline.json",
+ "b": "results/m2/acc/eval_n931_s1.json",
+ "n_clips": 931,
+ "n_boot": 2000,
+ "aligned_by": "names",
+ "bleu4": {
+  "a": 22.023110405466515,
+  "b": 21.66344821060529,
+  "delta": -0.35966219486122597,
+  "ci": [
+   -0.7847000356551435,
+   0.04756428693321305
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": true,
+  "p_wrong_sign": 0.044
+ },
+ "rouge_l": {
+  "a": 42.08772283038198,
+  "b": 41.81127058654218,
+  "delta": -0.27645224383979894,
+  "ci": [
+   -0.6495138903990185,
+   0.09634280771432656
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": true,
+  "p_wrong_sign": 0.0815
+ }
+}
