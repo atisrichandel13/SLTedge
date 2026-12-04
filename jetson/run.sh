@@ -15,7 +15,8 @@
 #   jetson/run.sh clean-large      delete weights / ONNX / engines / frames from the board (shared scratch)
 #
 # Env overrides: SLT_PROJECT (host repo path, default ~/sign-lang-project),
-#                SLT_IMAGE (default slt-jetson:25.06), SLT_CONTAINER (default slt-work).
+#                SLT_IMAGE (default slt-jetson:25.06), SLT_CONTAINER (default slt-work),
+#                SLT_BASE (build only: base image, default the NGC igpu tag).
 set -euo pipefail
 
 PROJ="${SLT_PROJECT:-$HOME/sign-lang-project}"
@@ -52,6 +53,7 @@ case "$cmd" in
     build)
         docker build \
             --build-arg UID="$(id -u)" --build-arg GID="$(id -g)" --build-arg UNAME="$UNAME" \
+            ${SLT_BASE:+--build-arg BASE="$SLT_BASE"} \
             -t "$IMAGE" -f "$PROJ/jetson/Dockerfile" "$PROJ/jetson"
         ;;
     shell)

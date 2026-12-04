@@ -1,0 +1,779 @@
+[m1] pose engine 1.1s, LM 28.7s, 100 clip(s), 21065 frames, square_norm=True, detector=no
+[m1] warm-up sentence ...
+Asking to truncate to max_length but no maximum length is provided and the model has no predefined maximum length. Default to no truncation.
+[m1] warm-up 5871 ms -> 'In the interview process, she knows what issues are in MSD.'
+[power] backend=sysfs interval=50ms
+[m1] 4yQ5fvm_5IU-00:00:06.166 run 1: pose 406 + convert 7.6 + LM 420 = 834 ms (14 frames, 3 tokens)
+[m1] 4yQ5fvm_5IU-00:00:06.166 run 2: pose 299 + convert 3.6 + LM 345 = 647 ms (14 frames, 3 tokens)
+[m1] 4yQ5fvm_5IU-00:00:06.166 run 3: pose 295 + convert 4.0 + LM 345 = 644 ms (14 frames, 3 tokens)
+[m1] fZ3tPElWpmQ-00:00:08.166 run 1: pose 476 + convert 4.4 + LM 676 = 1156 ms (18 frames, 4 tokens)
+[m1] fZ3tPElWpmQ-00:00:08.166 run 2: pose 440 + convert 4.2 + LM 589 = 1033 ms (18 frames, 4 tokens)
+[m1] fZ3tPElWpmQ-00:00:08.166 run 3: pose 433 + convert 4.5 + LM 587 = 1025 ms (18 frames, 4 tokens)
+[m1] sTHgUNAxDts-00:08:19.566 run 1: pose 577 + convert 6.6 + LM 477 = 1061 ms (24 frames, 4 tokens)
+[m1] sTHgUNAxDts-00:08:19.566 run 2: pose 523 + convert 3.7 + LM 407 = 934 ms (24 frames, 4 tokens)
+[m1] sTHgUNAxDts-00:08:19.566 run 3: pose 523 + convert 6.2 + LM 413 = 942 ms (24 frames, 4 tokens)
+[m1] 7Ed0xWifFhk-00:07:13.166 run 1: pose 684 + convert 4.9 + LM 785 = 1474 ms (27 frames, 9 tokens)
+[m1] 7Ed0xWifFhk-00:07:13.166 run 2: pose 621 + convert 5.2 + LM 711 = 1338 ms (27 frames, 9 tokens)
+[m1] 7Ed0xWifFhk-00:07:13.166 run 3: pose 603 + convert 4.9 + LM 716 = 1324 ms (27 frames, 9 tokens)
+[m1] 07BevXg9ISg-00:01:50.666 run 1: pose 1474 + convert 8.6 + LM 491 = 1973 ms (58 frames, 5 tokens)
+[m1] 07BevXg9ISg-00:01:50.666 run 2: pose 1420 + convert 7.3 + LM 434 = 1862 ms (58 frames, 5 tokens)
+[m1] 07BevXg9ISg-00:01:50.666 run 3: pose 1426 + convert 7.7 + LM 430 = 1864 ms (58 frames, 5 tokens)
+[m1] W-Ag3H16yN0-00:00:27.466 run 1: pose 824 + convert 4.9 + LM 414 = 1242 ms (33 frames, 4 tokens)
+[m1] W-Ag3H16yN0-00:00:27.466 run 2: pose 786 + convert 6.4 + LM 358 = 1151 ms (33 frames, 4 tokens)
+[m1] W-Ag3H16yN0-00:00:27.466 run 3: pose 781 + convert 5.9 + LM 350 = 1137 ms (33 frames, 4 tokens)
+[m1] uZwKNtHx9FE-00:24:16.033 run 1: pose 586 + convert 6.1 + LM 416 = 1008 ms (28 frames, 3 tokens)
+[m1] uZwKNtHx9FE-00:24:16.033 run 2: pose 550 + convert 3.7 + LM 364 = 918 ms (28 frames, 3 tokens)
+[m1] uZwKNtHx9FE-00:24:16.033 run 3: pose 587 + convert 7.7 + LM 376 = 970 ms (28 frames, 3 tokens)
+[m1] UfLdljKWr2k-00:00:10.200 run 1: pose 1008 + convert 7.7 + LM 722 = 1737 ms (38 frames, 7 tokens)
+[m1] UfLdljKWr2k-00:00:10.200 run 2: pose 888 + convert 6.0 + LM 680 = 1574 ms (38 frames, 7 tokens)
+[m1] UfLdljKWr2k-00:00:10.200 run 3: pose 877 + convert 6.1 + LM 655 = 1538 ms (38 frames, 7 tokens)
+[m1] luSqJNOOx6A-00:10:32.266 run 1: pose 1019 + convert 7.5 + LM 485 = 1512 ms (42 frames, 4 tokens)
+[m1] luSqJNOOx6A-00:10:32.266 run 2: pose 997 + convert 7.5 + LM 423 = 1428 ms (42 frames, 4 tokens)
+[m1] luSqJNOOx6A-00:10:32.266 run 3: pose 1069 + convert 7.3 + LM 423 = 1500 ms (42 frames, 4 tokens)
+[m1] LdVNY2ze-Yw-00:08:08.033 run 1: pose 1273 + convert 7.6 + LM 609 = 1889 ms (45 frames, 7 tokens)
+[m1] LdVNY2ze-Yw-00:08:08.033 run 2: pose 1164 + convert 8.0 + LM 547 = 1719 ms (45 frames, 7 tokens)
+[m1] LdVNY2ze-Yw-00:08:08.033 run 3: pose 1164 + convert 7.5 + LM 551 = 1722 ms (45 frames, 7 tokens)
+[m1] hVoU7P_QdUQ-00:09:04.766 run 1: pose 1107 + convert 9.2 + LM 687 = 1804 ms (47 frames, 7 tokens)
+[m1] hVoU7P_QdUQ-00:09:04.766 run 2: pose 1053 + convert 8.1 + LM 633 = 1694 ms (47 frames, 7 tokens)
+[m1] hVoU7P_QdUQ-00:09:04.766 run 3: pose 1046 + convert 10.7 + LM 619 = 1676 ms (47 frames, 7 tokens)
+[m1] j2iRHiIYtTg-00:09:51.066 run 1: pose 1462 + convert 10.2 + LM 796 = 2268 ms (51 frames, 9 tokens)
+[m1] j2iRHiIYtTg-00:09:51.066 run 2: pose 1316 + convert 7.8 + LM 735 = 2058 ms (51 frames, 9 tokens)
+[m1] j2iRHiIYtTg-00:09:51.066 run 3: pose 1340 + convert 8.7 + LM 747 = 2096 ms (51 frames, 9 tokens)
+[m1] kY6zV1_bNu4-00:00:06.233 run 1: pose 1263 + convert 7.1 + LM 867 = 2137 ms (45 frames, 7 tokens)
+[m1] kY6zV1_bNu4-00:00:06.233 run 2: pose 1136 + convert 8.8 + LM 871 = 2016 ms (45 frames, 7 tokens)
+[m1] kY6zV1_bNu4-00:00:06.233 run 3: pose 1128 + convert 7.7 + LM 865 = 2001 ms (45 frames, 7 tokens)
+[m1] wPJ_InXF_I8-00:00:10.166 run 1: pose 1572 + convert 7.6 + LM 542 = 2121 ms (60 frames, 6 tokens)
+[m1] wPJ_InXF_I8-00:00:10.166 run 2: pose 1463 + convert 6.1 + LM 490 = 1959 ms (60 frames, 6 tokens)
+[m1] wPJ_InXF_I8-00:00:10.166 run 3: pose 1459 + convert 6.3 + LM 490 = 1955 ms (60 frames, 6 tokens)
+[m1] XyL4sxEiD3E-00:01:16.600 run 1: pose 1673 + convert 8.3 + LM 733 = 2415 ms (64 frames, 9 tokens)
+[m1] XyL4sxEiD3E-00:01:16.600 run 2: pose 1585 + convert 8.5 + LM 673 = 2267 ms (64 frames, 9 tokens)
+[m1] XyL4sxEiD3E-00:01:16.600 run 3: pose 1590 + convert 8.4 + LM 684 = 2283 ms (64 frames, 9 tokens)
+[m1] iFAIfRLaB64-00:05:38.466 run 1: pose 1494 + convert 7.5 + LM 854 = 2356 ms (56 frames, 11 tokens)
+[m1] iFAIfRLaB64-00:05:38.466 run 2: pose 1417 + convert 9.0 + LM 816 = 2243 ms (56 frames, 11 tokens)
+[m1] iFAIfRLaB64-00:05:38.466 run 3: pose 1393 + convert 7.8 + LM 792 = 2193 ms (56 frames, 11 tokens)
+[m1] y7KIrON1uco-00:02:07.733 run 1: pose 1840 + convert 7.2 + LM 999 = 2847 ms (72 frames, 12 tokens)
+[m1] y7KIrON1uco-00:02:07.733 run 2: pose 1728 + convert 7.6 + LM 937 = 2673 ms (72 frames, 12 tokens)
+[m1] y7KIrON1uco-00:02:07.733 run 3: pose 1701 + convert 7.6 + LM 948 = 2656 ms (72 frames, 12 tokens)
+[m1] cunzvS3XRX4-00:00:06.100 run 1: pose 1582 + convert 8.0 + LM 800 = 2390 ms (62 frames, 7 tokens)
+[m1] cunzvS3XRX4-00:00:06.100 run 2: pose 1532 + convert 8.2 + LM 740 = 2280 ms (62 frames, 7 tokens)
+[m1] cunzvS3XRX4-00:00:06.100 run 3: pose 1516 + convert 8.2 + LM 745 = 2269 ms (62 frames, 7 tokens)
+[m1] b7_yaar8zMc-00:00:17.400 run 1: pose 1867 + convert 11.3 + LM 1070 = 2947 ms (80 frames, 11 tokens)
+[m1] b7_yaar8zMc-00:00:17.400 run 2: pose 1715 + convert 11.8 + LM 999 = 2726 ms (80 frames, 11 tokens)
+[m1] b7_yaar8zMc-00:00:17.400 run 3: pose 1708 + convert 9.7 + LM 1006 = 2723 ms (80 frames, 11 tokens)
+[m1] aCBtEC6ckWU-00:00:37.500 run 1: pose 1794 + convert 6.8 + LM 1232 = 3033 ms (67 frames, 12 tokens)
+[m1] aCBtEC6ckWU-00:00:37.500 run 2: pose 1647 + convert 8.5 + LM 1202 = 2858 ms (67 frames, 12 tokens)
+[m1] aCBtEC6ckWU-00:00:37.500 run 3: pose 1644 + convert 6.9 + LM 1187 = 2837 ms (67 frames, 12 tokens)
+[m1] cNn_N22whAU-00:01:06.866 run 1: pose 2165 + convert 9.5 + LM 806 = 2980 ms (85 frames, 9 tokens)
+[m1] cNn_N22whAU-00:01:06.866 run 2: pose 2071 + convert 9.8 + LM 764 = 2845 ms (85 frames, 9 tokens)
+[m1] cNn_N22whAU-00:01:06.866 run 3: pose 2059 + convert 10.0 + LM 764 = 2833 ms (85 frames, 9 tokens)
+[m1] ZifTpiq77vI-00:00:03.500 run 1: pose 2212 + convert 11.2 + LM 751 = 2975 ms (87 frames, 9 tokens)
+[m1] ZifTpiq77vI-00:00:03.500 run 2: pose 2102 + convert 12.5 + LM 690 = 2805 ms (87 frames, 9 tokens)
+[m1] ZifTpiq77vI-00:00:03.500 run 3: pose 2063 + convert 10.2 + LM 707 = 2781 ms (87 frames, 9 tokens)
+[m1] jZP5thQ22S0-00:08:07.466 run 1: pose 2311 + convert 11.6 + LM 1060 = 3382 ms (90 frames, 14 tokens)
+[m1] jZP5thQ22S0-00:08:07.466 run 2: pose 2166 + convert 10.5 + LM 1011 = 3187 ms (90 frames, 14 tokens)
+[m1] jZP5thQ22S0-00:08:07.466 run 3: pose 2125 + convert 10.1 + LM 1025 = 3160 ms (90 frames, 14 tokens)
+[m1] iMJ9CjBX7eo-00:00:25.333 run 1: pose 2423 + convert 13.1 + LM 1329 = 3765 ms (94 frames, 12 tokens)
+[m1] iMJ9CjBX7eo-00:00:25.333 run 2: pose 2266 + convert 12.5 + LM 1290 = 3569 ms (94 frames, 12 tokens)
+[m1] iMJ9CjBX7eo-00:00:25.333 run 3: pose 2381 + convert 13.2 + LM 1288 = 3683 ms (94 frames, 12 tokens)
+[m1] IEf4PpwwHFY-00:19:01.400 run 1: pose 2222 + convert 12.0 + LM 1100 = 3334 ms (80 frames, 15 tokens)
+[m1] IEf4PpwwHFY-00:19:01.400 run 2: pose 2032 + convert 10.7 + LM 1071 = 3114 ms (80 frames, 15 tokens)
+[m1] IEf4PpwwHFY-00:19:01.400 run 3: pose 2037 + convert 10.4 + LM 1064 = 3112 ms (80 frames, 15 tokens)
+[m1] viB8JR7fVxE-00:01:57.300 run 1: pose 3027 + convert 12.7 + LM 1080 = 4120 ms (103 frames, 14 tokens)
+[m1] viB8JR7fVxE-00:01:57.300 run 2: pose 2791 + convert 13.9 + LM 1040 = 3845 ms (103 frames, 14 tokens)
+[m1] viB8JR7fVxE-00:01:57.300 run 3: pose 2765 + convert 12.2 + LM 1016 = 3793 ms (103 frames, 14 tokens)
+[m1] mNF1kg9azQw-00:20:58.266 run 1: pose 2483 + convert 13.9 + LM 760 = 3257 ms (84 frames, 8 tokens)
+[m1] mNF1kg9azQw-00:20:58.266 run 2: pose 2289 + convert 10.4 + LM 682 = 2982 ms (84 frames, 8 tokens)
+[m1] mNF1kg9azQw-00:20:58.266 run 3: pose 2199 + convert 12.0 + LM 703 = 2913 ms (84 frames, 8 tokens)
+[m1] z3jAMn3xpoM-00:16:25.466 run 1: pose 2743 + convert 12.4 + LM 1134 = 3889 ms (107 frames, 13 tokens)
+[m1] z3jAMn3xpoM-00:16:25.466 run 2: pose 2434 + convert 12.1 + LM 1108 = 3555 ms (107 frames, 13 tokens)
+[m1] z3jAMn3xpoM-00:16:25.466 run 3: pose 2532 + convert 12.3 + LM 1095 = 3640 ms (107 frames, 13 tokens)
+[m1] LdVNY2ze-Yw-00:07:38.733 run 1: pose 2887 + convert 13.4 + LM 1258 = 4158 ms (110 frames, 14 tokens)
+[m1] LdVNY2ze-Yw-00:07:38.733 run 2: pose 2664 + convert 12.5 + LM 1225 = 3901 ms (110 frames, 14 tokens)
+[m1] LdVNY2ze-Yw-00:07:38.733 run 3: pose 2698 + convert 11.9 + LM 1228 = 3938 ms (110 frames, 14 tokens)
+[m1] dIrGN8SfUmc-00:03:57.000 run 1: pose 2390 + convert 11.4 + LM 988 = 3389 ms (91 frames, 13 tokens)
+[m1] dIrGN8SfUmc-00:03:57.000 run 2: pose 2240 + convert 10.3 + LM 949 = 3200 ms (91 frames, 13 tokens)
+[m1] dIrGN8SfUmc-00:03:57.000 run 3: pose 2233 + convert 11.6 + LM 949 = 3193 ms (91 frames, 13 tokens)
+[m1] sld9TKHkOtg-00:02:15.666 run 1: pose 2451 + convert 11.7 + LM 1315 = 3777 ms (92 frames, 15 tokens)
+[m1] sld9TKHkOtg-00:02:15.666 run 2: pose 2176 + convert 10.7 + LM 1252 = 3439 ms (92 frames, 15 tokens)
+[m1] sld9TKHkOtg-00:02:15.666 run 3: pose 2258 + convert 13.6 + LM 1262 = 3534 ms (92 frames, 15 tokens)
+[m1] VOHbrquVRWU-00:07:24.600 run 1: pose 3065 + convert 13.6 + LM 615 = 3694 ms (119 frames, 7 tokens)
+[m1] VOHbrquVRWU-00:07:24.600 run 2: pose 2919 + convert 16.8 + LM 617 = 3552 ms (119 frames, 7 tokens)
+[m1] VOHbrquVRWU-00:07:24.600 run 3: pose 2906 + convert 14.3 + LM 570 = 3490 ms (119 frames, 7 tokens)
+[m1] iFAIfRLaB64-00:08:16.366 run 1: pose 2607 + convert 11.3 + LM 1516 = 4134 ms (98 frames, 19 tokens)
+[m1] iFAIfRLaB64-00:08:16.366 run 2: pose 2296 + convert 10.8 + LM 1469 = 3775 ms (98 frames, 19 tokens)
+[m1] iFAIfRLaB64-00:08:16.366 run 3: pose 2396 + convert 12.4 + LM 1453 = 3861 ms (98 frames, 19 tokens)
+[m1] yH_kzYMc0dE-00:11:56.466 run 1: pose 3134 + convert 15.1 + LM 1566 = 4715 ms (126 frames, 22 tokens)
+[m1] yH_kzYMc0dE-00:11:56.466 run 2: pose 2981 + convert 15.0 + LM 1556 = 4553 ms (126 frames, 22 tokens)
+[m1] yH_kzYMc0dE-00:11:56.466 run 3: pose 3023 + convert 12.8 + LM 1545 = 4582 ms (126 frames, 22 tokens)
+[m1] 6rMNK9JX0nc-00:00:11.733 run 1: pose 3523 + convert 18.4 + LM 1424 = 4966 ms (130 frames, 15 tokens)
+[m1] 6rMNK9JX0nc-00:00:11.733 run 2: pose 3078 + convert 15.7 + LM 1366 = 4460 ms (130 frames, 15 tokens)
+[m1] 6rMNK9JX0nc-00:00:11.733 run 3: pose 2970 + convert 12.4 + LM 1376 = 4358 ms (130 frames, 15 tokens)
+[m1] k5Gxbifw8s8-00:08:10.300 run 1: pose 3436 + convert 17.5 + LM 1583 = 5036 ms (133 frames, 17 tokens)
+[m1] k5Gxbifw8s8-00:08:10.300 run 2: pose 3211 + convert 14.4 + LM 1557 = 4782 ms (133 frames, 17 tokens)
+[m1] k5Gxbifw8s8-00:08:10.300 run 3: pose 3123 + convert 14.6 + LM 1546 = 4683 ms (133 frames, 17 tokens)
+[m1] YcdSExm1cXU-00:00:41.733 run 1: pose 3546 + convert 16.5 + LM 1579 = 5141 ms (137 frames, 22 tokens)
+[m1] YcdSExm1cXU-00:00:41.733 run 2: pose 3534 + convert 20.3 + LM 1595 = 5150 ms (137 frames, 22 tokens)
+[m1] YcdSExm1cXU-00:00:41.733 run 3: pose 3330 + convert 18.9 + LM 1576 = 4925 ms (137 frames, 22 tokens)
+[m1] rK2cB6Trk68-00:00:13.466 run 1: pose 3658 + convert 17.3 + LM 2032 = 5708 ms (141 frames, 26 tokens)
+[m1] rK2cB6Trk68-00:00:13.466 run 2: pose 3409 + convert 17.3 + LM 1953 = 5380 ms (141 frames, 26 tokens)
+[m1] rK2cB6Trk68-00:00:13.466 run 3: pose 3437 + convert 16.9 + LM 1926 = 5380 ms (141 frames, 26 tokens)
+[m1] udAa5hSHH_s-00:04:33.233 run 1: pose 4043 + convert 19.3 + LM 1559 = 5621 ms (145 frames, 16 tokens)
+[m1] udAa5hSHH_s-00:04:33.233 run 2: pose 3673 + convert 18.3 + LM 1530 = 5221 ms (145 frames, 16 tokens)
+[m1] udAa5hSHH_s-00:04:33.233 run 3: pose 3677 + convert 17.1 + LM 1517 = 5211 ms (145 frames, 16 tokens)
+[m1] 5O0H-uqiBVA-00:00:32.100 run 1: pose 4010 + convert 19.5 + LM 2297 = 6326 ms (149 frames, 21 tokens)
+[m1] 5O0H-uqiBVA-00:00:32.100 run 2: pose 3528 + convert 17.6 + LM 2256 = 5801 ms (149 frames, 21 tokens)
+[m1] 5O0H-uqiBVA-00:00:32.100 run 3: pose 3517 + convert 17.3 + LM 2251 = 5786 ms (149 frames, 21 tokens)
+[m1] 00ADU7t7IWI-00:00:08.666 run 1: pose 4109 + convert 24.5 + LM 2040 = 6173 ms (152 frames, 19 tokens)
+[m1] 00ADU7t7IWI-00:00:08.666 run 2: pose 3694 + convert 18.7 + LM 1942 = 5655 ms (152 frames, 19 tokens)
+[m1] 00ADU7t7IWI-00:00:08.666 run 3: pose 3377 + convert 18.9 + LM 1951 = 5346 ms (152 frames, 19 tokens)
+[m1] lIE16P1LVhc-00:02:53.000 run 1: pose 3067 + convert 14.3 + LM 1719 = 4801 ms (124 frames, 24 tokens)
+[m1] lIE16P1LVhc-00:02:53.000 run 2: pose 2799 + convert 18.1 + LM 1674 = 4491 ms (124 frames, 24 tokens)
+[m1] lIE16P1LVhc-00:02:53.000 run 3: pose 2770 + convert 13.7 + LM 1661 = 4444 ms (124 frames, 24 tokens)
+[m1] YdiMaJrAOzY-00:00:15.366 run 1: pose 3249 + convert 16.2 + LM 1066 = 4331 ms (128 frames, 11 tokens)
+[m1] YdiMaJrAOzY-00:00:15.366 run 2: pose 3037 + convert 11.6 + LM 1008 = 4056 ms (128 frames, 11 tokens)
+[m1] YdiMaJrAOzY-00:00:15.366 run 3: pose 3016 + convert 14.1 + LM 1010 = 4040 ms (128 frames, 11 tokens)
+[m1] UQjmUGzuK7Q-00:07:30.333 run 1: pose 4140 + convert 19.2 + LM 1963 = 6123 ms (163 frames, 26 tokens)
+[m1] UQjmUGzuK7Q-00:07:30.333 run 2: pose 3774 + convert 19.2 + LM 1944 = 5738 ms (163 frames, 26 tokens)
+[m1] UQjmUGzuK7Q-00:07:30.333 run 3: pose 3799 + convert 15.5 + LM 1940 = 5755 ms (163 frames, 26 tokens)
+[m1] 35N28rtz66I-00:09:53.100 run 1: pose 4231 + convert 19.9 + LM 962 = 5214 ms (167 frames, 7 tokens)
+[m1] 35N28rtz66I-00:09:53.100 run 2: pose 4149 + convert 21.0 + LM 949 = 5119 ms (167 frames, 7 tokens)
+[m1] 35N28rtz66I-00:09:53.100 run 3: pose 4251 + convert 18.5 + LM 950 = 5219 ms (167 frames, 7 tokens)
+[m1] AKtthktaYps-00:08:51.400 run 1: pose 4959 + convert 26.8 + LM 1148 = 6134 ms (170 frames, 14 tokens)
+[m1] AKtthktaYps-00:08:51.400 run 2: pose 4474 + convert 22.8 + LM 1089 = 5586 ms (170 frames, 14 tokens)
+[m1] AKtthktaYps-00:08:51.400 run 3: pose 4224 + convert 23.9 + LM 1061 = 5309 ms (170 frames, 14 tokens)
+[m1] nSPiSnDaVfA-00:03:34.600 run 1: pose 4432 + convert 15.4 + LM 1010 = 5457 ms (173 frames, 13 tokens)
+[m1] nSPiSnDaVfA-00:03:34.600 run 2: pose 4142 + convert 18.2 + LM 1005 = 5165 ms (173 frames, 13 tokens)
+[m1] nSPiSnDaVfA-00:03:34.600 run 3: pose 4111 + convert 17.7 + LM 1000 = 5129 ms (173 frames, 13 tokens)
+[m1] Wv8juaN202w-00:13:06.366 run 1: pose 3577 + convert 18.5 + LM 1760 = 5355 ms (141 frames, 23 tokens)
+[m1] Wv8juaN202w-00:13:06.366 run 2: pose 3396 + convert 16.2 + LM 1708 = 5120 ms (141 frames, 23 tokens)
+[m1] Wv8juaN202w-00:13:06.366 run 3: pose 3304 + convert 15.8 + LM 1699 = 5019 ms (141 frames, 23 tokens)
+[m1] u919vf-yghQ-00:17:02.366 run 1: pose 3726 + convert 22.0 + LM 2463 = 6211 ms (144 frames, 28 tokens)
+[m1] u919vf-yghQ-00:17:02.366 run 2: pose 3627 + convert 17.1 + LM 2445 = 6089 ms (144 frames, 28 tokens)
+[m1] u919vf-yghQ-00:17:02.366 run 3: pose 3695 + convert 18.1 + LM 2462 = 6175 ms (144 frames, 28 tokens)
+[m1] TXyNxVRRPt8-00:02:54.733 run 1: pose 4938 + convert 21.7 + LM 1151 = 6111 ms (181 frames, 12 tokens)
+[m1] TXyNxVRRPt8-00:02:54.733 run 2: pose 4422 + convert 22.3 + LM 1143 = 5588 ms (181 frames, 12 tokens)
+[m1] TXyNxVRRPt8-00:02:54.733 run 3: pose 4315 + convert 26.7 + LM 1154 = 5496 ms (181 frames, 12 tokens)
+[m1] 31sHy2-FC70-00:23:53.300 run 1: pose 3694 + convert 17.2 + LM 1205 = 4916 ms (148 frames, 16 tokens)
+[m1] 31sHy2-FC70-00:23:53.300 run 2: pose 3684 + convert 19.7 + LM 1181 = 4884 ms (148 frames, 16 tokens)
+[m1] 31sHy2-FC70-00:23:53.300 run 3: pose 3768 + convert 17.4 + LM 1184 = 4969 ms (148 frames, 16 tokens)
+[m1] 1Fcli9bH_X8-00:03:31.000 run 1: pose 5169 + convert 28.7 + LM 1377 = 6574 ms (188 frames, 16 tokens)
+[m1] 1Fcli9bH_X8-00:03:31.000 run 2: pose 4590 + convert 26.9 + LM 1338 = 5955 ms (188 frames, 16 tokens)
+[m1] 1Fcli9bH_X8-00:03:31.000 run 3: pose 4631 + convert 25.1 + LM 1342 = 5999 ms (188 frames, 16 tokens)
+[m1] I74ifR94oho-00:07:17.233 run 1: pose 5403 + convert 22.9 + LM 1786 = 7212 ms (195 frames, 20 tokens)
+[m1] I74ifR94oho-00:07:17.233 run 2: pose 4850 + convert 20.6 + LM 1755 = 6626 ms (195 frames, 20 tokens)
+[m1] I74ifR94oho-00:07:17.233 run 3: pose 4514 + convert 19.4 + LM 1737 = 6270 ms (195 frames, 20 tokens)
+[m1] 8lvz5LG50wc-00:12:39.133 run 1: pose 3988 + convert 17.5 + LM 1394 = 5399 ms (160 frames, 17 tokens)
+[m1] 8lvz5LG50wc-00:12:39.133 run 2: pose 3755 + convert 18.5 + LM 1370 = 5143 ms (160 frames, 17 tokens)
+[m1] 8lvz5LG50wc-00:12:39.133 run 3: pose 3691 + convert 18.7 + LM 1401 = 5111 ms (160 frames, 17 tokens)
+[m1] ypsSYB5vDxY-00:00:02.466 run 1: pose 4867 + convert 22.0 + LM 1976 = 6864 ms (201 frames, 26 tokens)
+[m1] ypsSYB5vDxY-00:00:02.466 run 2: pose 3525 + convert 18.9 + LM 1958 = 5501 ms (201 frames, 26 tokens)
+[m1] ypsSYB5vDxY-00:00:02.466 run 3: pose 3593 + convert 22.1 + LM 1956 = 5571 ms (201 frames, 26 tokens)
+[m1] YdiMaJrAOzY-00:12:21.500 run 1: pose 4819 + convert 24.1 + LM 1725 = 6568 ms (168 frames, 23 tokens)
+[m1] YdiMaJrAOzY-00:12:21.500 run 2: pose 4305 + convert 18.8 + LM 1695 = 6019 ms (168 frames, 23 tokens)
+[m1] YdiMaJrAOzY-00:12:21.500 run 3: pose 4259 + convert 23.6 + LM 1717 = 6000 ms (168 frames, 23 tokens)
+[m1] IRJtyOUMIeM-00:00:51.233 run 1: pose 4554 + convert 27.4 + LM 2272 = 6854 ms (172 frames, 29 tokens)
+[m1] IRJtyOUMIeM-00:00:51.233 run 2: pose 4158 + convert 20.2 + LM 2166 = 6344 ms (172 frames, 29 tokens)
+[m1] IRJtyOUMIeM-00:00:51.233 run 3: pose 4009 + convert 21.2 + LM 2181 = 6211 ms (172 frames, 29 tokens)
+[m1] 1U-rv8VSGpE-00:00:48.400 run 1: pose 5828 + convert 23.8 + LM 1251 = 7102 ms (218 frames, 13 tokens)
+[m1] 1U-rv8VSGpE-00:00:48.400 run 2: pose 5151 + convert 22.2 + LM 1257 = 6431 ms (218 frames, 13 tokens)
+[m1] 1U-rv8VSGpE-00:00:48.400 run 3: pose 5416 + convert 27.3 + LM 1240 = 6684 ms (218 frames, 13 tokens)
+[m1] fKp-LcL_C0g-00:03:35.166 run 1: pose 6291 + convert 28.8 + LM 1911 = 8231 ms (221 frames, 25 tokens)
+[m1] fKp-LcL_C0g-00:03:35.166 run 2: pose 5678 + convert 18.3 + LM 1926 = 7623 ms (221 frames, 25 tokens)
+[m1] fKp-LcL_C0g-00:03:35.166 run 3: pose 5643 + convert 23.6 + LM 1904 = 7571 ms (221 frames, 25 tokens)
+[m1] 7IONUnzZCzk-00:04:52.533 run 1: pose 6384 + convert 31.2 + LM 1905 = 8320 ms (225 frames, 26 tokens)
+[m1] 7IONUnzZCzk-00:04:52.533 run 2: pose 5431 + convert 25.2 + LM 1948 = 7404 ms (225 frames, 26 tokens)
+[m1] 7IONUnzZCzk-00:04:52.533 run 3: pose 5343 + convert 21.1 + LM 1886 = 7250 ms (225 frames, 26 tokens)
+[m1] hVoU7P_QdUQ-00:03:52.000 run 1: pose 4849 + convert 21.1 + LM 2376 = 7246 ms (230 frames, 33 tokens)
+[m1] hVoU7P_QdUQ-00:03:52.000 run 2: pose 3803 + convert 21.1 + LM 2319 = 6143 ms (230 frames, 33 tokens)
+[m1] hVoU7P_QdUQ-00:03:52.000 run 3: pose 3808 + convert 21.3 + LM 2323 = 6152 ms (230 frames, 33 tokens)
+[m1] sP6B4dlSOoc-00:05:21.533 run 1: pose 5988 + convert 24.1 + LM 2011 = 8024 ms (233 frames, 27 tokens)
+[m1] sP6B4dlSOoc-00:05:21.533 run 2: pose 5869 + convert 24.9 + LM 2011 = 7905 ms (233 frames, 27 tokens)
+[m1] sP6B4dlSOoc-00:05:21.533 run 3: pose 5935 + convert 30.7 + LM 2006 = 7972 ms (233 frames, 27 tokens)
+[m1] 5dVs413UwiQ-00:10:08.433 run 1: pose 5152 + convert 26.4 + LM 1953 = 7131 ms (190 frames, 27 tokens)
+[m1] 5dVs413UwiQ-00:10:08.433 run 2: pose 4663 + convert 26.2 + LM 1940 = 6630 ms (190 frames, 27 tokens)
+[m1] 5dVs413UwiQ-00:10:08.433 run 3: pose 4679 + convert 26.9 + LM 1928 = 6634 ms (190 frames, 27 tokens)
+[m1] oY4zNmRl79Q-00:06:19.700 run 1: pose 6921 + convert 28.8 + LM 1927 = 8877 ms (242 frames, 24 tokens)
+[m1] oY4zNmRl79Q-00:06:19.700 run 2: pose 6225 + convert 25.9 + LM 1909 = 8159 ms (242 frames, 24 tokens)
+[m1] oY4zNmRl79Q-00:06:19.700 run 3: pose 6241 + convert 29.9 + LM 1938 = 8208 ms (242 frames, 24 tokens)
+[m1] oUljxXXBVfY-00:00:48.633 run 1: pose 5408 + convert 24.2 + LM 1311 = 6743 ms (196 frames, 17 tokens)
+[m1] oUljxXXBVfY-00:00:48.633 run 2: pose 4987 + convert 22.9 + LM 1301 = 6311 ms (196 frames, 17 tokens)
+[m1] oUljxXXBVfY-00:00:48.633 run 3: pose 4996 + convert 25.3 + LM 1292 = 6314 ms (196 frames, 17 tokens)
+[m1] kTrTETgKpBw-00:08:33.266 run 1: pose 5286 + convert 22.4 + LM 1434 = 6742 ms (199 frames, 19 tokens)
+[m1] kTrTETgKpBw-00:08:33.266 run 2: pose 4626 + convert 22.2 + LM 1407 = 6055 ms (199 frames, 19 tokens)
+[m1] kTrTETgKpBw-00:08:33.266 run 3: pose 4814 + convert 25.7 + LM 1418 = 6257 ms (199 frames, 19 tokens)
+[m1] lWRvh9R2Cxg-00:04:35.100 run 1: pose 5135 + convert 18.6 + LM 1547 = 6700 ms (203 frames, 17 tokens)
+[m1] lWRvh9R2Cxg-00:04:35.100 run 2: pose 4598 + convert 19.5 + LM 1536 = 6153 ms (203 frames, 17 tokens)
+[m1] lWRvh9R2Cxg-00:04:35.100 run 3: pose 4597 + convert 20.3 + LM 1549 = 6166 ms (203 frames, 17 tokens)
+[m1] LT0-h4P_xBY-00:01:59.033 run 1: pose 6257 + convert 28.5 + LM 1678 = 7963 ms (259 frames, 16 tokens)
+[m1] LT0-h4P_xBY-00:01:59.033 run 2: pose 4479 + convert 26.4 + LM 1670 = 6175 ms (259 frames, 16 tokens)
+[m1] LT0-h4P_xBY-00:01:59.033 run 3: pose 5822 + convert 35.5 + LM 1683 = 7541 ms (259 frames, 16 tokens)
+[m1] CIl6r9nP-VA-00:04:22.366 run 1: pose 7209 + convert 22.9 + LM 2186 = 9418 ms (267 frames, 28 tokens)
+[m1] CIl6r9nP-VA-00:04:22.366 run 2: pose 6362 + convert 22.4 + LM 2191 = 8575 ms (267 frames, 28 tokens)
+[m1] CIl6r9nP-VA-00:04:22.366 run 3: pose 6861 + convert 34.8 + LM 2250 = 9146 ms (267 frames, 28 tokens)
+[m1] DGinIoH2fiE-00:02:49.266 run 1: pose 7546 + convert 35.3 + LM 2509 = 10091 ms (271 frames, 34 tokens)
+[m1] DGinIoH2fiE-00:02:49.266 run 2: pose 6836 + convert 30.0 + LM 2459 = 9325 ms (271 frames, 34 tokens)
+[m1] DGinIoH2fiE-00:02:49.266 run 3: pose 6854 + convert 30.2 + LM 2474 = 9358 ms (271 frames, 34 tokens)
+[m1] FaELOA6h-ec-00:01:50.333 run 1: pose 7847 + convert 32.5 + LM 2180 = 10060 ms (275 frames, 28 tokens)
+[m1] FaELOA6h-ec-00:01:50.333 run 2: pose 6807 + convert 25.3 + LM 2123 = 8956 ms (275 frames, 28 tokens)
+[m1] FaELOA6h-ec-00:01:50.333 run 3: pose 6561 + convert 29.7 + LM 2173 = 8764 ms (275 frames, 28 tokens)
+[m1] QIasUvV5_OI-00:01:28.233 run 1: pose 7899 + convert 35.8 + LM 2739 = 10674 ms (281 frames, 38 tokens)
+[m1] QIasUvV5_OI-00:01:28.233 run 2: pose 7044 + convert 29.5 + LM 2736 = 9810 ms (281 frames, 38 tokens)
+[m1] QIasUvV5_OI-00:01:28.233 run 3: pose 7102 + convert 36.6 + LM 2753 = 9891 ms (281 frames, 38 tokens)
+[m1] NBpYolVo5WQ-00:12:12.066 run 1: pose 6391 + convert 30.5 + LM 1787 = 8209 ms (230 frames, 22 tokens)
+[m1] NBpYolVo5WQ-00:12:12.066 run 2: pose 5809 + convert 26.5 + LM 1796 = 7631 ms (230 frames, 22 tokens)
+[m1] NBpYolVo5WQ-00:12:12.066 run 3: pose 5804 + convert 29.8 + LM 1793 = 7627 ms (230 frames, 22 tokens)
+[m1] 7BgQM7l2ZY0-00:03:14.766 run 1: pose 8467 + convert 34.6 + LM 2249 = 10751 ms (296 frames, 28 tokens)
+[m1] 7BgQM7l2ZY0-00:03:14.766 run 2: pose 7591 + convert 34.3 + LM 2231 = 9856 ms (296 frames, 28 tokens)
+[m1] 7BgQM7l2ZY0-00:03:14.766 run 3: pose 7592 + convert 33.0 + LM 2216 = 9840 ms (296 frames, 28 tokens)
+[m1] L68SkmewDnI-00:09:04.000 run 1: pose 6164 + convert 22.9 + LM 1853 = 8040 ms (244 frames, 25 tokens)
+[m1] L68SkmewDnI-00:09:04.000 run 2: pose 5677 + convert 20.7 + LM 1858 = 7555 ms (244 frames, 25 tokens)
+[m1] L68SkmewDnI-00:09:04.000 run 3: pose 5652 + convert 22.3 + LM 1835 = 7509 ms (244 frames, 25 tokens)
+[m1] 5iRIeHAK9b0-00:04:05.366 run 1: pose 7978 + convert 25.3 + LM 1749 = 9753 ms (312 frames, 22 tokens)
+[m1] 5iRIeHAK9b0-00:04:05.366 run 2: pose 7399 + convert 23.8 + LM 1733 = 9155 ms (312 frames, 22 tokens)
+[m1] 5iRIeHAK9b0-00:04:05.366 run 3: pose 7457 + convert 23.2 + LM 1728 = 9208 ms (312 frames, 22 tokens)
+[m1] M17uzQsgtfw-00:04:20.400 run 1: pose 7895 + convert 29.2 + LM 2024 = 9948 ms (318 frames, 22 tokens)
+[m1] M17uzQsgtfw-00:04:20.400 run 2: pose 7621 + convert 34.5 + LM 2051 = 9706 ms (318 frames, 22 tokens)
+[m1] M17uzQsgtfw-00:04:20.400 run 3: pose 7815 + convert 24.8 + LM 1999 = 9839 ms (318 frames, 22 tokens)
+[m1] uZwKNtHx9FE-00:14:26.733 run 1: pose 6490 + convert 22.4 + LM 2533 = 9045 ms (258 frames, 33 tokens)
+[m1] uZwKNtHx9FE-00:14:26.733 run 2: pose 6474 + convert 27.6 + LM 2541 = 9042 ms (258 frames, 33 tokens)
+[m1] uZwKNtHx9FE-00:14:26.733 run 3: pose 6494 + convert 34.2 + LM 2565 = 9093 ms (258 frames, 33 tokens)
+[m1] _GGnds1j594-00:00:25.600 run 1: pose 9380 + convert 30.5 + LM 3145 = 12555 ms (334 frames, 36 tokens)
+[m1] _GGnds1j594-00:00:25.600 run 2: pose 8731 + convert 33.1 + LM 3175 = 11939 ms (334 frames, 36 tokens)
+[m1] _GGnds1j594-00:00:25.600 run 3: pose 8736 + convert 35.1 + LM 3155 = 11927 ms (334 frames, 36 tokens)
+[m1] 9Oj4WYiljqs-00:04:06.533 run 1: pose 8321 + convert 30.7 + LM 2040 = 10391 ms (345 frames, 26 tokens)
+[m1] 9Oj4WYiljqs-00:04:06.533 run 2: pose 7846 + convert 37.4 + LM 2041 = 9925 ms (345 frames, 26 tokens)
+[m1] 9Oj4WYiljqs-00:04:06.533 run 3: pose 7794 + convert 34.1 + LM 2040 = 9868 ms (345 frames, 26 tokens)
+[m1] 4JYInRUHjlY-00:00:59.766 run 1: pose 9922 + convert 28.8 + LM 2368 = 12319 ms (352 frames, 26 tokens)
+[m1] 4JYInRUHjlY-00:00:59.766 run 2: pose 8963 + convert 29.5 + LM 2352 = 11345 ms (352 frames, 26 tokens)
+[m1] 4JYInRUHjlY-00:00:59.766 run 3: pose 8703 + convert 31.2 + LM 2340 = 11075 ms (352 frames, 26 tokens)
+[m1] Eh3k6oJrFgY-00:05:44.366 run 1: pose 8185 + convert 33.7 + LM 2383 = 10602 ms (293 frames, 30 tokens)
+[m1] Eh3k6oJrFgY-00:05:44.366 run 2: pose 7421 + convert 33.9 + LM 2372 = 9827 ms (293 frames, 30 tokens)
+[m1] Eh3k6oJrFgY-00:05:44.366 run 3: pose 7434 + convert 34.2 + LM 2322 = 9790 ms (293 frames, 30 tokens)
+[m1] Pfr_DqcuqUY-00:03:47.100 run 1: pose 10152 + convert 29.2 + LM 3043 = 13224 ms (378 frames, 40 tokens)
+[m1] Pfr_DqcuqUY-00:03:47.100 run 2: pose 10066 + convert 25.6 + LM 3049 = 13141 ms (378 frames, 40 tokens)
+[m1] Pfr_DqcuqUY-00:03:47.100 run 3: pose 10004 + convert 32.9 + LM 2990 = 13027 ms (378 frames, 40 tokens)
+[m1] gJeM5T7uW_k-00:00:53.233 run 1: pose 9518 + convert 29.4 + LM 2505 = 12053 ms (383 frames, 31 tokens)
+[m1] gJeM5T7uW_k-00:00:53.233 run 2: pose 8515 + convert 24.7 + LM 2437 = 10977 ms (383 frames, 31 tokens)
+[m1] gJeM5T7uW_k-00:00:53.233 run 3: pose 8437 + convert 27.0 + LM 2464 = 10927 ms (383 frames, 31 tokens)
+[m1] rlUUw27_6kM-00:07:57.466 run 1: pose 8720 + convert 33.1 + LM 2339 = 11092 ms (315 frames, 27 tokens)
+[m1] rlUUw27_6kM-00:07:57.466 run 2: pose 7885 + convert 36.2 + LM 2382 = 10303 ms (315 frames, 27 tokens)
+[m1] rlUUw27_6kM-00:07:57.466 run 3: pose 7817 + convert 32.6 + LM 2351 = 10200 ms (315 frames, 27 tokens)
+[m1] uRTqnmqIlnQ-00:01:38.600 run 1: pose 8239 + convert 28.6 + LM 2213 = 10481 ms (325 frames, 26 tokens)
+[m1] uRTqnmqIlnQ-00:01:38.600 run 2: pose 7620 + convert 25.1 + LM 2222 = 9867 ms (325 frames, 26 tokens)
+[m1] uRTqnmqIlnQ-00:01:38.600 run 3: pose 7960 + convert 31.9 + LM 2250 = 10242 ms (325 frames, 26 tokens)
+[m1] bCEriaJUzm4-00:04:47.766 run 1: pose 10623 + convert 28.6 + LM 2735 = 13387 ms (417 frames, 34 tokens)
+[m1] bCEriaJUzm4-00:04:47.766 run 2: pose 9802 + convert 22.6 + LM 2716 = 12541 ms (417 frames, 34 tokens)
+[m1] bCEriaJUzm4-00:04:47.766 run 3: pose 10665 + convert 32.1 + LM 2761 = 13458 ms (417 frames, 34 tokens)
+[m1] qm4MrlW0U1c-00:01:54.000 run 1: pose 12085 + convert 28.7 + LM 3448 = 15562 ms (427 frames, 48 tokens)
+[m1] qm4MrlW0U1c-00:01:54.000 run 2: pose 10208 + convert 24.5 + LM 3387 = 13619 ms (427 frames, 48 tokens)
+[m1] qm4MrlW0U1c-00:01:54.000 run 3: pose 10174 + convert 23.4 + LM 3413 = 13611 ms (427 frames, 48 tokens)
+[m1] 2_PWeBb41qM-00:08:52.600 run 1: pose 10033 + convert 24.3 + LM 2703 = 12761 ms (436 frames, 37 tokens)
+[m1] 2_PWeBb41qM-00:08:52.600 run 2: pose 7538 + convert 25.6 + LM 2654 = 10218 ms (436 frames, 37 tokens)
+[m1] 2_PWeBb41qM-00:08:52.600 run 3: pose 7568 + convert 26.4 + LM 2668 = 10263 ms (436 frames, 37 tokens)
+[m1] LifhWQwUvMg-00:03:25.166 run 1: pose 11752 + convert 29.5 + LM 2348 = 14129 ms (454 frames, 28 tokens)
+[m1] LifhWQwUvMg-00:03:25.166 run 2: pose 10930 + convert 23.6 + LM 2323 = 13276 ms (454 frames, 28 tokens)
+[m1] LifhWQwUvMg-00:03:25.166 run 3: pose 11716 + convert 34.1 + LM 2382 = 14132 ms (454 frames, 28 tokens)
+[m1] 31sHy2-FC70-00:04:07.000 run 1: pose 10601 + convert 27.3 + LM 2312 = 12940 ms (377 frames, 31 tokens)
+[m1] 31sHy2-FC70-00:04:07.000 run 2: pose 9575 + convert 25.4 + LM 2265 = 11865 ms (377 frames, 31 tokens)
+[m1] 31sHy2-FC70-00:04:07.000 run 3: pose 9080 + convert 22.6 + LM 2266 = 11369 ms (377 frames, 31 tokens)
+[m1] 2O6QUmPT0gM-00:01:15.200 run 1: pose 12154 + convert 31.0 + LM 2241 = 14426 ms (492 frames, 29 tokens)
+[m1] 2O6QUmPT0gM-00:01:15.200 run 2: pose 11297 + convert 37.5 + LM 2237 = 13571 ms (492 frames, 29 tokens)
+[m1] 2O6QUmPT0gM-00:01:15.200 run 3: pose 11105 + convert 27.9 + LM 2231 = 13364 ms (492 frames, 29 tokens)
+[m1] fCCl-5JPqys-00:06:51.033 run 1: pose 14610 + convert 28.5 + LM 2565 = 17203 ms (509 frames, 35 tokens)
+[m1] fCCl-5JPqys-00:06:51.033 run 2: pose 13302 + convert 27.3 + LM 2587 = 15917 ms (509 frames, 35 tokens)
+[m1] fCCl-5JPqys-00:06:51.033 run 3: pose 13211 + convert 32.8 + LM 2529 = 15773 ms (509 frames, 35 tokens)
+[m1] Z1lF3UCb5sM-00:16:54.000 run 1: pose 11845 + convert 29.7 + LM 3073 = 14948 ms (421 frames, 42 tokens)
+[m1] Z1lF3UCb5sM-00:16:54.000 run 2: pose 10748 + convert 29.5 + LM 3080 = 13857 ms (421 frames, 42 tokens)
+[m1] Z1lF3UCb5sM-00:16:54.000 run 3: pose 10749 + convert 28.8 + LM 3112 = 13890 ms (421 frames, 42 tokens)
+[m1] k5Gxbifw8s8-00:01:33.166 run 1: pose 14990 + convert 24.9 + LM 3392 = 18408 ms (581 frames, 46 tokens)
+[m1] k5Gxbifw8s8-00:01:33.166 run 2: pose 14203 + convert 29.3 + LM 3439 = 17671 ms (581 frames, 46 tokens)
+[m1] k5Gxbifw8s8-00:01:33.166 run 3: pose 15023 + convert 27.5 + LM 3423 = 18474 ms (581 frames, 46 tokens)
+[m1] btdPgAr_4ow-00:00:42.033 run 1: pose 16943 + convert 32.6 + LM 3314 = 20290 ms (614 frames, 46 tokens)
+[m1] btdPgAr_4ow-00:00:42.033 run 2: pose 15075 + convert 22.1 + LM 3283 = 18381 ms (614 frames, 46 tokens)
+[m1] btdPgAr_4ow-00:00:42.033 run 3: pose 14167 + convert 27.7 + LM 3308 = 17503 ms (614 frames, 46 tokens)
+[m1] I976oI3s1jQ-00:11:57.266 run 1: pose 13945 + convert 31.0 + LM 3680 = 17655 ms (538 frames, 50 tokens)
+[m1] I976oI3s1jQ-00:11:57.266 run 2: pose 13971 + convert 27.1 + LM 3710 = 17708 ms (538 frames, 50 tokens)
+[m1] I976oI3s1jQ-00:11:57.266 run 3: pose 13521 + convert 24.2 + LM 3719 = 17264 ms (538 frames, 50 tokens)
+[m1] ic9LAfKoFTA-00:03:28.600 run 1: pose 14554 + convert 30.4 + LM 3650 = 18235 ms (573 frames, 49 tokens)
+[m1] ic9LAfKoFTA-00:03:28.600 run 2: pose 14361 + convert 33.8 + LM 3646 = 18041 ms (573 frames, 49 tokens)
+[m1] ic9LAfKoFTA-00:03:28.600 run 3: pose 14019 + convert 22.7 + LM 3635 = 17677 ms (573 frames, 49 tokens)
+[m1] tFHyA_o_MNk-00:03:33.466 run 1: pose 16454 + convert 23.4 + LM 3634 = 20112 ms (653 frames, 50 tokens)
+[m1] tFHyA_o_MNk-00:03:33.466 run 2: pose 15664 + convert 26.2 + LM 3597 = 19287 ms (653 frames, 50 tokens)
+[m1] tFHyA_o_MNk-00:03:33.466 run 3: pose 15629 + convert 30.7 + LM 3662 = 19322 ms (653 frames, 50 tokens)
+[m1] QwyYZ37YL-g-00:01:57.133 run 1: pose 20003 + convert 34.6 + LM 3566 = 23603 ms (773 frames, 50 tokens)
+[m1] QwyYZ37YL-g-00:01:57.133 run 2: pose 20080 + convert 30.0 + LM 3529 = 23639 ms (773 frames, 50 tokens)
+[m1] QwyYZ37YL-g-00:01:57.133 run 3: pose 20122 + convert 26.8 + LM 3575 = 23724 ms (773 frames, 50 tokens)
+[course-power] idle 3469 mW, busy 5536 mW over 2090 s -> 38.56 J/sentence gross, 14.39 net; GPU {'mean': 334.2, 'max': 612, 'n_samples': 16792}
+
+[m1] {
+  "text": "Trump also received a trademark called \"Dexamethamphetamine,\" which is known for helping with respiratory problems and for a few days before the drug, remdesivir, to stop the virus",
+  "n_sentences": 300,
+  "frames_in": 773,
+  "frames_used": 256,
+  "sentence_total_ms": {
+    "mean": 6958.6,
+    "std": 4783.8,
+    "runs": [
+      834.4,
+      646.9,
+      644.3,
+      1155.9,
+      1033.1,
+      1025.3,
+      1061.0,
+      933.8,
+      942.1,
+      1474.0,
+      1337.7,
+      1324.0,
+      1973.1,
+      1861.7,
+      1864.1,
+      1242.5,
+      1150.8,
+      1137.3,
+      1008.0,
+      917.7,
+      970.4,
+      1736.9,
+      1574.3,
+      1538.1,
+      1511.9,
+      1427.5,
+      1499.6,
+      1888.9,
+      1718.7,
+      1721.9,
+      1803.6,
+      1693.7,
+      1675.6,
+      2268.2,
+      2058.4,
+      2096.4,
+      2137.2,
+      2015.7,
+      2000.7,
+      2121.4,
+      1958.8,
+      1954.7,
+      2415.1,
+      2266.6,
+      2282.9,
+      2355.6,
+      2242.9,
+      2193.1,
+      2846.7,
+      2673.2,
+      2656.3,
+      2389.7,
+      2280.0,
+      2269.1,
+      2947.4,
+      2726.1,
+      2723.2,
+      3033.0,
+      2857.5,
+      2837.5,
+      2980.3,
+      2845.4,
+      2833.0,
+      2974.6,
+      2804.5,
+      2780.9,
+      3382.5,
+      3187.3,
+      3160.4,
+      3764.7,
+      3569.1,
+      3682.8,
+      3333.8,
+      3113.8,
+      3111.6,
+      4119.8,
+      3845.0,
+      3793.2,
+      3257.0,
+      2981.8,
+      2913.3,
+      3889.5,
+      3554.5,
+      3639.5,
+      4158.3,
+      3901.3,
+      3938.1,
+      3389.0,
+      3199.8,
+      3193.3,
+      3777.3,
+      3439.1,
+      3534.3,
+      3693.6,
+      3552.0,
+      3490.0,
+      4134.0,
+      3775.5,
+      3861.4,
+      4715.5,
+      4552.6,
+      4581.5,
+      4966.3,
+      4459.8,
+      4358.1,
+      5036.3,
+      4782.2,
+      4683.1,
+      5140.8,
+      5149.9,
+      4924.6,
+      5707.9,
+      5379.7,
+      5380.0,
+      5621.3,
+      5220.8,
+      5211.4,
+      6326.0,
+      5801.5,
+      5785.7,
+      6173.5,
+      5654.9,
+      5346.3,
+      4801.0,
+      4490.9,
+      4444.2,
+      4330.5,
+      4055.8,
+      4040.4,
+      6122.7,
+      5737.7,
+      5754.7,
+      5213.6,
+      5118.8,
+      5219.5,
+      6133.7,
+      5585.7,
+      5309.0,
+      5457.2,
+      5165.2,
+      5129.3,
+      5354.9,
+      5119.6,
+      5019.3,
+      6211.1,
+      6089.0,
+      6175.1,
+      6110.7,
+      5587.6,
+      5496.1,
+      4915.9,
+      4884.1,
+      4969.4,
+      6574.2,
+      5955.5,
+      5998.8,
+      7212.0,
+      6625.9,
+      6270.5,
+      5399.0,
+      5143.0,
+      5110.6,
+      6864.2,
+      5501.3,
+      5571.3,
+      6567.8,
+      6018.7,
+      5999.6,
+      6853.7,
+      6344.0,
+      6211.2,
+      7102.4,
+      6430.9,
+      6683.5,
+      8231.3,
+      7622.8,
+      7570.9,
+      8320.2,
+      7404.2,
+      7249.6,
+      7245.5,
+      6142.6,
+      6151.9,
+      8023.7,
+      7904.7,
+      7971.5,
+      7131.4,
+      6629.8,
+      6634.4,
+      8877.4,
+      8159.5,
+      8208.3,
+      6743.2,
+      6310.6,
+      6314.2,
+      6742.5,
+      6054.6,
+      6256.9,
+      6700.0,
+      6153.2,
+      6166.3,
+      7962.9,
+      6175.2,
+      7540.9,
+      9418.2,
+      8575.0,
+      9145.8,
+      10090.6,
+      9324.7,
+      9358.3,
+      10059.6,
+      8955.5,
+      8763.8,
+      10673.6,
+      9810.0,
+      9891.3,
+      8209.0,
+      7630.9,
+      7627.3,
+      10751.0,
+      9856.5,
+      9840.3,
+      8039.8,
+      7555.2,
+      7509.1,
+      9753.0,
+      9155.4,
+      9208.4,
+      9948.0,
+      9706.4,
+      9839.3,
+      9044.9,
+      9042.4,
+      9093.0,
+      12554.9,
+      11939.0,
+      11926.6,
+      10391.5,
+      9924.7,
+      9867.6,
+      12318.6,
+      11344.5,
+      11074.7,
+      10601.8,
+      9826.7,
+      9790.0,
+      13224.0,
+      13140.6,
+      13026.9,
+      12053.0,
+      10976.9,
+      10927.4,
+      11092.1,
+      10302.8,
+      10200.1,
+      10480.7,
+      9867.1,
+      10242.3,
+      13386.9,
+      12540.8,
+      13458.4,
+      15562.3,
+      13618.9,
+      13611.0,
+      12761.0,
+      10217.8,
+      10262.9,
+      14128.7,
+      13276.2,
+      14132.0,
+      12939.7,
+      11864.6,
+      11368.6,
+      14426.1,
+      13571.4,
+      13364.0,
+      17202.8,
+      15916.8,
+      15772.8,
+      14948.0,
+      13857.3,
+      13890.4,
+      18407.6,
+      17671.3,
+      18473.7,
+      20289.9,
+      18380.9,
+      17503.3,
+      17655.0,
+      17708.2,
+      17264.3,
+      18234.8,
+      18040.8,
+      17676.9,
+      20111.8,
+      19287.1,
+      19321.7,
+      23603.3,
+      23638.7,
+      23723.8
+    ]
+  },
+  "pose_total_ms": 5251.9,
+  "convert_ms": 19.59,
+  "lm_total_ms": 1687.1,
+  "per_frame_ms": {
+    "imread_ms": {
+      "mean": 5.141,
+      "p95": 6.027
+    },
+    "preprocess_ms": {
+      "mean": 5.848,
+      "p95": 6.576
+    },
+    "trt_ms": {
+      "mean": 13.53,
+      "p95": 14.29
+    },
+    "postprocess_ms": {
+      "mean": 1.411,
+      "p95": 1.603
+    }
+  },
+  "J_per_sentence": 38.24,
+  "dyn_J_per_sentence": 13.83,
+  "square_norm": true,
+  "fps": {
+    "keep_fps": null,
+    "src_fps": null,
+    "frames_in": 14,
+    "frames_kept": 14
+  },
+  "num_beams": 4,
+  "load_pose_s": 1.13,
+  "load_lm_s": 28.7,
+  "detector": null,
+  "meminfo_mb": {
+    "start": {
+      "MemTotal": 7619,
+      "MemFree": 4021,
+      "MemAvailable": 5371
+    },
+    "after_pose": {
+      "MemTotal": 7619,
+      "MemFree": 3884,
+      "MemAvailable": 5304
+    },
+    "after_lm": {
+      "MemTotal": 7619,
+      "MemFree": 2045,
+      "MemAvailable": 4926
+    }
+  },
+  "peak_gpu_GB": 1.108,
+  "distribution": {
+    "n_clips": 100,
+    "n_sentences": 300,
+    "repeats_per_clip": 3,
+    "sentence_total_ms": {
+      "p50": 5878.471,
+      "p95": 17655.851,
+      "p99": 20323.063,
+      "max": 23723.765,
+      "mean": 6958.584,
+      "n": 300
+    },
+    "sentence_excl_imread_ms": {
+      "p50": 5063.84,
+      "p95": 14851.405,
+      "p99": 17000.637,
+      "max": 19749.659,
+      "mean": 5926.493,
+      "n": 300
+    },
+    "pose_total_ms": {
+      "p50": 4141.124,
+      "p95": 14026.697,
+      "p99": 16973.495,
+      "max": 20121.901,
+      "mean": 5251.868,
+      "n": 300
+    },
+    "pose_ms_per_frame": {
+      "p50": 24.906,
+      "p95": 28.138,
+      "p99": 29.025,
+      "max": 29.558,
+      "mean": 24.831,
+      "n": 300
+    },
+    "trt_ms_per_inference": {
+      "p50": 13.502,
+      "p95": 14.314,
+      "p99": 14.447,
+      "max": 22.895,
+      "mean": 13.167,
+      "n": 63195
+    },
+    "lm_total_ms": {
+      "p50": 1628.181,
+      "p95": 3413.871,
+      "p99": 3662.1,
+      "max": 3719.349,
+      "mean": 1687.121,
+      "n": 300
+    },
+    "decoded_tokens": {
+      "p50": 19.5,
+      "p95": 46.1,
+      "p99": 50.0,
+      "max": 50.0,
+      "mean": 21.07,
+      "n": 300
+    },
+    "rtf": {
+      "p50": 0.967,
+      "p95": 1.276,
+      "p99": 1.925,
+      "max": 2.04,
+      "mean": 0.995,
+      "n": 300,
+      "frac_le_1": 0.553
+    },
+    "rtf_excl_imread": {
+      "p50": 0.827,
+      "p95": 1.114,
+      "p99": 1.646,
+      "max": 1.748,
+      "mean": 0.856,
+      "n": 300
+    },
+    "J_per_sentence": {
+      "p50": 32.62,
+      "p95": 94.935,
+      "p99": 110.208,
+      "max": 127.568,
+      "mean": 37.896,
+      "n": 300
+    },
+    "dyn_J_per_sentence": {
+      "p50": 11.895,
+      "p95": 33.27,
+      "p99": 39.828,
+      "max": 45.047,
+      "mean": 13.677,
+      "n": 300
+    },
+    "clip_duration_s": {
+      "p50": 6.1,
+      "p95": 19.391,
+      "p99": 27.217,
+      "max": 32.2,
+      "mean": 7.644,
+      "n": 100
+    }
+  }
+}
+[m1] text: 'Trump also received a trademark called "Dexamethamphetamine," which is known for helping with respiratory problems and for a few days before the drug, remdesivir, to stop the virus'
+[stage] pose      27.194 J/sentence  5.294 W   5.202 s  n=105 samples/window
+[stage] convert    0.000 J/sentence  5.054 W   0.000 s  n=1 samples/window
+[stage] lm        10.342 J/sentence  6.141 W   1.639 s  n=34 samples/window
+[stage] sum 37.536 J vs window 38.235 J  residual +0.699 J (+1.83%)
+[m1] wrote results/m2/session2/e2e_s1.json

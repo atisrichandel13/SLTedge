@@ -1,0 +1,121 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.24kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/lpcv:fall2026
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [1/5] FROM docker.io/library/lpcv:fall2026
+#4 DONE 2.9s
+
+#5 [2/5] RUN python3 -m pip install --no-cache-dir         "numpy<2"         "opencv-python-headless>=4.8"         "onnx>=1.15"         "onnxruntime>=1.17"         "transformers>=4.45,<5"         sentencepiece         protobuf         accelerate         portalocker         rouge     && python3 -c "import numpy, cv2, onnx, onnxruntime, transformers, sentencepiece; print('numpy', numpy.__version__, 'cv2', cv2.__version__, 'transformers', transformers.__version__)"     && python3 -c "import portalocker, rouge; print('portalocker', portalocker.__version__)"
+#5 1.584 Requirement already satisfied: numpy<2 in /usr/local/lib/python3.12/dist-packages (1.26.4)
+#5 1.926 Collecting opencv-python-headless>=4.8
+#5 2.109   Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_aarch64.whl.metadata (20 kB)
+#5 2.137 Requirement already satisfied: onnx>=1.15 in /usr/local/lib/python3.12/dist-packages (1.17.0)
+#5 2.359 Collecting onnxruntime>=1.17
+#5 2.384   Downloading onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (5.8 kB)
+#5 2.496 Collecting transformers<5,>=4.45
+#5 2.520   Downloading transformers-4.57.6-py3-none-any.whl.metadata (43 kB)
+#5 2.963 Collecting sentencepiece
+#5 2.986   Downloading sentencepiece-0.2.3-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (34 kB)
+#5 2.996 Requirement already satisfied: protobuf in /usr/local/lib/python3.12/dist-packages (4.24.4)
+#5 3.051 Collecting accelerate
+#5 3.080   Downloading accelerate-1.16.0-py3-none-any.whl.metadata (19 kB)
+#5 3.147 Collecting portalocker
+#5 3.175   Downloading portalocker-4.4.2-py3-none-any.whl.metadata (10 kB)
+#5 3.241 Collecting rouge
+#5 3.268   Downloading rouge-1.0.1-py3-none-any.whl.metadata (4.1 kB)
+#5 3.286 Requirement already satisfied: filelock in /usr/local/lib/python3.12/dist-packages (from transformers<5,>=4.45) (3.18.0)
+#5 3.428 Collecting huggingface-hub<1.0,>=0.34.0 (from transformers<5,>=4.45)
+#5 3.452   Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+#5 3.506 Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.12/dist-packages (from transformers<5,>=4.45) (25.0)
+#5 3.507 Requirement already satisfied: pyyaml>=5.1 in /usr/local/lib/python3.12/dist-packages (from transformers<5,>=4.45) (6.0.2)
+#5 3.508 Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.12/dist-packages (from transformers<5,>=4.45) (2024.11.6)
+#5 3.508 Requirement already satisfied: requests in /usr/local/lib/python3.12/dist-packages (from transformers<5,>=4.45) (2.32.4)
+#5 3.808 Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers<5,>=4.45)
+#5 3.833   Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (7.3 kB)
+#5 3.841 Requirement already satisfied: safetensors>=0.4.3 in /usr/local/lib/python3.12/dist-packages (from transformers<5,>=4.45) (0.5.3)
+#5 3.842 Requirement already satisfied: tqdm>=4.27 in /usr/local/lib/python3.12/dist-packages (from transformers<5,>=4.45) (4.67.1)
+#5 3.853 Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.12/dist-packages (from huggingface-hub<1.0,>=0.34.0->transformers<5,>=4.45) (2025.5.1)
+#5 3.854 Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.12/dist-packages (from huggingface-hub<1.0,>=0.34.0->transformers<5,>=4.45) (1.6.0)
+#5 3.856 Requirement already satisfied: typing-extensions>=3.7.4.3 in /usr/local/lib/python3.12/dist-packages (from huggingface-hub<1.0,>=0.34.0->transformers<5,>=4.45) (4.14.0)
+#5 4.378 INFO: pip is looking at multiple versions of opencv-python-headless to determine which version is compatible with other requirements. This could take a while.
+#5 4.379 Collecting opencv-python-headless>=4.8
+#5 4.402   Downloading opencv_python_headless-5.0.0.93-cp37-abi3-manylinux_2_28_aarch64.whl.metadata (19 kB)
+#5 4.434   Downloading opencv_python_headless-4.14.0.94-cp37-abi3-manylinux_2_28_aarch64.whl.metadata (19 kB)
+#5 4.467   Downloading opencv_python_headless-4.13.0.92-cp37-abi3-manylinux_2_28_aarch64.whl.metadata (19 kB)
+#5 4.495   Downloading opencv_python_headless-4.13.0.90-cp37-abi3-manylinux_2_28_aarch64.whl.metadata (19 kB)
+#5 4.523   Downloading opencv_python_headless-4.12.0.88-cp37-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (19 kB)
+#5 4.568   Downloading opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (20 kB)
+#5 4.625 Collecting flatbuffers (from onnxruntime>=1.17)
+#5 4.651   Downloading flatbuffers-25.12.19-py2.py3-none-any.whl.metadata (1.0 kB)
+#5 4.990 Collecting protobuf
+#5 5.011   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_aarch64.whl.metadata (595 bytes)
+#5 5.020 Requirement already satisfied: psutil in /usr/local/lib/python3.12/dist-packages (from accelerate) (7.0.0)
+#5 5.021 Requirement already satisfied: torch>=2.6.0 in /usr/local/lib/python3.12/dist-packages (from accelerate) (2.8.0a0+5228986c39.nv25.6)
+#5 5.071 Requirement already satisfied: six in /usr/local/lib/python3.12/dist-packages (from rouge) (1.16.0)
+#5 5.105 Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.12/dist-packages (from torch>=2.6.0->accelerate) (1.14.0)
+#5 5.105 Requirement already satisfied: networkx in /usr/local/lib/python3.12/dist-packages (from torch>=2.6.0->accelerate) (3.5)
+#5 5.106 Requirement already satisfied: jinja2 in /usr/local/lib/python3.12/dist-packages (from torch>=2.6.0->accelerate) (3.1.6)
+#5 5.108 Requirement already satisfied: setuptools in /usr/local/lib/python3.12/dist-packages (from torch>=2.6.0->accelerate) (78.1.1)
+#5 5.111 Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.12/dist-packages (from sympy>=1.13.3->torch>=2.6.0->accelerate) (1.3.0)
+#5 5.129 Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.12/dist-packages (from jinja2->torch>=2.6.0->accelerate) (3.0.2)
+#5 5.148 Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.12/dist-packages (from requests->transformers<5,>=4.45) (3.4.2)
+#5 5.149 Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.12/dist-packages (from requests->transformers<5,>=4.45) (3.10)
+#5 5.150 Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.12/dist-packages (from requests->transformers<5,>=4.45) (2.4.0)
+#5 5.151 Requirement already satisfied: certifi>=2017.4.17 in /usr/local/lib/python3.12/dist-packages (from requests->transformers<5,>=4.45) (2025.4.26)
+#5 5.211 Downloading transformers-4.57.6-py3-none-any.whl (12.0 MB)
+#5 5.483    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 50.7 MB/s eta 0:00:00
+#5 5.514 Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+#5 5.530    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 87.0 MB/s eta 0:00:00
+#5 5.556 Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (3.3 MB)
+#5 5.611    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 67.3 MB/s eta 0:00:00
+#5 5.642 Downloading opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (29.5 MB)
+#5 6.112    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.5/29.5 MB 64.0 MB/s eta 0:00:00
+#5 6.142 Downloading onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_aarch64.whl (23.2 MB)
+#5 6.508    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 23.2/23.2 MB 64.3 MB/s eta 0:00:00
+#5 6.540 Downloading sentencepiece-0.2.3-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (1.6 MB)
+#5 6.569    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 79.8 MB/s eta 0:00:00
+#5 6.596 Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_aarch64.whl (344 kB)
+#5 6.626 Downloading accelerate-1.16.0-py3-none-any.whl (389 kB)
+#5 6.661 Downloading portalocker-4.4.2-py3-none-any.whl (129 kB)
+#5 6.688 Downloading rouge-1.0.1-py3-none-any.whl (13 kB)
+#5 6.713 Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+#5 9.207 Installing collected packages: flatbuffers, sentencepiece, rouge, protobuf, portalocker, opencv-python-headless, onnxruntime, huggingface-hub, tokenizers, accelerate, transformers
+#5 9.392   Attempting uninstall: protobuf
+#5 9.411     Found existing installation: protobuf 4.24.4
+#5 9.433     Uninstalling protobuf-4.24.4:
+#5 9.537       Successfully uninstalled protobuf-4.24.4
+#5 14.99   Attempting uninstall: huggingface-hub
+#5 15.00     Found existing installation: huggingface_hub 1.31.0
+#5 15.05     Uninstalling huggingface_hub-1.31.0:
+#5 15.40       Successfully uninstalled huggingface_hub-1.31.0
+#5 34.09 
+#5 34.13 Successfully installed accelerate-1.16.0 flatbuffers-25.12.19 huggingface-hub-0.36.2 onnxruntime-1.32.0 opencv-python-headless-4.11.0.86 portalocker-4.4.2 protobuf-7.36.2 rouge-1.0.1 sentencepiece-0.2.3 tokenizers-0.22.2 transformers-4.57.6
+#5 41.25 numpy 1.26.4 cv2 4.11.0 transformers 4.57.6
+#5 42.50 portalocker 4.4.2
+#5 DONE 46.5s
+
+#6 [3/5] RUN (getent group 1008 >/dev/null || groupadd -g 1008 fatisri)     && useradd -m -u 1005 -g 1008 -G video,render -s /bin/bash fatisri 2>/dev/null        || useradd -m -u 1005 -g 1008 -s /bin/bash fatisri
+#6 DONE 0.9s
+
+#7 [4/5] RUN rm -f /opt/nvidia/entrypoint.d/10-banner.sh /opt/nvidia/entrypoint.d/12-banner.sh           /opt/nvidia/entrypoint.d/15-container-copyright.txt /opt/nvidia/entrypoint.d/21-pytorch-copyright.txt           /opt/nvidia/entrypoint.d/30-container-license.txt /opt/nvidia/entrypoint.d/51-gpu-sm-version-check.sh           /opt/nvidia/entrypoint.d/52-gpu-driver-version-check.sh /opt/nvidia/entrypoint.d/54-cpu-capabilities-check.sh           /opt/nvidia/entrypoint.d/56-network-driver-version-check.sh
+#7 DONE 0.6s
+
+#8 [5/5] WORKDIR /workspace
+#8 DONE 0.2s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 4.1s done
+#9 writing image sha256:13af7156327a4bcfb2aa661c39608e1ecc4c99c84151e2edb41613a557be1d41 0.0s done
+#9 naming to docker.io/library/slt-jetson-atisri:25.06 0.0s done
+#9 DONE 4.1s

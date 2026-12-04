@@ -1,0 +1,319 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v101100] [b33] # trtexec --loadEngine=models/rtmw/rtmw-l-m_256x192_fp16.engine --dumpLayerInfo --profilingVerbosity=detailed --exportLayerInfo=results/m2/layerinfo_rtmw_fp16.json --iterations=1 --duration=0 --warmUp=0
+[12/04/2026-01:20:13] [I] TF32 is enabled by default. Add --noTF32 flag to further improve accuracy with some performance cost.
+[12/04/2026-01:20:13] [I] === Model Options ===
+[12/04/2026-01:20:13] [I] Format: *
+[12/04/2026-01:20:13] [I] Model: 
+[12/04/2026-01:20:13] [I] Output:
+[12/04/2026-01:20:13] [I] 
+[12/04/2026-01:20:13] [I] === System Options ===
+[12/04/2026-01:20:13] [I] Device: 0
+[12/04/2026-01:20:13] [I] DLACore: 
+[12/04/2026-01:20:13] [I] Plugins:
+[12/04/2026-01:20:13] [I] setPluginsToSerialize:
+[12/04/2026-01:20:13] [I] dynamicPlugins:
+[12/04/2026-01:20:13] [I] ignoreParsedPluginLibs: 0
+[12/04/2026-01:20:13] [I] 
+[12/04/2026-01:20:13] [I] === Inference Options ===
+[12/04/2026-01:20:13] [I] Batch: Explicit
+[12/04/2026-01:20:13] [I] Input inference shapes: model
+[12/04/2026-01:20:13] [I] Iterations: 1
+[12/04/2026-01:20:13] [I] Duration: 0s (+ 0ms warm up)
+[12/04/2026-01:20:13] [I] Sleep time: 0ms
+[12/04/2026-01:20:13] [I] Idle time: 0ms
+[12/04/2026-01:20:13] [I] Inference Streams: 1
+[12/04/2026-01:20:13] [I] ExposeDMA: Disabled
+[12/04/2026-01:20:13] [I] Data transfers: Enabled
+[12/04/2026-01:20:13] [I] Spin-wait: Disabled
+[12/04/2026-01:20:13] [I] Multithreading: Disabled
+[12/04/2026-01:20:13] [I] CUDA Graph: Disabled
+[12/04/2026-01:20:13] [I] Separate profiling: Disabled
+[12/04/2026-01:20:13] [I] Time Deserialize: Disabled
+[12/04/2026-01:20:13] [I] Time Refit: Disabled
+[12/04/2026-01:20:13] [I] NVTX verbosity: 2
+[12/04/2026-01:20:13] [I] Persistent Cache Ratio: 0
+[12/04/2026-01:20:13] [I] Optimization Profile Index: 0
+[12/04/2026-01:20:13] [I] Weight Streaming Budget: 100.000000%
+[12/04/2026-01:20:13] [I] Inputs:
+[12/04/2026-01:20:13] [I] Debug Tensor Save Destinations:
+[12/04/2026-01:20:13] [I] === Reporting Options ===
+[12/04/2026-01:20:13] [I] Verbose: Disabled
+[12/04/2026-01:20:13] [I] Averages: 10 inferences
+[12/04/2026-01:20:13] [I] Percentiles: 90,95,99
+[12/04/2026-01:20:13] [I] Dump refittable layers:Disabled
+[12/04/2026-01:20:13] [I] Dump output: Disabled
+[12/04/2026-01:20:13] [I] Profile: Disabled
+[12/04/2026-01:20:13] [I] Export timing to JSON file: 
+[12/04/2026-01:20:13] [I] Export output to JSON file: 
+[12/04/2026-01:20:13] [I] Export profile to JSON file: 
+[12/04/2026-01:20:13] [I] 
+[12/04/2026-01:20:13] [I] === Device Information ===
+[12/04/2026-01:20:13] [I] Available Devices: 
+[12/04/2026-01:20:13] [I]   Device 0: "Orin" UUID: GPU-75b504c5-bfd2-5542-b959-3f677a00b238
+[12/04/2026-01:20:13] [I] Selected Device: Orin
+[12/04/2026-01:20:13] [I] Selected Device ID: 0
+[12/04/2026-01:20:13] [I] Selected Device UUID: GPU-75b504c5-bfd2-5542-b959-3f677a00b238
+[12/04/2026-01:20:13] [I] Compute Capability: 8.7
+[12/04/2026-01:20:13] [I] SMs: 8
+[12/04/2026-01:20:13] [I] Device Global Memory: 7619 MiB
+[12/04/2026-01:20:13] [I] Shared Memory per SM: 164 KiB
+[12/04/2026-01:20:13] [I] Memory Bus Width: 128 bits (ECC disabled)
+[12/04/2026-01:20:13] [I] Application Compute Clock Rate: 1.02 GHz
+[12/04/2026-01:20:13] [I] Application Memory Clock Rate: 0.612 GHz
+[12/04/2026-01:20:13] [I] 
+[12/04/2026-01:20:13] [I] Note: The application clock rates do not reflect the actual clock rates that the GPU is currently running at.
+[12/04/2026-01:20:13] [I] 
+[12/04/2026-01:20:13] [I] TensorRT version: 10.11.0
+[12/04/2026-01:20:13] [I] Loading standard plugins
+[12/04/2026-01:20:19] [I] [TRT] Loaded engine size: 65 MiB
+[12/04/2026-01:20:20] [I] Engine deserialized in 1.12479 sec.
+[12/04/2026-01:20:20] [I] [TRT] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +3, now: CPU 0, GPU 64 (MiB)
+[12/04/2026-01:20:20] [E] Error[3]: IExecutionContext::setNvtxVerbosity: Error Code 3: API Usage Error (Parameter check failed, condition: !isInvalidVerbosity. The engine is created with profile verbosity LAYER_NAMES_ONLY. DETAILED is passed to IExecutionContext::setNvtxVerbosity which is more verbose than the engine's verbosity.)
+[12/04/2026-01:20:20] [I] Setting persistentCacheLimit to 0 bytes.
+[12/04/2026-01:20:20] [I] Created execution context with device memory size: 2.3252 MiB
+[12/04/2026-01:20:20] [I] Using random values for input input
+[12/04/2026-01:20:20] [I] Input binding for input with dimensions 1x3x256x192 is created.
+[12/04/2026-01:20:20] [I] Output binding for simcc_x with dimensions 1x133x384 is created.
+[12/04/2026-01:20:20] [I] Output binding for simcc_y with dimensions 1x133x512 is created.
+[12/04/2026-01:20:20] [I] Layer Information:
+[12/04/2026-01:20:20] [I] [TRT] The profiling verbosity was set to ProfilingVerbosity::kLAYER_NAMES_ONLY when the engine was built, so only the layer names will be returned. Rebuild the engine with ProfilingVerbosity::kDETAILED to get more verbose layer information.
+[12/04/2026-01:20:20] [I] Layers:
+Reformatting CopyNode for Input Tensor 0 to Conv_0
+Conv_0
+Reformatting CopyNode for Input Tensor 0 to PWN(PWN(Sigmoid_1), PWN(Mul_2))
+PWN(PWN(Sigmoid_1), PWN(Mul_2))
+Reformatting CopyNode for Input Tensor 0 to Conv_3 + PWN(PWN(Sigmoid_4), PWN(Mul_5))
+Conv_3 + PWN(PWN(Sigmoid_4), PWN(Mul_5))
+Conv_6 + PWN(PWN(Sigmoid_7), PWN(Mul_8))
+Conv_9 + PWN(PWN(Sigmoid_10), PWN(Mul_11))
+Conv_12 || Conv_15
+PWN(PWN(Sigmoid_13), PWN(Mul_14))
+PWN(PWN(Sigmoid_16), PWN(Mul_17))
+Conv_18 + PWN(PWN(Sigmoid_19), PWN(Mul_20))
+Conv_21
+Reformatting CopyNode for Input Tensor 0 to PWN(PWN(Sigmoid_22), PWN(Mul_23))
+PWN(PWN(Sigmoid_22), PWN(Mul_23))
+Reformatting CopyNode for Input Tensor 0 to Conv_24 + PWN(PWN(PWN(Sigmoid_25), PWN(Mul_26)), PWN(Add_27))
+Conv_24 + PWN(PWN(PWN(Sigmoid_25), PWN(Mul_26)), PWN(Add_27))
+Conv_28 + PWN(PWN(Sigmoid_29), PWN(Mul_30))
+Conv_31
+Reformatting CopyNode for Input Tensor 0 to PWN(PWN(Sigmoid_32), PWN(Mul_33))
+PWN(PWN(Sigmoid_32), PWN(Mul_33))
+Reformatting CopyNode for Input Tensor 0 to Conv_34 + PWN(PWN(PWN(Sigmoid_35), PWN(Mul_36)), PWN(Add_37))
+Conv_34 + PWN(PWN(PWN(Sigmoid_35), PWN(Mul_36)), PWN(Add_37))
+670 copy
+GlobalAveragePool_39
+Conv_40
+PWN(PWN(HardSigmoid_41), PWN(Mul_42))
+Conv_43 + PWN(PWN(Sigmoid_44), PWN(Mul_45))
+Conv_46 + PWN(PWN(Sigmoid_47), PWN(Mul_48))
+Conv_49 || Conv_52
+PWN(PWN(Sigmoid_50), PWN(Mul_51))
+PWN(PWN(Sigmoid_53), PWN(Mul_54))
+Conv_55 + PWN(PWN(Sigmoid_56), PWN(Mul_57))
+Conv_58
+PWN(PWN(Sigmoid_59), PWN(Mul_60))
+Conv_61
+PWN(PWN(PWN(Sigmoid_62), PWN(Mul_63)), PWN(Add_64))
+Conv_65 + PWN(PWN(Sigmoid_66), PWN(Mul_67))
+Conv_68
+PWN(PWN(Sigmoid_69), PWN(Mul_70))
+Conv_71
+PWN(PWN(PWN(Sigmoid_72), PWN(Mul_73)), PWN(Add_74))
+Conv_75 + PWN(PWN(Sigmoid_76), PWN(Mul_77))
+Conv_78
+PWN(PWN(Sigmoid_79), PWN(Mul_80))
+Conv_81
+PWN(PWN(PWN(Sigmoid_82), PWN(Mul_83)), PWN(Add_84))
+Conv_85 + PWN(PWN(Sigmoid_86), PWN(Mul_87))
+Conv_88
+PWN(PWN(Sigmoid_89), PWN(Mul_90))
+Conv_91
+PWN(PWN(PWN(Sigmoid_92), PWN(Mul_93)), PWN(Add_94))
+GlobalAveragePool_96
+Conv_97
+Reformatting CopyNode for Input Tensor 0 to PWN(PWN(HardSigmoid_98), PWN(Mul_99))
+Reformatting CopyNode for Input Tensor 1 to PWN(PWN(HardSigmoid_98), PWN(Mul_99))
+PWN(PWN(HardSigmoid_98), PWN(Mul_99))
+Reformatting CopyNode for Input Tensor 0 to Conv_100 + PWN(PWN(Sigmoid_101), PWN(Mul_102))
+Conv_100 + PWN(PWN(Sigmoid_101), PWN(Mul_102))
+Conv_103 + PWN(PWN(Sigmoid_104), PWN(Mul_105))
+Conv_106 || Conv_109
+PWN(PWN(Sigmoid_107), PWN(Mul_108))
+PWN(PWN(Sigmoid_110), PWN(Mul_111))
+Conv_112 + PWN(PWN(Sigmoid_113), PWN(Mul_114))
+Conv_115
+Reformatting CopyNode for Input Tensor 0 to PWN(PWN(Sigmoid_116), PWN(Mul_117))
+PWN(PWN(Sigmoid_116), PWN(Mul_117))
+Reformatting CopyNode for Input Tensor 0 to Conv_118
+Conv_118
+PWN(PWN(PWN(Sigmoid_119), PWN(Mul_120)), PWN(Add_121))
+Conv_122 + PWN(PWN(Sigmoid_123), PWN(Mul_124))
+Conv_125
+Reformatting CopyNode for Input Tensor 0 to PWN(PWN(Sigmoid_126), PWN(Mul_127))
+PWN(PWN(Sigmoid_126), PWN(Mul_127))
+Reformatting CopyNode for Input Tensor 0 to Conv_128
+Conv_128
+PWN(PWN(PWN(Sigmoid_129), PWN(Mul_130)), PWN(Add_131))
+Conv_132 + PWN(PWN(Sigmoid_133), PWN(Mul_134))
+Conv_135
+Reformatting CopyNode for Input Tensor 0 to PWN(PWN(Sigmoid_136), PWN(Mul_137))
+PWN(PWN(Sigmoid_136), PWN(Mul_137))
+Reformatting CopyNode for Input Tensor 0 to Conv_138
+Conv_138
+PWN(PWN(PWN(Sigmoid_139), PWN(Mul_140)), PWN(Add_141))
+Conv_142 + PWN(PWN(Sigmoid_143), PWN(Mul_144))
+Conv_145
+Reformatting CopyNode for Input Tensor 0 to PWN(PWN(Sigmoid_146), PWN(Mul_147))
+PWN(PWN(Sigmoid_146), PWN(Mul_147))
+Reformatting CopyNode for Input Tensor 0 to Conv_148
+Conv_148
+PWN(PWN(PWN(Sigmoid_149), PWN(Mul_150)), PWN(Add_151))
+GlobalAveragePool_153
+Conv_154
+PWN(PWN(HardSigmoid_155), PWN(Mul_156))
+Conv_157 + PWN(PWN(Sigmoid_158), PWN(Mul_159))
+Conv_160 + PWN(PWN(Sigmoid_161), PWN(Mul_162))
+Conv_163 + PWN(PWN(Sigmoid_164), PWN(Mul_165))
+Reformatting CopyNode for Output Tensor 0 to Conv_163 + PWN(PWN(Sigmoid_164), PWN(Mul_165))
+Reformatting CopyNode for Input Tensor 0 to MaxPool_166
+MaxPool_166
+Reformatting CopyNode for Input Tensor 0 to MaxPool_167
+MaxPool_167
+Reformatting CopyNode for Input Tensor 0 to MaxPool_168
+MaxPool_168
+833 copy
+Conv_170 + PWN(PWN(Sigmoid_171), PWN(Mul_172))
+Conv_173 || Conv_176
+PWN(PWN(Sigmoid_174), PWN(Mul_175))
+PWN(PWN(Sigmoid_177), PWN(Mul_178))
+Conv_179 + PWN(PWN(Sigmoid_180), PWN(Mul_181))
+Conv_182
+PWN(PWN(Sigmoid_183), PWN(Mul_184))
+Conv_185 + PWN(PWN(Sigmoid_186), PWN(Mul_187))
+Conv_188 + PWN(PWN(Sigmoid_189), PWN(Mul_190))
+Conv_191
+PWN(PWN(Sigmoid_192), PWN(Mul_193))
+Conv_194 + PWN(PWN(Sigmoid_195), PWN(Mul_196))
+GlobalAveragePool_198
+Conv_199
+Reformatting CopyNode for Input Tensor 0 to PWN(PWN(HardSigmoid_200), PWN(Mul_201))
+Reformatting CopyNode for Input Tensor 1 to PWN(PWN(HardSigmoid_200), PWN(Mul_201))
+PWN(PWN(HardSigmoid_200), PWN(Mul_201))
+Reformatting CopyNode for Input Tensor 0 to Conv_202 + PWN(PWN(Sigmoid_203), PWN(Mul_204))
+Conv_202 + PWN(PWN(Sigmoid_203), PWN(Mul_204))
+Conv_205 + PWN(PWN(Sigmoid_206), PWN(Mul_207))
+Reformatting CopyNode for Output Tensor 0 to Conv_205 + PWN(PWN(Sigmoid_206), PWN(Mul_207))
+Reformatting CopyNode for Input Tensor 0 to Resize_209
+Resize_209
+891 copy
+Conv_211 || Conv_214
+PWN(PWN(Sigmoid_212), PWN(Mul_213))
+PWN(PWN(Sigmoid_215), PWN(Mul_216))
+Conv_217 + PWN(PWN(Sigmoid_218), PWN(Mul_219))
+Conv_220
+Reformatting CopyNode for Input Tensor 0 to PWN(PWN(Sigmoid_221), PWN(Mul_222))
+PWN(PWN(Sigmoid_221), PWN(Mul_222))
+Reformatting CopyNode for Input Tensor 0 to Conv_223 + PWN(PWN(Sigmoid_224), PWN(Mul_225))
+Conv_223 + PWN(PWN(Sigmoid_224), PWN(Mul_225))
+Conv_226 + PWN(PWN(Sigmoid_227), PWN(Mul_228))
+Conv_229
+Reformatting CopyNode for Input Tensor 0 to PWN(PWN(Sigmoid_230), PWN(Mul_231))
+PWN(PWN(Sigmoid_230), PWN(Mul_231))
+Reformatting CopyNode for Input Tensor 0 to Conv_232 + PWN(PWN(Sigmoid_233), PWN(Mul_234))
+Conv_232 + PWN(PWN(Sigmoid_233), PWN(Mul_234))
+Conv_236 + PWN(PWN(Sigmoid_237), PWN(Mul_238))
+Conv_239 + PWN(PWN(Sigmoid_240), PWN(Mul_241))
+Resize_242
+938 copy
+Conv_244 || Conv_247
+PWN(PWN(Sigmoid_245), PWN(Mul_246))
+PWN(PWN(Sigmoid_248), PWN(Mul_249))
+Conv_250 + PWN(PWN(Sigmoid_251), PWN(Mul_252))
+Conv_253
+PWN(PWN(Sigmoid_254), PWN(Mul_255))
+Conv_256 + PWN(PWN(Sigmoid_257), PWN(Mul_258))
+Conv_259 + PWN(PWN(Sigmoid_260), PWN(Mul_261))
+Conv_262
+PWN(PWN(Sigmoid_263), PWN(Mul_264))
+Conv_265 + PWN(PWN(Sigmoid_266), PWN(Mul_267))
+Conv_269 + PWN(PWN(Sigmoid_270), PWN(Mul_271))
+Conv_272 + PWN(PWN(Sigmoid_273), PWN(Mul_274))
+933 copy
+Conv_276 || Conv_279
+PWN(PWN(Sigmoid_277), PWN(Mul_278))
+PWN(PWN(Sigmoid_280), PWN(Mul_281))
+Conv_282 + PWN(PWN(Sigmoid_283), PWN(Mul_284))
+Conv_285
+Reformatting CopyNode for Input Tensor 0 to PWN(PWN(Sigmoid_286), PWN(Mul_287))
+PWN(PWN(Sigmoid_286), PWN(Mul_287))
+Reformatting CopyNode for Input Tensor 0 to Conv_288 + PWN(PWN(Sigmoid_289), PWN(Mul_290))
+Conv_288 + PWN(PWN(Sigmoid_289), PWN(Mul_290))
+Conv_291 + PWN(PWN(Sigmoid_292), PWN(Mul_293))
+Conv_294
+Reformatting CopyNode for Input Tensor 0 to PWN(PWN(Sigmoid_295), PWN(Mul_296))
+PWN(PWN(Sigmoid_295), PWN(Mul_296))
+Reformatting CopyNode for Input Tensor 0 to Conv_297 + PWN(PWN(Sigmoid_298), PWN(Mul_299))
+Conv_297 + PWN(PWN(Sigmoid_298), PWN(Mul_299))
+Conv_301 + PWN(PWN(Sigmoid_302), PWN(Mul_303))
+Conv_304 + PWN(PWN(Sigmoid_305), PWN(Mul_306))
+886 copy
+Conv_308 || Conv_311
+PWN(PWN(Sigmoid_309), PWN(Mul_310))
+PWN(PWN(Sigmoid_312), PWN(Mul_313))
+Conv_314 + PWN(PWN(Sigmoid_315), PWN(Mul_316))
+Conv_317
+PWN(PWN(Sigmoid_318), PWN(Mul_319))
+Conv_320 + PWN(PWN(Sigmoid_321), PWN(Mul_322))
+Conv_323 + PWN(PWN(Sigmoid_324), PWN(Mul_325))
+Conv_326
+PWN(PWN(Sigmoid_327), PWN(Mul_328))
+Conv_329 + PWN(PWN(Sigmoid_330), PWN(Mul_331))
+Conv_333 + PWN(PWN(Sigmoid_334), PWN(Mul_335))
+Conv_336
+DepthToSpace_354
+ONNXTRT_ShapeShuffle_47
+Reformatting CopyNode for Input Tensor 0 to Conv_355 + Relu_356
+Conv_355 + Relu_356
+Conv_358
+__myl_ReluReshMoveMulSumSqrtMulMaxMinDivMul_myl198_0
+MatMul_372_myl198_1
+__myl_ReluReshMoveMulSumSqrtMulMaxMinDivMul_myl198_2
+MatMul_353_myl198_3
+__myl_ConcMulSumSqrtMulMulMaxMinDivMul_myl198_4
+MatMul_382_myl198_5
+__myl_SiluSlicReshSlicSlicMulAddSlicSlic_myl198_6
+MatMul_393_myl198_7
+__myl_MulReluMul_myl198_8
+MatMul_398_myl198_9
+__myl_Mul_myl198_10
+MatMul_400_myl198_11
+MatMul_404+MatMul_403_myl198_12
+__myl_Cast_myl198_13
+__myl_Cast_myl198_14
+
+Bindings:
+input
+simcc_x
+simcc_y
+[12/04/2026-01:20:20] [I] [TRT] The profiling verbosity was set to ProfilingVerbosity::kLAYER_NAMES_ONLY when the engine was built, so only the layer names will be returned. Rebuild the engine with ProfilingVerbosity::kDETAILED to get more verbose layer information.
+[12/04/2026-01:20:20] [I] Starting inference
+[12/04/2026-01:20:20] [I] Warmup completed 0 queries over 0 ms
+[12/04/2026-01:20:20] [I] Timing trace has 1 queries over 0.20867 s
+[12/04/2026-01:20:20] [I] 
+[12/04/2026-01:20:20] [I] === Trace details ===
+[12/04/2026-01:20:20] [I] Trace averages of 10 runs:
+[12/04/2026-01:20:20] [I] 
+[12/04/2026-01:20:20] [I] === Performance summary ===
+[12/04/2026-01:20:20] [I] Throughput: 4.79226 qps
+[12/04/2026-01:20:20] [I] Latency: min = 208.651 ms, max = 208.651 ms, mean = 208.651 ms, median = 208.651 ms, percentile(90%) = 208.651 ms, percentile(95%) = 208.651 ms, percentile(99%) = 208.651 ms
+[12/04/2026-01:20:20] [I] Enqueue Time: min = 207.535 ms, max = 207.535 ms, mean = 207.535 ms, median = 207.535 ms, percentile(90%) = 207.535 ms, percentile(95%) = 207.535 ms, percentile(99%) = 207.535 ms
+[12/04/2026-01:20:20] [I] H2D Latency: min = 0.0960641 ms, max = 0.0960641 ms, mean = 0.0960641 ms, median = 0.0960641 ms, percentile(90%) = 0.0960641 ms, percentile(95%) = 0.0960641 ms, percentile(99%) = 0.0960641 ms
+[12/04/2026-01:20:20] [I] GPU Compute Time: min = 208.442 ms, max = 208.442 ms, mean = 208.442 ms, median = 208.442 ms, percentile(90%) = 208.442 ms, percentile(95%) = 208.442 ms, percentile(99%) = 208.442 ms
+[12/04/2026-01:20:20] [I] D2H Latency: min = 0.112885 ms, max = 0.112885 ms, mean = 0.112885 ms, median = 0.112885 ms, percentile(90%) = 0.112885 ms, percentile(95%) = 0.112885 ms, percentile(99%) = 0.112885 ms
+[12/04/2026-01:20:20] [I] Total Host Walltime: 0.20867 s
+[12/04/2026-01:20:20] [I] Total GPU Compute Time: 0.208442 s
+[12/04/2026-01:20:20] [I] Explanations of the performance metrics are printed in the verbose logs.
+[12/04/2026-01:20:20] [I] 
+&&&& PASSED TensorRT.trtexec [TensorRT v101100] [b33] # trtexec --loadEngine=models/rtmw/rtmw-l-m_256x192_fp16.engine --dumpLayerInfo --profilingVerbosity=detailed --exportLayerInfo=results/m2/layerinfo_rtmw_fp16.json --iterations=1 --duration=0 --warmUp=0
+[12/04/2026-01:20:20] [W] * Throughput may be bound by Enqueue Time rather than GPU Compute and the GPU may be under-utilized.
+[12/04/2026-01:20:20] [W]   If not already in use, --useCudaGraph (utilize CUDA graphs where possible) may increase the throughput.

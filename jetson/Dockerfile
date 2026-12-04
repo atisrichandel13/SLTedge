@@ -8,7 +8,10 @@
 # (server ARM) build; its TensorRT refuses the Orin GPU ("Target GPU SM 87 is not supported").
 #
 # Build via jetson/run.sh build (passes UID/GID so bind-mounted files stay owned by you, not root).
-FROM nvcr.io/nvidia/pytorch:25.06-py3-igpu
+# BASE: boards without the NGC igpu image can build on the course image lpcv:fall2026 instead, which
+# was built from it (same torch / TensorRT 10.11): SLT_BASE=lpcv:fall2026 jetson/run.sh build.
+ARG BASE=nvcr.io/nvidia/pytorch:25.06-py3-igpu
+FROM ${BASE}
 
 ARG UID=1000
 ARG GID=1000

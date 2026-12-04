@@ -1,0 +1,110 @@
+Asking to truncate to max_length but no maximum length is provided and the model has no predefined maximum length. Default to no truncation.
+[eval] 1/976  2.67 s/clip  eta 43.3 min
+[eval] 11/976  1.69 s/clip  eta 27.2 min
+[eval] 21/976  1.91 s/clip  eta 30.4 min
+[eval] 29/976  1.73 s/clip  eta 27.3 min
+[eval] 37/976  1.71 s/clip  eta 26.7 min
+[eval] 47/976  1.66 s/clip  eta 25.6 min
+[eval] 53/976  1.63 s/clip  eta 25.1 min
+[eval] 62/976  1.61 s/clip  eta 24.6 min
+[eval] 72/976  1.59 s/clip  eta 24.0 min
+[eval] 82/976  1.60 s/clip  eta 23.9 min
+[eval] 92/976  1.59 s/clip  eta 23.4 min
+[eval] 102/976  1.62 s/clip  eta 23.7 min
+[eval] 112/976  1.61 s/clip  eta 23.2 min
+[eval] 121/976  1.57 s/clip  eta 22.4 min
+[eval] 131/976  1.55 s/clip  eta 21.8 min
+[eval] 140/976  1.54 s/clip  eta 21.4 min
+[eval] 157/976  1.55 s/clip  eta 21.2 min
+[eval] 167/976  1.56 s/clip  eta 21.0 min
+[eval] 174/976  1.59 s/clip  eta 21.2 min
+[eval] 184/976  1.56 s/clip  eta 20.6 min
+[eval] 200/976  1.57 s/clip  eta 20.3 min
+[eval] 210/976  1.56 s/clip  eta 20.0 min
+[eval] 217/976  1.57 s/clip  eta 19.9 min
+[eval] 226/976  1.56 s/clip  eta 19.5 min
+[eval] 234/976  1.55 s/clip  eta 19.2 min
+[eval] 244/976  1.56 s/clip  eta 19.1 min
+[eval] 260/976  1.56 s/clip  eta 18.7 min
+[eval] 270/976  1.57 s/clip  eta 18.5 min
+[eval] 278/976  1.57 s/clip  eta 18.3 min
+[eval] 288/976  1.58 s/clip  eta 18.1 min
+[eval] 298/976  1.59 s/clip  eta 18.0 min
+[eval] 308/976  1.60 s/clip  eta 17.8 min
+[eval] 318/976  1.59 s/clip  eta 17.5 min
+[eval] 328/976  1.58 s/clip  eta 17.1 min
+[eval] 338/976  1.59 s/clip  eta 16.9 min
+[eval] 348/976  1.59 s/clip  eta 16.7 min
+[eval] 358/976  1.60 s/clip  eta 16.5 min
+[eval] 368/976  1.60 s/clip  eta 16.2 min
+[eval] 378/976  1.60 s/clip  eta 16.0 min
+[eval] 388/976  1.62 s/clip  eta 15.9 min
+[eval] 398/976  1.62 s/clip  eta 15.6 min
+[eval] 408/976  1.62 s/clip  eta 15.4 min
+[eval] 418/976  1.63 s/clip  eta 15.1 min
+[eval] 428/976  1.63 s/clip  eta 14.9 min
+[eval] 438/976  1.63 s/clip  eta 14.6 min
+[eval] 448/976  1.63 s/clip  eta 14.3 min
+[eval] 458/976  1.63 s/clip  eta 14.0 min
+[eval] 466/976  1.62 s/clip  eta 13.8 min
+[eval] 476/976  1.62 s/clip  eta 13.5 min
+[eval] 486/976  1.61 s/clip  eta 13.2 min
+[eval] 496/976  1.62 s/clip  eta 13.0 min
+[eval] 506/976  1.62 s/clip  eta 12.7 min
+[eval] 516/976  1.62 s/clip  eta 12.4 min
+[eval] 526/976  1.61 s/clip  eta 12.1 min
+[eval] 536/976  1.61 s/clip  eta 11.8 min
+[eval] 546/976  1.62 s/clip  eta 11.6 min
+[eval] 556/976  1.62 s/clip  eta 11.3 min
+[eval] 564/976  1.62 s/clip  eta 11.1 min
+[eval] 574/976  1.63 s/clip  eta 10.9 min
+[eval] 584/976  1.63 s/clip  eta 10.6 min
+[eval] 594/976  1.62 s/clip  eta 10.3 min
+[eval] 604/976  1.63 s/clip  eta 10.1 min
+[eval] 614/976  1.63 s/clip  eta 9.9 min
+[eval] 624/976  1.64 s/clip  eta 9.6 min
+[eval] 634/976  1.64 s/clip  eta 9.3 min
+[eval] 644/976  1.64 s/clip  eta 9.1 min
+[eval] 654/976  1.64 s/clip  eta 8.8 min
+[eval] 664/976  1.64 s/clip  eta 8.5 min
+[eval] 674/976  1.64 s/clip  eta 8.3 min
+[eval] 684/976  1.64 s/clip  eta 8.0 min
+[eval] 694/976  1.64 s/clip  eta 7.7 min
+[eval] 704/976  1.64 s/clip  eta 7.4 min
+[eval] 714/976  1.64 s/clip  eta 7.2 min
+[eval] 724/976  1.64 s/clip  eta 6.9 min
+[eval] 728/976  1.64 s/clip  eta 6.8 min
+[eval] 738/976  1.64 s/clip  eta 6.5 min
+[eval] 748/976  1.64 s/clip  eta 6.2 min
+[eval] 758/976  1.65 s/clip  eta 6.0 min
+[eval] 768/976  1.65 s/clip  eta 5.7 min
+[eval] 778/976  1.65 s/clip  eta 5.4 min
+[eval] 788/976  1.65 s/clip  eta 5.2 min
+[eval] 798/976  1.65 s/clip  eta 4.9 min
+[eval] 808/976  1.65 s/clip  eta 4.6 min
+[eval] 818/976  1.64 s/clip  eta 4.3 min
+[eval] 828/976  1.65 s/clip  eta 4.1 min
+[eval] 838/976  1.65 s/clip  eta 3.8 min
+[eval] 848/976  1.65 s/clip  eta 3.5 min
+[eval] 858/976  1.65 s/clip  eta 3.2 min
+[eval] 868/976  1.65 s/clip  eta 3.0 min
+[eval] 886/976  1.64 s/clip  eta 2.5 min
+[eval] 896/976  1.64 s/clip  eta 2.2 min
+[eval] 906/976  1.64 s/clip  eta 1.9 min
+[eval] 916/976  1.64 s/clip  eta 1.6 min
+[eval] 926/976  1.64 s/clip  eta 1.4 min
+{'bleu1': 48.1022183224855, 'bleu2': 34.80381483941199, 'bleu3': 27.00529162327983, 'bleu4': 21.66344821060529}
+Rouge: 41.81
+{
+  "n": 931,
+  "missing": 45,
+  "bleu": {
+    "bleu1": 48.1022183224855,
+    "bleu2": 34.80381483941199,
+    "bleu3": 27.00529162327983,
+    "bleu4": 21.66344821060529
+  },
+  "rouge_l": 41.81127058654217,
+  "wall_s": 1530.3162973760045
+}
+[eval] wrote results/m2/acc/eval_n931_s1.json

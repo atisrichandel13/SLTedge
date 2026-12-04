@@ -36,6 +36,7 @@ measures the uncorrected path for comparison.
 import argparse
 import json
 import os
+import re
 import statistics
 import sys
 import time
@@ -149,6 +150,10 @@ def main():
                     help="override the clip's own rate; normally leave unset")
     ap.add_argument("--out", default=None)
     add_power_args(ap)
+    ap.add_argument("--course-power-log", default=None,
+                    help="also measure with the course's unmodified jetson/power_window.py over this "
+                         "log (in the container: /course-power.log); Milestone 2 requires it")
+    ap.add_argument("--course-idle-seconds", type=float, default=10.0)
     args = ap.parse_args()
 
     if args.clip_list:
@@ -333,7 +338,46 @@ def main():
         return {"runs": runs, "tags": tags, "n_frames_total": sum(r["frames_in"] for r in runs),
                 "n_sentences": len(runs)}
 
+    course = None
+    if args.course_power_log:
+        # The course helper, unmodified, alongside our own logger: an idle window before the timed
+        # loop, then one window around exactly the timed sentences (models loaded, warm-up done).
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "jetson"))
+        from power_window import PowerWindow
+        raw = (os.path.splitext(args.out)[0] + "_course_power.log") if args.out else None
+        with PowerWindow(log_path=args.course_power_log) as idle_w:
+            time.sleep(args.course_idle_seconds)
+        inner = job
+
+        def job(pl):
+            with PowerWindow(log_path=args.course_power_log) as busy_w:
+                r = inner(pl)
+            course_box["busy"] = busy_w
+            return r
+        course_box = {"idle": idle_w}
+
     res, power = run_with_power(args, job, lambda s: s["n_frames_total"], pass_logger=True)
+    if args.course_power_log:
+        iw, bw = course_box["idle"], course_box["busy"]
+        n = res["n_sentences"]
+        # GPU clock while busy, from the same telemetry lines: "GR3D_FREQ <util>%@[<MHz>]"
+        busy_mhz = [int(m.group(2)) for m in (re.search(r"GR3D_FREQ (\d+)%@\[(\d+)", l) for l in bw.samples)
+                    if m and int(m.group(1)) > 0]
+        course = {
+            "tool": "jetson/power_window.py (course-supplied, unmodified)", "log": args.course_power_log,
+            "idle": {"mean_mW": round(iw.mean_mw, 1), "n_samples": iw.n_samples, "duration_s": round(iw.duration_s, 3)},
+            "busy": {"mean_mW": round(bw.mean_mw, 1), "n_samples": bw.n_samples, "duration_s": round(bw.duration_s, 3)},
+            "n_sentences": n,
+            "J_per_sentence_gross": round(bw.mean_mw / 1e3 * bw.duration_s / n, 3),
+            "J_per_sentence_idle_subtracted": round((bw.mean_mw - iw.mean_mw) / 1e3 * bw.duration_s / n, 3),
+            "gpu_MHz_when_busy": ({"mean": round(statistics.mean(busy_mhz), 1), "max": max(busy_mhz),
+                                   "n_samples": len(busy_mhz)} if busy_mhz else None),
+        }
+        if raw:
+            iw.append_to(raw, "idle"); bw.append_to(raw, "busy (timed sentences)")
+        print(f"[course-power] idle {course['idle']['mean_mW']:.0f} mW, busy {course['busy']['mean_mW']:.0f} mW "
+              f"over {course['busy']['duration_s']:.0f} s -> {course['J_per_sentence_gross']:.2f} J/sentence "
+              f"gross, {course['J_per_sentence_idle_subtracted']:.2f} net; GPU {course['gpu_MHz_when_busy']}")
     runs = res["runs"]
     tot = [r["sentence_total_ms"] for r in runs]
     # energy per SENTENCE is what the accuracy-energy frontier needs; mJ_per_frame from the logger is
@@ -464,7 +508,7 @@ def main():
     if args.out:
         os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
         json.dump({"env": collect(), "summary": summary, "runs": runs, "power": power,
-                   "stage_power": stage_power,
+                   "stage_power": stage_power, "course_power": course,
                    "config": vars(args)}, open(args.out, "w"), indent=2)
         print("[m1] wrote", args.out)
 

@@ -1,0 +1,34 @@
+== chain start 2026-12-03T16:05:21-06:00 on jetson-lpcv-04
+{"label": "before_baseline", "session": 1, "host": "jetson-lpcv-04", "user": "fatisri", "container": "slt-work-atisri", "time": "2026-12-03T16:05:24-06:00", "power_mode": "15W", "gpu_max_MHz": 612, "users": 0, "foreign_procs_gt1pct": 0, "foreign": "", "other_containers": 1, "other_containers_cpu_pct": 0.000, "gr3d_pct": 0, "our_python_procs": 0, "tj_C": "46.218", "memfree_MB": 2218, "uptime_s": 243528}
+[cache] force-reclaim touched 4096 MB: MemFree 3737 -> 4449 MB (target 4000)
+[m2] === session 1 baseline 16:05:27
+[m2] baseline exit=0 16:44:16 (samples with foreign load: 0)
+{"label": "before_s1", "session": 1, "host": "jetson-lpcv-04", "user": "fatisri", "container": "slt-work-atisri", "time": "2026-12-03T16:44:28-06:00", "power_mode": "15W", "gpu_max_MHz": 612, "users": 0, "foreign_procs_gt1pct": 0, "foreign": "", "other_containers": 1, "other_containers_cpu_pct": 0.000, "gr3d_pct": 0, "our_python_procs": 0, "tj_C": "47.812", "memfree_MB": 3270, "uptime_s": 245871}
+[cache] MemFree 4683 MB already >= target 4000 MB, no reclaim needed
+[m2] === session 1 s1 16:44:29
+[m2] s1 exit=0 17:21:33 (samples with foreign load: 0)
+{"label": "before_shipped", "session": 1, "host": "jetson-lpcv-04", "user": "fatisri", "container": "slt-work-atisri", "time": "2026-12-03T17:21:44-06:00", "power_mode": "15W", "gpu_max_MHz": 612, "users": 0, "foreign_procs_gt1pct": 0, "foreign": "", "other_containers": 1, "other_containers_cpu_pct": 0.000, "gr3d_pct": 0, "our_python_procs": 0, "tj_C": "47.875", "memfree_MB": 2086, "uptime_s": 248107}
+[cache] MemFree 4286 MB already >= target 4000 MB, no reclaim needed
+[m2] === session 1 shipped 17:21:45
+[m2] shipped exit=0 17:54:39 (samples with foreign load: 0)
+== session 1 done 2026-12-03T17:54:47-06:00
+[m2] accuracy baseline exit=0 18:27:22
+[m2] accuracy s1 exit=0 18:53:37
+[m2] accuracy shipped exit=0 19:20:13
+[m2] layer info exit=0 -> results/m2/layerinfo_rtmw_fp16.json
+== restarting container for session 2 2026-12-03T19:20:21-06:00
+removed slt-work-atisri
+slt-work-atisri is up: jetson/run.sh exec <cmd>
+{"label": "before_baseline", "session": 2, "host": "jetson-lpcv-04", "user": "fatisri", "container": "slt-work-atisri", "time": "2026-12-03T19:20:30-06:00", "power_mode": "15W", "gpu_max_MHz": 612, "users": 0, "foreign_procs_gt1pct": 0, "foreign": "", "other_containers": 1, "other_containers_cpu_pct": 0.000, "gr3d_pct": 0, "our_python_procs": 0, "tj_C": "50.312", "memfree_MB": 995, "uptime_s": 255233}
+[cache] MemFree 4017 MB already >= target 4000 MB, no reclaim needed
+[m2] === session 2 baseline 19:20:31
+[m2] baseline exit=0 19:58:56 (samples with foreign load: 0)
+{"label": "before_s1", "session": 2, "host": "jetson-lpcv-04", "user": "fatisri", "container": "slt-work-atisri", "time": "2026-12-03T19:59:07-06:00", "power_mode": "15W", "gpu_max_MHz": 612, "users": 0, "foreign_procs_gt1pct": 0, "foreign": "", "other_containers": 1, "other_containers_cpu_pct": 0.000, "gr3d_pct": 0, "our_python_procs": 0, "tj_C": "48.687", "memfree_MB": 3288, "uptime_s": 257551}
+[cache] MemFree 4811 MB already >= target 4000 MB, no reclaim needed
+[m2] === session 2 s1 19:59:09
+[m2] s1 exit=0 20:35:37 (samples with foreign load: 0)
+{"label": "before_shipped", "session": 2, "host": "jetson-lpcv-04", "user": "fatisri", "container": "slt-work-atisri", "time": "2026-12-03T20:35:48-06:00", "power_mode": "15W", "gpu_max_MHz": 612, "users": 0, "foreign_procs_gt1pct": 0, "foreign": "", "other_containers": 1, "other_containers_cpu_pct": 0.000, "gr3d_pct": 0, "our_python_procs": 0, "tj_C": "48.187", "memfree_MB": 2402, "uptime_s": 259751}
+[cache] MemFree 4602 MB already >= target 4000 MB, no reclaim needed
+[m2] === session 2 shipped 20:35:49
+[m2] shipped exit=0 21:08:34 (samples with foreign load: 0)
+== chain done 2026-12-03T21:08:42-06:00
