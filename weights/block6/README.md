@@ -12,8 +12,9 @@ Every run finished its one epoch (5000/5000 batches, `epoch_done: True`). Checks
 | `ctrl_src_s42/` | control: adapted at the source frame rate, not 24 fps | source | 42 | 23.28 / 43.58 |
 
 For comparison, un-adapted on the same 967 dev clips: 23.38 / 42.72 at 24 fps, 23.13 / 42.93 at
-source rate. All scores: `results/block6/eval_dev_*_cap100.json`. Every figure here is **dev split**;
-no adapted model has been scored on the 976-clip test split.
+source rate. All scores: `results/block6/eval_dev_*_cap100.json`. Every figure here is **dev split**.
+On the test split (931 clips, board FP16 keypoints) all three 24 fps seeds beat the un-adapted model:
++0.96 / +0.81 / +0.88 BLEU-4 for s42 / s43 / s44, each established (`results/RESULTS.md` §L36).
 
 ## Turning `last.pt` into a loadable model
 
