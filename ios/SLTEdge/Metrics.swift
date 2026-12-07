@@ -9,7 +9,7 @@ enum Metrics {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("metrics.jsonl")
     }
 
-    static func record(_ o: SentenceOutcome, compute: String) {
+    static func record(_ o: SentenceOutcome, compute: String, extra: [String: Any] = [:]) {
         func stat(_ v: [Double]) -> [String: Double] {
             guard !v.isEmpty else { return [:] }
             let a = v.sorted()
@@ -28,7 +28,9 @@ enum Metrics {
             "thermal": o.thermal,
             "battery_before": o.batteryBefore, "battery_after": o.batteryAfter,
             "bbox_norm": o.bboxNorm,
+            "source": o.source,
         ]
+        d.merge(extra) { _, new in new }
         if let c = o.crop { d["crop_xywh"] = c.xywh }
         if let t = o.lmTimingMs { d["lm_timing_ms"] = t; d["tokens"] = o.tokens }
         if let t = o.text { d["text"] = t }

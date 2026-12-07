@@ -27,6 +27,7 @@ struct SentenceOutcome {
     var error: String?
     var crop: Crop?
     var bboxNorm: [Float] = []
+    var source = "camera"             // or "video": a saved clip through VideoClip
 }
 
 /// common/subsample_pkl.py:keep_idx. Python's round() and np.round are half-to-even.
@@ -79,40 +80,59 @@ final class SentenceRecorder {
         var o = SentenceOutcome()
         o.crop = c; o.bboxNorm = bb; o.keepFPS = keepFPS
         o.framesCaptured = fr.count
-        o.thermal = thermalName()
-        UIDevice.current.isBatteryMonitoringEnabled = true
-        o.batteryBefore = UIDevice.current.batteryLevel
         guard fr.count >= 2, let crop = c else { o.error = "too few frames (\(fr.count))"; return o }
 
         // The clip's own rate, from its timestamps -- never an assumed 29.97 (RESULTS.md 2.9B).
-        o.srcFPS = Double(fr.count - 1) / (ts.last! - ts.first!)
-        let idx = keepIdx(n: fr.count, keepFPS: keepFPS, srcFPS: o.srcFPS)
-        o.framesAfterThinning = idx.count
+        let src = Double(fr.count - 1) / (ts.last! - ts.first!)
+        let idx = keepIdx(n: fr.count, keepFPS: keepFPS, srcFPS: src)
+        return Self.run(kept: idx.map { fr[$0] }, framesCaptured: fr.count, srcFPS: src, keepFPS: keepFPS,
+                        crop: crop, bboxNorm: bb, sourceWH: wh, pose: pose, translator: translator, beams: beams)
+    }
+
+    /// Pose on every kept frame, the finite guard, and the translator. Shared by the camera path and
+    /// VideoClip so a saved video is translated by exactly the same code as a live sentence.
+    static func run(kept: [PreparedFrame], framesCaptured: Int, srcFPS: Double, keepFPS: Double, crop: Crop,
+                    bboxNorm bb: [Float], sourceWH wh: (Int, Int), pose: RTMWPose, translator: Translator?,
+                    beams: Int) -> SentenceOutcome {
+        var o = SentenceOutcome()
+        o.crop = crop; o.bboxNorm = bb; o.keepFPS = keepFPS
+        o.framesCaptured = framesCaptured; o.srcFPS = srcFPS
+        o.framesAfterThinning = kept.count
+        o.thermal = thermalName()
+        UIDevice.current.isBatteryMonitoringEnabled = true
+        o.batteryBefore = UIDevice.current.batteryLevel
 
         var kps: [[SIMD2<Float>]] = [], scs: [[Float]] = []
         let t0 = CFAbsoluteTimeGetCurrent()
-        for i in idx {
+        for f in kept {
             do {
-                let (r, ms) = try pose.infer(fr[i])
+                // per-frame pool: ORT's ObjC bindings return autoreleased tensors
+                let (r, ms) = try autoreleasepool { try pose.infer(f) }
                 o.poseRunMs.append(ms)
                 if !r.isFinite { o.framesDroppedNonFinite += 1; continue }   // L28: never translate these
                 kps.append(r.keypoints); scs.append(r.scores)
             } catch { o.error = "pose: \(error.localizedDescription)"; return o }
         }
         o.poseStageMs = (CFAbsoluteTimeGetCurrent() - t0) * 1e3
-        if kps.isEmpty { o.error = "every frame failed the finite check -- no person in the box?"; return o }
+        translate(&o, kps: kps, scs: scs, crop: crop, bboxNorm: bb, sourceWH: wh, translator: translator, beams: beams)
+        return o
+    }
 
-        guard let tr = translator else { o.error = "translator not loaded"; return o }
+    /// The translator half: keypoints that passed the finite guard -> Uni-Sign inputs -> sentence.
+    /// Separate so VideoClip can run pose frame by frame during playback and then call this.
+    static func translate(_ o: inout SentenceOutcome, kps: [[SIMD2<Float>]], scs: [[Float]], crop: Crop,
+                          bboxNorm bb: [Float], sourceWH wh: (Int, Int), translator: Translator?, beams: Int) {
+        if kps.isEmpty { o.error = "every frame failed the finite check -- no person in the box?"; return }
+        guard let tr = translator else { o.error = "translator not loaded"; return }
         do {
             let tens = try UniSign.build(kpts: kps, scores: scs, bboxNorm: bb, crop: crop, sourceWH: wh)
             let r = try tr.translate(tens, beams: beams)
             o.text = r.text; o.tokens = r.tokens; o.lmTimingMs = r.timingMs
         } catch { o.error = "translator: \(error.localizedDescription)" }
         o.batteryAfter = UIDevice.current.batteryLevel
-        return o
     }
 
-    private func thermalName() -> String {
+    static func thermalName() -> String {
         switch ProcessInfo.processInfo.thermalState {
         case .nominal: return "nominal"; case .fair: return "fair"
         case .serious: return "serious"; case .critical: return "critical"
