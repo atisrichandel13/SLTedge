@@ -1,0 +1,31 @@
+{
+ "a": "results/fr/acc/eval_n931_lf_f24.json",
+ "b": "results/fr/acc/eval_n931_lf_f12.json",
+ "n_clips": 931,
+ "n_boot": 2000,
+ "aligned_by": "names",
+ "bleu4": {
+  "a": 21.730952913235992,
+  "b": 19.182983915084122,
+  "delta": -2.5479689981518696,
+  "ci": [
+   -3.306860362488536,
+   -1.8106618889017134
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": false,
+  "p_wrong_sign": 0.0
+ },
+ "rouge_l": {
+  "a": 41.82386162095615,
+  "b": 38.235983784191056,
+  "delta": -3.587877836765095,
+  "ci": [
+   -4.592001224551171,
+   -2.5753892197020636
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": false,
+  "p_wrong_sign": 0.0
+ }
+}

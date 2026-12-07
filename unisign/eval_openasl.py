@@ -57,8 +57,21 @@ def main():
                          "intentional subset from a wrong --poses path. This can: pass the n you "
                          "are pairing against and a changed or mistyped directory fails early "
                          "instead of writing a result JSON that looks real.")
+    ap.add_argument("--tf32", default="as-is", choices=["as-is", "off"],
+                    help="off: FP32 matmuls and convolutions in full FP32. The course image sets "
+                         "TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=1, which forces cuBLAS TF32 whatever the "
+                         "flags say, so also run with that variable set to 0 (checked below)")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
+    if args.tf32 == "off":
+        if os.environ.get("TORCH_ALLOW_TF32_CUBLAS_OVERRIDE", "0") not in ("", "0"):
+            raise SystemExit("[eval] --tf32 off needs TORCH_ALLOW_TF32_CUBLAS_OVERRIDE=0 in the "
+                             "environment; the override would keep cuBLAS on TF32")
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+    args.tf32_effective = {"cuda_matmul": torch.backends.cuda.matmul.allow_tf32,
+                           "cudnn": torch.backends.cudnn.allow_tf32,
+                           "cublas_override_env": os.environ.get("TORCH_ALLOW_TF32_CUBLAS_OVERRIDE")}
 
     dtype = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}[args.dtype]
     model = load_model(args.ckpt, args.mt5, device=args.device, dtype=dtype, w8_runtime=args.w8_runtime)

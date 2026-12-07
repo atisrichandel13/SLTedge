@@ -1,0 +1,31 @@
+{
+ "a": "results/m2/acc/eval_n931_baseline.json",
+ "b": "results/fr/acc/eval_n931_ft42_f24.json",
+ "n_clips": 931,
+ "n_boot": 2000,
+ "aligned_by": "names",
+ "bleu4": {
+  "a": 22.023110405466515,
+  "b": 22.692940157657475,
+  "delta": 0.6698297521909602,
+  "ci": [
+   0.08487428842738716,
+   1.3043788300049224
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": false,
+  "p_wrong_sign": 0.0125
+ },
+ "rouge_l": {
+  "a": 42.08772283038198,
+  "b": 42.93604601922523,
+  "delta": 0.8483231888432528,
+  "ci": [
+   0.09257223857410822,
+   1.64025631213603
+  ],
+  "identical_on_these_clips": false,
+  "straddles_zero": false,
+  "p_wrong_sign": 0.014
+ }
+}

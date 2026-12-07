@@ -78,7 +78,12 @@ def list_frames(d, limit=None, keep_fps=None, meta_path=None, src_fps=None):
         raise SystemExit(f"no frames under {d}")
     if limit:
         fs = fs[:limit]
-    info = {"keep_fps": None, "src_fps": None, "frames_in": len(fs), "frames_kept": len(fs)}
+    info = {"keep_fps": None, "src_fps": None, "frames_in": len(fs), "frames_kept": len(fs),
+            "orig_idx": list(range(len(fs)))}
+    if meta_path and src_fps is None:
+        m = json.load(open(meta_path))
+        if m.get("duration_s"):
+            info["src_fps"] = round(m["n_frames"] / m["duration_s"], 3)   # for --paced-capture
     if not keep_fps:
         return fs, info
     src = src_fps
@@ -90,7 +95,8 @@ def list_frames(d, limit=None, keep_fps=None, meta_path=None, src_fps=None):
         src = (m["n_frames"] / m["duration_s"]) if m.get("duration_s") else float(m["fps"])
     idx = keep_idx(len(fs), keep_fps, src)
     fs = [fs[i] for i in idx]
-    info.update(keep_fps=float(keep_fps), src_fps=round(float(src), 3), frames_kept=len(fs))
+    info.update(keep_fps=float(keep_fps), src_fps=round(float(src), 3), frames_kept=len(fs),
+                orig_idx=[int(i) for i in idx])
     return fs, info
 
 
@@ -138,6 +144,17 @@ def main():
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--dtype", default="fp32", choices=["fp32", "fp16", "bf16"])
     ap.add_argument("--max-length", type=int, default=256)
+    ap.add_argument("--paced-capture", action="store_true",
+                    help="emulate a live camera: frame k becomes readable only at its capture time "
+                         "(source index / source rate after the first), pose runs as frames arrive, "
+                         "and the record adds the latency from the end of the signing to the text")
+    ap.add_argument("--cap-before-pose", action="store_true",
+                    help="pick the max_length frames the translator keeps BEFORE pose extraction, "
+                         "so long clips skip pose work on frames the translator never reads")
+    ap.add_argument("--prefetch", type=int, default=0,
+                    help="N worker threads read and preprocess the next frames while the engine runs "
+                         "the current one (0 = serial, as before). Same ops on the same pixels, so the "
+                         "keypoints are bit-identical; only the overlap changes")
     ap.add_argument("--max-new-tokens", type=int, default=64)
     ap.add_argument("--num-beams", type=int, default=4)
     ap.add_argument("--warmup", type=int, default=20)
@@ -155,6 +172,8 @@ def main():
                          "log (in the container: /course-power.log); Milestone 2 requires it")
     ap.add_argument("--course-idle-seconds", type=float, default=10.0)
     args = ap.parse_args()
+    if args.prefetch and args.det_engine:
+        ap.error("--prefetch is serial-equivalent only without --det-engine (the box and the 224 emulation depend on each frame's detection)")
 
     if args.clip_list:
         names = [ln.strip() for ln in open(args.clip_list) if ln.strip()]
@@ -176,6 +195,14 @@ def main():
     for fdir, meta, name in specs:
         frames, fps_info = list_frames(fdir, args.limit, keep_fps=args.keep_fps,
                                        meta_path=meta, src_fps=args.src_fps)
+        if args.cap_before_pose and len(frames) > args.max_length:
+            # the translator's max_length thinning (common.pose_to_unisign.subsample, same
+            # round(linspace) indices over the same list), moved ahead of the pose engine: identical
+            # keypoints reach the translator, and the pose work on frames it would drop is skipped
+            ci = np.round(np.linspace(0, len(frames) - 1, args.max_length)).astype(int).tolist()
+            frames = [frames[i] for i in ci]
+            fps_info["orig_idx"] = [fps_info["orig_idx"][i] for i in ci]
+            fps_info["frames_capped"] = len(frames)
         sqf, geom = (square_norm_fn(meta) if args.square_norm else (None, None))
         m = json.load(open(meta)) if meta else {}
         emu = None
@@ -247,7 +274,62 @@ def main():
         nobox = 0
         mk("pose_0")
         t_pose0 = time.perf_counter()
-        for path in frames:
+        waited = 0.0
+        paced = args.paced_capture
+        if paced:
+            fi = clip["fps_info"]
+            arrive = [i / fi["src_fps"] for i in fi["orig_idx"]]
+        def arrive_wait(fj):
+            # the camera has not delivered this frame yet: wait (sleep, then spin the last ms)
+            due = t_pose0 + arrive[fj]
+            tw = time.perf_counter()
+            while due - time.perf_counter() > 0.002:
+                time.sleep(due - time.perf_counter() - 0.001)
+            while time.perf_counter() < due:
+                pass
+            return time.perf_counter() - tw
+
+        def load(fj):
+            # worker side of --prefetch: the camera wait, imread and preprocess for frame fj
+            w = arrive_wait(fj) if paced else 0.0
+            a = time.perf_counter()
+            im = cv2.imread(frames[fj])
+            b = time.perf_counter()
+            xx, cc, ss = preprocess(im, None, pp)
+            return im.shape, xx, cc, ss, w, (b - a) * 1e3, (time.perf_counter() - b) * 1e3
+
+        pool, futs, depth = None, {}, 0
+        if args.prefetch:
+            from concurrent.futures import ThreadPoolExecutor
+            pool, depth = ThreadPoolExecutor(args.prefetch), 2 * args.prefetch + 2
+            lat["frame_wait_ms"] = []
+            for q in range(min(depth, len(frames))):
+                futs[q] = pool.submit(load, q)
+        for fj, path in enumerate(frames):
+            if pool is not None:
+                tb = time.perf_counter()
+                shp, x, center, scale, w, ims, pms = futs.pop(fj).result()
+                t2 = time.perf_counter()
+                if fj + depth < len(frames):
+                    futs[fj + depth] = pool.submit(load, fj + depth)
+                lat["frame_wait_ms"].append((t2 - tb) * 1e3)
+                waited += (t2 - tb) if paced else 0.0   # blocked on the camera or on the workers
+                lat["imread_ms"].append(ims)
+                lat["preprocess_ms"].append(pms)
+                outs = runner.infer({in_name: x})
+                t3 = time.perf_counter()
+                k, s = postprocess(outs["simcc_x"].cpu().numpy(), outs["simcc_y"].cpu().numpy(),
+                                   center, scale, pp)
+                t4 = time.perf_counter()
+                lat["trt_ms"].append((t3 - t2) * 1e3)
+                lat["postprocess_ms"].append((t4 - t3) * 1e3)
+                kn = sqf(k) if sqf is not None else (k / np.asarray(
+                    args.crop_wh or [shp[1], shp[0]], dtype=np.float32)[None]).astype(np.float32)
+                kps.append(kn.reshape(1, 133, 2))
+                scs.append(np.asarray(s, dtype=np.float32).reshape(1, 133))
+                continue
+            if paced:
+                waited += arrive_wait(fj)
             tr0 = time.perf_counter()
             img = cv2.imread(path)
             t1 = time.perf_counter()
@@ -282,7 +364,11 @@ def main():
                 kn = (k / wh[None]).astype(np.float32)
             kps.append(kn.reshape(1, 133, 2))
             scs.append(np.asarray(s, dtype=np.float32).reshape(1, 133))
-        pose_total_ms = (time.perf_counter() - t_pose0) * 1e3
+        t_pose1 = time.perf_counter()
+        if pool is not None:
+            pool.shutdown()
+        # compute only, camera waits excluded (with --prefetch and pacing, also stalls on the workers)
+        pose_total_ms = (t_pose1 - t_pose0 - waited) * 1e3
         mk("pose_1")
 
         mk("convert_0")
@@ -294,6 +380,7 @@ def main():
 
         mk("lm_0")
         r = model.translate(src, max_new_tokens=args.max_new_tokens, num_beams=args.num_beams)
+        t_done = time.perf_counter()
         mk("lm_1")
         total = pose_total_ms + convert_ms + r["timing_ms"]["total"]
         imread_total = sum(lat["imread_ms"])
@@ -305,6 +392,15 @@ def main():
                "duration_s": clip["duration_s"],
                "rtf": (total / 1e3 / clip["duration_s"]) if clip["duration_s"] else None,
                "no_person_box": nobox if det is not None else None}
+        if paced:
+            # the signing ends one frame period after the last source frame's capture time
+            fi = clip["fps_info"]
+            t_end = t_pose0 + fi["frames_in"] / fi["src_fps"]
+            out["paced"] = {"wall_ms": (t_done - t_pose0) * 1e3, "camera_wait_ms": waited * 1e3,
+                            "pose_lag_ms": max(0.0, t_pose1 - t_end) * 1e3,
+                            "after_end_ms": (t_done - t_end) * 1e3,
+                            "rtf_after_end": ((t_done - t_end) / clip["duration_s"])
+                            if clip["duration_s"] else None}
         for k, v in lat.items():
             if v:
                 out[k] = {"mean": round(statistics.mean(v), 3), "p95": round(float(np.percentile(v, 95)), 3)}
@@ -487,6 +583,13 @@ def main():
             "rtf_excl_imread": dist([r["sentence_excl_imread_ms"] / 1e3 / r["duration_s"]
                                      for r in runs if r["duration_s"]]),
             "J_per_sentence": dist([r.get("J") for r in runs]),
+            **({"paced_after_end_ms": dist([r["paced"]["after_end_ms"] for r in runs]),
+                "paced_pose_lag_ms": dist([r["paced"]["pose_lag_ms"] for r in runs]),
+                "paced_rtf_after_end": dict(
+                    dist([r["paced"]["rtf_after_end"] for r in runs if r["paced"]["rtf_after_end"] is not None]),
+                    frac_le_1=round(sum(r["paced"]["rtf_after_end"] <= 1.0 for r in runs
+                                        if r["paced"]["rtf_after_end"] is not None) / len(runs), 3))}
+               if args.paced_capture else {}),
             "dyn_J_per_sentence": dist([r.get("dyn_J") for r in runs]),
             "clip_duration_s": dist([c["duration_s"] for c in clips]),
         }

@@ -30,7 +30,7 @@ RUN python3 -m pip install --no-cache-dir \
         "opencv-python-headless>=4.8" \
         "onnx>=1.15" \
         "onnxruntime>=1.17" \
-        "transformers>=4.45,<5" \
+        "transformers==4.57.6" \
         sentencepiece \
         protobuf \
         accelerate \

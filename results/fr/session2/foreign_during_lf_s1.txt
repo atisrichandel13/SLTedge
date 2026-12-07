@@ -1,0 +1,8 @@
+23:37:11 gdm:gnome-shell:1.5 
+23:37:36 vho:codex:1.5 
+23:46:37 vho:codex:2.0 
+23:47:39 vho:codex:2.0 
+23:56:40 vho:codex:2.5 
+00:01:11 gdm:gnome-shell:1.5 
+00:06:43 vho:codex:2.0 
+00:09:11 gdm:gnome-shell:1.5 

@@ -1,0 +1,4 @@
+[ci] 931 paired clips, 2000 resamples
+  bleu4     21.73 ->  20.00   delta  -1.73  95% CI [-2.29, -1.21]  sign established
+  rouge_l   41.82 ->  39.85   delta  -1.97  95% CI [-2.60, -1.36]  sign established
+[ci] wrote results/fr/acc/ci_lf_f24_b1_vs_lf_f24.json

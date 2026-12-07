@@ -1,0 +1,636 @@
+{
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-5.15.148-tegra-aarch64-with-glibc2.39",
+    "jetpack": "unknown (nvidia-jetpack package not found)",
+    "l4t": "R36.4.7",
+    "nvpmodel": "mode 0 (15W) from /var/lib/nvpmodel/status",
+    "gpu_max_MHz": 612.0,
+    "gpu_min_MHz": 306.0,
+    "cpu_max_MHz": 1497.6,
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "torch_cuda": "12.9",
+    "cuda_available": true,
+    "gpu": "Orin",
+    "tensorrt": "10.11.0.33",
+    "nvcc": "V12.9.86"
+  },
+  "summary": {
+    "text": "They're like Harvard and IHOP.",
+    "n_sentences": 4,
+    "frames_in": 66,
+    "frames_used": 66,
+    "sentence_total_ms": {
+      "mean": 1852.3,
+      "std": 1108.5,
+      "runs": [
+        959.4,
+        547.4,
+        2958.7,
+        2943.7
+      ]
+    },
+    "pose_total_ms": 1006.1,
+    "convert_ms": 6.31,
+    "lm_total_ms": 839.9,
+    "per_frame_ms": {
+      "imread_ms": {
+        "mean": 6.957,
+        "p95": 8.011
+      },
+      "preprocess_ms": {
+        "mean": 4.47,
+        "p95": 5.151
+      },
+      "trt_ms": {
+        "mean": 13.637,
+        "p95": 14.458
+      },
+      "postprocess_ms": {
+        "mean": 1.383,
+        "p95": 1.676
+      }
+    },
+    "J_per_sentence": 9.59,
+    "dyn_J_per_sentence": 2.73,
+    "square_norm": true,
+    "square_geom": {
+      "crop_xywh": [
+        16,
+        0,
+        504,
+        480
+      ],
+      "square_xywh": [
+        -130,
+        -87,
+        797
+      ],
+      "scale_vs_crop": 0.6323713927227101
+    },
+    "fps": {
+      "keep_fps": 24.0,
+      "src_fps": 32.258,
+      "frames_in": 14,
+      "frames_kept": 10,
+      "orig_idx": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7,
+        9,
+        10,
+        12,
+        13
+      ]
+    },
+    "num_beams": 4,
+    "load_pose_s": 1.52,
+    "load_lm_s": 29.12,
+    "detector": null,
+    "meminfo_mb": {
+      "start": {
+        "MemTotal": 7619,
+        "MemFree": 3770,
+        "MemAvailable": 5581
+      },
+      "after_pose": {
+        "MemTotal": 7619,
+        "MemFree": 3426,
+        "MemAvailable": 5323
+      },
+      "after_lm": {
+        "MemTotal": 7619,
+        "MemFree": 858,
+        "MemAvailable": 4241
+      }
+    },
+    "peak_gpu_GB": 1.021,
+    "distribution": {
+      "n_clips": 2,
+      "n_sentences": 4,
+      "repeats_per_clip": 2,
+      "sentence_total_ms": {
+        "p50": 1951.528,
+        "p95": 2956.441,
+        "p99": 2958.244,
+        "max": 2958.694,
+        "mean": 1852.299,
+        "n": 4
+      },
+      "sentence_excl_imread_ms": {
+        "p50": 1691.829,
+        "p95": 2506.463,
+        "p99": 2509.566,
+        "max": 2510.342,
+        "mean": 1603.804,
+        "n": 4
+      },
+      "pose_total_ms": {
+        "p50": 1033.012,
+        "p95": 1751.852,
+        "p99": 1751.923,
+        "max": 1751.941,
+        "mean": 1006.107,
+        "n": 4
+      },
+      "pose_ms_per_frame": {
+        "p50": 26.54,
+        "p95": 30.729,
+        "p99": 31.319,
+        "max": 31.467,
+        "mean": 26.298,
+        "n": 4
+      },
+      "trt_ms_per_inference": {
+        "p50": 13.948,
+        "p95": 14.53,
+        "p99": 22.245,
+        "max": 22.809,
+        "mean": 13.94,
+        "n": 152
+      },
+      "lm_total_ms": {
+        "p50": 911.633,
+        "p95": 1196.413,
+        "p99": 1198.316,
+        "max": 1198.791,
+        "mean": 839.88,
+        "n": 4
+      },
+      "decoded_tokens": {
+        "p50": 7.5,
+        "p95": 12.0,
+        "p99": 12.0,
+        "max": 12.0,
+        "mean": 7.5,
+        "n": 4
+      },
+      "rtf": {
+        "p50": 1.166,
+        "p95": 2.068,
+        "p99": 2.182,
+        "max": 2.211,
+        "mean": 1.401,
+        "n": 4,
+        "frac_le_1": 0.0
+      },
+      "rtf_excl_imread": {
+        "p50": 1.054,
+        "p95": 1.941,
+        "p99": 2.046,
+        "max": 2.072,
+        "mean": 1.27,
+        "n": 4
+      },
+      "J_per_sentence": {
+        "p50": 9.466,
+        "p95": 15.546,
+        "p99": 15.607,
+        "max": 15.622,
+        "mean": 9.172,
+        "n": 4
+      },
+      "dyn_J_per_sentence": {
+        "p50": 2.605,
+        "p95": 4.696,
+        "p99": 4.712,
+        "max": 4.716,
+        "mean": 2.591,
+        "n": 4
+      },
+      "clip_duration_s": {
+        "p50": 1.6,
+        "p95": 2.649,
+        "p99": 2.743,
+        "max": 2.766,
+        "mean": 1.6,
+        "n": 2
+      }
+    }
+  },
+  "runs": [
+    {
+      "clip": "4yQ5fvm_5IU-00:00:06.166-00:00:06.600",
+      "text": "Hello!",
+      "lm_ms": {
+        "gcn": 329.48132301680744,
+        "encoder": 48.455576004926115,
+        "decoder": 262.39295303821564,
+        "total": 640.3298520599492,
+        "encoder_len": 18,
+        "decoded_tokens": 3
+      },
+      "convert_ms": 4.382869985420257,
+      "pose_total_ms": 314.67151700053364,
+      "frames_in": 10,
+      "frames_used": 10,
+      "sentence_total_ms": 959.3842390459031,
+      "imread_total_ms": 60.210646013729274,
+      "sentence_excl_imread_ms": 899.1735930321738,
+      "duration_s": 0.434,
+      "rtf": 2.2105627627785784,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.021,
+        "p95": 7.53
+      },
+      "preprocess_ms": {
+        "mean": 6.517,
+        "p95": 8.877
+      },
+      "trt_ms": {
+        "mean": 17.057,
+        "p95": 22.627
+      },
+      "postprocess_ms": {
+        "mean": 1.74,
+        "p95": 2.48
+      },
+      "trt_ms_all": [
+        22.406,
+        17.04,
+        14.435,
+        22.809,
+        22.091,
+        15.968,
+        14.564,
+        14.055,
+        14.274,
+        12.933
+      ],
+      "tag": "c0r0",
+      "J": 3.82,
+      "dyn_J": 0.435
+    },
+    {
+      "clip": "4yQ5fvm_5IU-00:00:06.166-00:00:06.600",
+      "text": "Hello!",
+      "lm_ms": {
+        "gcn": 38.37392898276448,
+        "encoder": 37.928414007183164,
+        "decoder": 261.1588720465079,
+        "total": 337.46121503645554,
+        "encoder_len": 18,
+        "decoded_tokens": 3
+      },
+      "convert_ms": 3.5214070230722427,
+      "pose_total_ms": 206.46482304437086,
+      "frames_in": 10,
+      "frames_used": 10,
+      "sentence_total_ms": 547.4474451038986,
+      "imread_total_ms": 26.23171597952023,
+      "sentence_excl_imread_ms": 521.2157291243784,
+      "duration_s": 0.434,
+      "rtf": 1.2613996430965406,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 2.623,
+        "p95": 2.99
+      },
+      "preprocess_ms": {
+        "mean": 3.65,
+        "p95": 3.958
+      },
+      "trt_ms": {
+        "mean": 13.24,
+        "p95": 13.916
+      },
+      "postprocess_ms": {
+        "mean": 1.057,
+        "p95": 1.268
+      },
+      "trt_ms_all": [
+        12.596,
+        12.486,
+        13.573,
+        12.846,
+        13.297,
+        13.038,
+        13.927,
+        13.84,
+        13.903,
+        12.893
+      ],
+      "tag": "c0r1",
+      "J": 2.132,
+      "dyn_J": 0.627
+    },
+    {
+      "clip": "aCBtEC6ckWU-00:00:37.500-00:00:40.266",
+      "text": "They're like Harvard and IHOP.",
+      "lm_ms": {
+        "gcn": 65.75792899820954,
+        "encoder": 52.309471007902175,
+        "decoder": 1080.7238229899667,
+        "total": 1198.7912229960784,
+        "encoder_len": 74,
+        "decoded_tokens": 12
+      },
+      "convert_ms": 8.550598984584212,
+      "pose_total_ms": 1751.3526719994843,
+      "frames_in": 66,
+      "frames_used": 66,
+      "sentence_total_ms": 2958.694493980147,
+      "imread_total_ms": 448.35286715533584,
+      "sentence_excl_imread_ms": 2510.341626824811,
+      "duration_s": 2.766,
+      "rtf": 1.0696653991251435,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.793,
+        "p95": 7.943
+      },
+      "preprocess_ms": {
+        "mean": 4.4,
+        "p95": 4.84
+      },
+      "trt_ms": {
+        "mean": 13.877,
+        "p95": 14.468
+      },
+      "postprocess_ms": {
+        "mean": 1.365,
+        "p95": 1.591
+      },
+      "trt_ms_all": [
+        12.884,
+        12.524,
+        13.436,
+        12.587,
+        12.637,
+        13.115,
+        13.669,
+        13.194,
+        14.315,
+        14.29,
+        14.646,
+        14.178,
+        13.681,
+        14.469,
+        14.403,
+        14.391,
+        14.182,
+        13.969,
+        14.411,
+        14.441,
+        14.215,
+        13.08,
+        13.159,
+        14.439,
+        14.307,
+        14.014,
+        13.801,
+        14.502,
+        14.174,
+        14.652,
+        14.396,
+        13.315,
+        13.222,
+        14.468,
+        14.241,
+        13.665,
+        13.377,
+        14.313,
+        14.203,
+        14.22,
+        13.89,
+        13.313,
+        14.343,
+        13.315,
+        14.285,
+        13.25,
+        13.614,
+        14.199,
+        14.183,
+        14.322,
+        14.219,
+        13.759,
+        14.244,
+        14.32,
+        13.616,
+        14.308,
+        14.082,
+        14.281,
+        12.649,
+        14.248,
+        13.991,
+        13.124,
+        13.598,
+        14.187,
+        14.209,
+        13.16
+      ],
+      "tag": "c1r0",
+      "J": 15.622,
+      "dyn_J": 4.716
+    },
+    {
+      "clip": "aCBtEC6ckWU-00:00:37.500-00:00:40.266",
+      "text": "They're like Harvard and IHOP.",
+      "lm_ms": {
+        "gcn": 61.790204024873674,
+        "encoder": 42.76806104462594,
+        "decoder": 1078.3776490134187,
+        "total": 1182.9359140829183,
+        "encoder_len": 74,
+        "decoded_tokens": 12
+      },
+      "convert_ms": 8.794509049039334,
+      "pose_total_ms": 1751.940573041793,
+      "frames_in": 66,
+      "frames_used": 66,
+      "sentence_total_ms": 2943.6709961737506,
+      "imread_total_ms": 459.18729080585763,
+      "sentence_excl_imread_ms": 2484.483705367893,
+      "duration_s": 2.766,
+      "rtf": 1.0642339104026575,
+      "no_person_box": null,
+      "imread_ms": {
+        "mean": 6.957,
+        "p95": 8.011
+      },
+      "preprocess_ms": {
+        "mean": 4.47,
+        "p95": 5.151
+      },
+      "trt_ms": {
+        "mean": 13.637,
+        "p95": 14.458
+      },
+      "postprocess_ms": {
+        "mean": 1.383,
+        "p95": 1.676
+      },
+      "trt_ms_all": [
+        12.734,
+        12.562,
+        12.567,
+        12.619,
+        12.452,
+        12.476,
+        12.638,
+        12.606,
+        12.573,
+        12.577,
+        12.627,
+        12.631,
+        12.622,
+        12.611,
+        12.567,
+        12.574,
+        12.767,
+        12.536,
+        14.439,
+        14.195,
+        13.596,
+        14.215,
+        14.447,
+        14.141,
+        14.368,
+        13.986,
+        14.461,
+        13.706,
+        14.416,
+        13.907,
+        13.342,
+        14.307,
+        14.493,
+        14.28,
+        13.386,
+        13.648,
+        14.416,
+        14.232,
+        13.761,
+        13.321,
+        13.866,
+        14.19,
+        14.305,
+        14.216,
+        13.704,
+        13.898,
+        14.491,
+        14.342,
+        14.357,
+        13.648,
+        14.427,
+        14.249,
+        13.787,
+        13.513,
+        13.386,
+        14.287,
+        13.445,
+        14.252,
+        13.508,
+        13.854,
+        14.338,
+        14.207,
+        14.502,
+        13.262,
+        13.821,
+        14.377
+      ],
+      "tag": "c1r1",
+      "J": 15.113,
+      "dyn_J": 4.584
+    }
+  ],
+  "power": {
+    "n_samples": 74,
+    "duration_s": 7.3,
+    "rails_mW_avg": {
+      "VDD_CPU_GPU_CV": 1493.1,
+      "VDD_IN": 5248.5,
+      "VDD_SOC": 1446.5
+    },
+    "rails_mW_max": {
+      "VDD_CPU_GPU_CV": 1865.0,
+      "VDD_IN": 6080.8,
+      "VDD_SOC": 1669.2
+    },
+    "aux_avg": {
+      "GR3D_FREQ_pct": 47.38,
+      "cpu0_MHz": 994.25,
+      "fan_pwm": 61.54,
+      "fan_rpm": 1209.61,
+      "gpu_MHz": 315.65,
+      "temp_cpu_C": 46.73,
+      "temp_gpu_C": 47.85,
+      "temp_soc0_C": 45.85,
+      "temp_soc1_C": 44.52,
+      "temp_soc2_C": 45.54,
+      "temp_tj_C": 47.84
+    },
+    "total_rail": "VDD_IN",
+    "avg_watts": 5.248,
+    "energy_mJ": 38360.4,
+    "baseline_watts": 3.761,
+    "dynamic_energy_mJ": 10906.5,
+    "n_frames": 152,
+    "mJ_per_frame": 252.37,
+    "dynamic_mJ_per_frame": 71.75
+  },
+  "stage_power": {
+    "pose": {
+      "n_windows": 4,
+      "J_per_sentence": 4.59,
+      "dyn_J_per_sentence": 1.206,
+      "avg_watts": 4.844,
+      "duration_s": 0.9,
+      "n_samples_per_window": 10
+    },
+    "lm": {
+      "n_windows": 4,
+      "J_per_sentence": 4.101,
+      "dyn_J_per_sentence": 1.281,
+      "avg_watts": 5.338,
+      "duration_s": 0.75,
+      "n_samples_per_window": 8.5
+    },
+    "_check": {
+      "stage_sum_J_per_sentence": 8.691,
+      "window_J_per_sentence": 9.59,
+      "residual_J": 0.899,
+      "residual_pct": 9.38,
+      "note": "residual is edge quantisation plus the inter-stage gaps; compare it against n_samples_per_window before reading anything into a stage"
+    }
+  },
+  "course_power": null,
+  "config": {
+    "engine": "models/rtmw/rtmw-l-m_256x192_fp16.engine",
+    "frames": null,
+    "meta": null,
+    "clip_list": "results/smoke2.txt",
+    "clips_dir": "data/clips",
+    "det_engine": null,
+    "det_size": 416,
+    "preproc": null,
+    "ckpt": "weights/openasl_pose_only_slt_pruned_traindev.pth",
+    "mt5": "weights/mt5-base-openasl-pruned-26025",
+    "square_norm": true,
+    "crop_wh": null,
+    "device": "cuda",
+    "dtype": "fp32",
+    "max_length": 256,
+    "paced_capture": false,
+    "cap_before_pose": false,
+    "max_new_tokens": 64,
+    "num_beams": 4,
+    "warmup": 50,
+    "limit": null,
+    "repeat": 2,
+    "keep_fps": 24.0,
+    "src_fps": null,
+    "out": "results/fr/smoke.json",
+    "power_backend": "auto",
+    "power_interval_ms": 100,
+    "power_sudo": false,
+    "idle_seconds": 3.0,
+    "power_csv": null,
+    "power_json": null,
+    "course_power_log": null,
+    "course_idle_seconds": 10.0
+  }
+}

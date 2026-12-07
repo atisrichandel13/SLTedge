@@ -1,0 +1,15 @@
+01:40:09 message+:dbus-daemon:2.5 vho:codex:2.0 
+01:40:21 gdm:gnome-shell:3.0 
+01:41:11 gdm:gnome-shell:1.5 
+01:43:13 vho:codex:2.0 
+01:44:15 vho:codex:2.0 
+01:46:06 message+:dbus-daemon:4.0 vho:codex:3.5 
+01:51:13 vho:codex:3.0 
+01:53:16 vho:codex:1.5 
+01:54:18 vho:codex:3.0 
+01:55:44 vho:codex:3.5 
+01:58:11 gdm:gnome-shell:1.5 
+02:00:14 vho:codex:3.0 
+02:03:19 vho:codex:2.0 
+02:04:20 vho:codex:2.0 
+02:04:45 vho:codex:2.5 

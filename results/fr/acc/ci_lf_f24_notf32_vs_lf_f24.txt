@@ -1,0 +1,4 @@
+[ci] 931 paired clips, 2000 resamples
+  bleu4     21.73 ->  21.72   delta  -0.01  95% CI [-0.06, +0.01]  NOT ESTABLISHED (CI includes 0)
+  rouge_l   41.82 ->  41.83   delta  +0.01  95% CI [-0.00, +0.03]  NOT ESTABLISHED (CI includes 0)
+[ci] wrote results/fr/acc/ci_lf_f24_notf32_vs_lf_f24.json

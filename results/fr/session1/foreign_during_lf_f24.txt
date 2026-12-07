@@ -1,0 +1,11 @@
+00:19:10 gdm:gnome-shell:1.5 
+00:23:53 vho:codex:2.5 
+00:27:10 gdm:gnome-shell:2.0 
+00:33:56 vho:codex:2.0 
+00:35:59 gdm:gnome-shell:1.5 
+00:37:50 fwupd-r+:fwupdmgr:4.0 message+:dbus-daemon:2.5 vho:codex:1.5 
+00:39:53 message+:dbus-daemon:3.5 vho:codex:3.0 
+00:40:55 vho:MainThread:7.4 
+00:42:58 vho:codex:1.5 
+00:43:59 vho:codex:2.5 
+00:50:08 gdm:gnome-shell:1.5 

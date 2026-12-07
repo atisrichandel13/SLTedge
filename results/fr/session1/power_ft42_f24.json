@@ -1,0 +1,35 @@
+{
+  "n_samples": 38386,
+  "duration_s": 1919.252,
+  "rails_mW_avg": {
+    "VDD_CPU_GPU_CV": 1592.9,
+    "VDD_IN": 5505.0,
+    "VDD_SOC": 1491.7
+  },
+  "rails_mW_max": {
+    "VDD_CPU_GPU_CV": 2531.3,
+    "VDD_IN": 7142.4,
+    "VDD_SOC": 1822.3
+  },
+  "aux_avg": {
+    "GR3D_FREQ_pct": 50.28,
+    "cpu0_MHz": 1058.16,
+    "fan_pwm": 67.98,
+    "fan_rpm": 1375.36,
+    "gpu_MHz": 330.57,
+    "temp_cpu_C": 48.59,
+    "temp_gpu_C": 49.69,
+    "temp_soc0_C": 47.76,
+    "temp_soc1_C": 46.39,
+    "temp_soc2_C": 47.37,
+    "temp_tj_C": 49.69
+  },
+  "total_rail": "VDD_IN",
+  "avg_watts": 5.505,
+  "energy_mJ": 10565481.7,
+  "baseline_watts": 3.521,
+  "dynamic_energy_mJ": 3807637.0,
+  "n_frames": 55035,
+  "mJ_per_frame": 191.98,
+  "dynamic_mJ_per_frame": 69.19
+}
